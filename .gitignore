@@ -34,6 +34,7 @@ mono_crash.*
 **/[Oo]bj/
 **/[Ll]og/
 **/[Ll]ogs/
+!MeHome.Entities\Logs\*
 
 *.db
 *.db-shm
