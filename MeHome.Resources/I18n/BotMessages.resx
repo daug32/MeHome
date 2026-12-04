@@ -290,7 +290,7 @@
     <value>Введено не число</value>
   </data>
   <data name="Unit_Piece" xml:space="preserve">
-    <value>шт/ед</value>
+    <value>шт</value>
   </data>
   <data name="Unit_Milliliter" xml:space="preserve">
     <value>мл</value>
@@ -299,7 +299,7 @@
     <value>г</value>
   </data>
   <data name="Unit_PieceLabel" xml:space="preserve">
-    <value>Штуки/единицы (шт/ед)</value>
+    <value>Штуки (шт)</value>
   </data>
   <data name="Unit_MilliliterLabel" xml:space="preserve">
     <value>Миллилитры (мл)</value>
