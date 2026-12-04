@@ -18,6 +18,7 @@
         <ProjectReference Include="..\MeHome.Application\MeHome.Application.csproj" />
         <ProjectReference Include="..\MeHome.DataAccess.SQLite\MeHome.DataAccess.SQLite.csproj" />
         <ProjectReference Include="..\MeHome.Resources\MeHome.Resources.csproj" />
+        <ProjectReference Include="..\Scheduler.Hangfire\Scheduler.Hangfire.csproj" />
     </ItemGroup>
 
 </Project>

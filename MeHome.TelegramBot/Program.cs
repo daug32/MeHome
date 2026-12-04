@@ -1,7 +1,9 @@
 using Common.Configuration;
 using Common.Configuration.Helpers;
+using Hangfire;
 using MeHome.Application;
 using MeHome.DataAccess.SQLite;
+using Scheduler.Hangfire;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
@@ -28,6 +30,8 @@ internal static class Program
                 .AddConfigurations( builder.Configuration )
                 .AddApplication()
                 .AddDataAccess( builder.Configuration )
+                .AddHangfireScheduler( builder.Configuration )
+                .AddHangfireServer()
                 .AddTelegram( builder.Configuration );
 
             using IHost host = builder.Build();
