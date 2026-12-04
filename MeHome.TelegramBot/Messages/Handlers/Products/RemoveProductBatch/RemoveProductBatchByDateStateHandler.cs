@@ -82,7 +82,8 @@ public class RemoveProductBatchByDateStateHandler : IBotStateHandler
             return;
         }
 
-        batch.Count -= count;
+        decimal usedCount = Math.Min( count, Math.Max( batch.Count, 0 ) );
+        batch.Count -= usedCount;
         ctx.UserModel.TelegramUser.State = TelegramUserState.Free;
         await _draftService.CompleteDraftAsync( ctx.UserModel.User.Id, draft, token );
         await _unitOfWork.SaveChangesAsync( token );
@@ -95,7 +96,7 @@ public class RemoveProductBatchByDateStateHandler : IBotStateHandler
 
         await _sendProductsListService.SendProductsListAsync(
             ctx,
-            BuildMessage( count, product, availableProducts ),
+            BuildMessage( usedCount, product, availableProducts ),
             token );
     }
 

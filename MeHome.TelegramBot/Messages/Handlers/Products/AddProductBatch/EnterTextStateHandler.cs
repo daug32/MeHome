@@ -20,7 +20,8 @@ public class EnterTextStateHandler : IBotStateHandler
     {
         string strBatchCount = ctx.Message;
         if ( String.IsNullOrWhiteSpace( strBatchCount ) ||
-            !Decimal.TryParse( strBatchCount, CultureInfo.InvariantCulture, out decimal batchCount ) )
+            !Decimal.TryParse( strBatchCount.Replace( ',', '.' ), NumberStyles.Number & ~NumberStyles.AllowThousands,
+                CultureInfo.InvariantCulture, out decimal batchCount ) )
         {
             await ctx.SendMessage( 
                 "Введено не число", 
