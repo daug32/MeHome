@@ -1,4 +1,4 @@
-﻿using MeHome.Application.Drafts;
+using MeHome.Application.Drafts;
 using MeHome.Application.Drafts.Datas;
 using MeHome.Entities;
 using MeHome.Entities.Drafts;
@@ -10,20 +10,27 @@ namespace MeHome.TelegramBot.Messages.Handlers.Products.CreateProduct._3_FillReq
 
 public class StepHandler : IStepHandler
 {
+    private readonly IDraftRepository _draftRepository;
     private readonly IDraftService _draftService;
     private readonly ICreateProductStateCancellationService _createProductStateCancellationService;
 
     public StepHandler( 
+        IDraftRepository draftRepository,
         IDraftService draftService, 
         ICreateProductStateCancellationService createProductStateCancellationService )
     {
+        _draftRepository = draftRepository;
         _draftService = draftService;
         _createProductStateCancellationService = createProductStateCancellationService;
     }
 
-    public async Task ProcessStepAsync( decimal productRequiredCount, TelegramContext ctx, CancellationToken token )
+    public async Task ProcessStepAsync( decimal productRequiredCount, TelegramContext ctx, CancellationToken token, long? expectedDraftId = null )
     {
-        Draft? draft = await _draftService.FindDraftAsync( DraftType.CreateProduct, token );
+        Draft? draft = await _draftRepository.FirstOrDefaultActiveAsync( ctx.UserModel.User.Id, DraftType.CreateProduct, token );
+        if ( expectedDraftId.HasValue && draft?.Id != expectedDraftId )
+        {
+            return;
+        }
         var prevProductDraft = _draftService.DeserializeDraft<CreateProductDraft>( draft );
         if ( prevProductDraft is null )
         {
@@ -34,6 +41,7 @@ public class StepHandler : IStepHandler
         ctx.UserModel.TelegramUser.State = TelegramUserState.CreateProduct_WaitingProductActualCount;
         var productDraft = new CreateProductDraft()
         {
+            Unit = prevProductDraft.Unit,
             Name = prevProductDraft.Name,
             ExpirationDays = prevProductDraft.ExpirationDays,
             RequiredCount = productRequiredCount,
@@ -44,7 +52,7 @@ public class StepHandler : IStepHandler
         HashSet<decimal> mostPopularActualCounts = GetMostPopularActualCounts();
 
         await ctx.SendMessage(
-            ctx.Resources.Create_EnterActualCount( ctx.Locale ),
+            ctx.Resources.Create_EnterActualCount( ctx.Resources.Symbol( productDraft.Unit, ctx.Locale ), ctx.Locale ),
             keyboard =>
             {
                 foreach ( decimal actualCount in mostPopularActualCounts.OrderBy( x => x ) )
@@ -52,9 +60,10 @@ public class StepHandler : IStepHandler
                     keyboard.AddButton<
                         _4_FillActualCount.ButtonHandler,
                         _4_FillActualCount.ButtonHandler.InlineData>(
-                        PrettyPrinter.Print( actualCount ),
+                        ctx.Resources.Quantity( actualCount, productDraft.Unit, ctx.Locale ),
                         new _4_FillActualCount.ButtonHandler.InlineData()
                         {
+                            DraftId = draft.Id,
                             ActualCount = actualCount
                         } );
                 }

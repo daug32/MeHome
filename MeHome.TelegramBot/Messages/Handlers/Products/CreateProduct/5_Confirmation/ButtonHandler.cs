@@ -1,4 +1,4 @@
-﻿using MeHome.Application.DataAccess;
+using MeHome.Application.DataAccess;
 using MeHome.Application.Drafts;
 using MeHome.Application.Drafts.Datas;
 using MeHome.Application.Products;
@@ -16,6 +16,7 @@ namespace MeHome.TelegramBot.Messages.Handlers.Products.CreateProduct._5_Confirm
 public class ButtonHandler : ITelegramButtonHandler
 {
     private readonly IProductRepository _productRepository;
+    private readonly IDraftRepository _draftRepository;
     private readonly IDraftService _draftService;
     private readonly ICreateProductStateCancellationService _createProductStateCancellationService;
     private readonly ISendProductsListService _sendProductsListService;
@@ -24,6 +25,7 @@ public class ButtonHandler : ITelegramButtonHandler
 
     public ButtonHandler(
         IProductRepository productRepository,
+        IDraftRepository draftRepository,
         IDraftService draftService, 
         ICreateProductStateCancellationService createProductStateCancellationService,
         ISendProductsListService sendProductsListService, 
@@ -31,6 +33,7 @@ public class ButtonHandler : ITelegramButtonHandler
         IUnitOfWork unitOfWork )
     {
         _productRepository = productRepository;
+        _draftRepository = draftRepository;
         _draftService = draftService;
         _createProductStateCancellationService = createProductStateCancellationService;
         _sendProductsListService = sendProductsListService;
@@ -40,7 +43,7 @@ public class ButtonHandler : ITelegramButtonHandler
 
     public async Task HandleAsync( TelegramContext ctx, TelegramCallback additionalData, CancellationToken token )
     {
-        Draft? draft = await _draftService.FindDraftAsync( DraftType.CreateProduct, token );
+        Draft? draft = await _draftRepository.FirstOrDefaultActiveAsync( ctx.UserModel.User.Id, DraftType.CreateProduct, token );
         CreateProductDraft? productDraft = _draftService.DeserializeDraft<CreateProductDraft>( draft );
 
         if ( draft is null || productDraft is null || ctx.UserModel.TelegramUser.State != TelegramUserState.CreateProduct_WaitingConfirmation )
@@ -49,7 +52,7 @@ public class ButtonHandler : ITelegramButtonHandler
             return;
         }
 
-        var product = new Product( productDraft.Name!, 1 );
+        var product = new Product( productDraft.Name!, 1, productDraft.Unit );
         product.Update( new UpdateProductCommand( 
             productDraft.Name,
             productDraft.ExpirationDays, 

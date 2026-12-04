@@ -1,4 +1,5 @@
-﻿using MeHome.Entities.Drafts;
+﻿using MeHome.Entities;
+using MeHome.Entities.Drafts;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -12,6 +13,8 @@ public class DraftConfiguration : IEntityTypeConfiguration<Draft>
 
         builder.HasKey( x => x.Id );
         builder.Property( x => x.Id );
+        builder.HasOne<User>().WithMany().HasForeignKey( x => x.UserId ).OnDelete( DeleteBehavior.NoAction );
+        builder.HasIndex( x => new { x.UserId, x.Type, x.IsCompleted } );
         builder.Property( x => x.CreationDateUtc ).IsRequired();
         builder.Property( x => x.UpdateDateUtc ).IsRequired();
         builder.Property( x => x.Type ).IsRequired();

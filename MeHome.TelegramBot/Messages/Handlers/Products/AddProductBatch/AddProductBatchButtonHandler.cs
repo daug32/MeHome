@@ -1,4 +1,5 @@
-﻿using MeHome.Application.DataAccess;
+﻿using MeHome.Application.Products;
+using MeHome.Application.DataAccess;
 using MeHome.Application.Drafts;
 using MeHome.Application.Drafts.Datas;
 using MeHome.Entities;
@@ -18,14 +19,17 @@ public class AddProductBatchButtonHandler : ITelegramButtonHandler
     }
 
     private readonly IEditProductBatchCancellationService _editProductBatchCancellationService;
+    private readonly IProductRepository _productRepository;
     private readonly IDraftService _draftService;
     private readonly IUnitOfWork _unitOfWork;
 
     public AddProductBatchButtonHandler( 
+        IProductRepository productRepository,
         IUnitOfWork unitOfWork, 
         IDraftService draftService, 
         IEditProductBatchCancellationService editProductBatchCancellationService )
     {
+        _productRepository = productRepository;
         _unitOfWork = unitOfWork;
         _draftService = draftService;
         _editProductBatchCancellationService = editProductBatchCancellationService;
@@ -39,12 +43,20 @@ public class AddProductBatchButtonHandler : ITelegramButtonHandler
             return;
         }
 
+        var product = await _productRepository.SingleOrDefaultAsync( x => x.Id == data.ProductId, token );
+        if ( product == null )
+        {
+            await ctx.SendMessageWithCancelButtonAsync( ctx.Resources.Product_NotFound( ctx.Locale ), token );
+            return;
+        }
+
         ctx.UserModel.TelegramUser.State = TelegramUserState.ProductBatch_WaitingAdditionCount;
-        await _draftService.CreateDraft( 
+        var draft = await _draftService.CreateDraft(
             ctx.UserModel.User.Id,
             DraftType.AddProductBatch, 
             new AddProductBatchDraft()
             {
+                Unit = product.Unit,
                 ProductId = data.ProductId,
             }, 
             token );
@@ -53,15 +65,16 @@ public class AddProductBatchButtonHandler : ITelegramButtonHandler
         HashSet<decimal> examples = GetBuyProductsCountsExamples();
 
         await ctx.SendMessage( 
-            ctx.Resources.Batch_PurchasedCountPrompt( ctx.Locale ),
+            ctx.Resources.Batch_PurchasedCountPrompt( ctx.Resources.Symbol( product.Unit, ctx.Locale ), ctx.Locale ),
             keyboard =>
             {
                 foreach ( decimal example in examples.OrderBy( x => x ) )
                 {
                     keyboard.AddButton<PreselectedExampleButtonHandler, PreselectedExampleButtonHandler.InlineData>(
-                        PrettyPrinter.Print( example ),
+                        ctx.Resources.Quantity( example, product.Unit, ctx.Locale ),
                         new PreselectedExampleButtonHandler.InlineData()
                         {
+                            DraftId = draft.Id,
                             AddCount = example
                         } );
                 }

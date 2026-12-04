@@ -3,20 +3,32 @@ namespace MeHome.Resources;
 /// <summary>Тексты Telegram-бота для указанной локали.</summary>
 public interface ITelegramBotResource
 {
-    string Batch_Added( decimal count, string name, string locale );
+    string Batch_Added( string count, string name, string locale );
+    string Unit_Piece( string locale );
+    string Unit_Milliliter( string locale );
+    string Unit_Gram( string locale );
+    string Unit_PieceLabel( string locale );
+    string Unit_MilliliterLabel( string locale );
+    string Unit_GramLabel( string locale );
+    string Unit_Edit( string locale );
+    string Unit_Select( string locale );
+    string Unit_Current( string value, string locale );
+    string Unit_Actual( string value, string unit, string locale );
+    string Unit_Required( string value, string locale );
+    string Unit_Changed( string locale );
     string Batch_Buy( string locale );
     string Batch_EnterUsedCount( string locale );
     string Batch_NotFound( string locale );
-    string Batch_PurchasedCountPrompt( string locale );
-    string Batch_RemainingCountPrompt( string locale );
+    string Batch_PurchasedCountPrompt( string unit, string locale );
+    string Batch_RemainingCountPrompt( string unit, string locale );
     /// <summary>Предлагает выбрать партию, для которой пользователь укажет остаток.</summary>
     string Batch_SelectForRemainingCount( string locale );
     string Batch_SelectUsed( string locale );
     string Batch_SetCount( string locale );
-    string Batch_Total( string count, decimal requiredCount, string locale );
+    string Batch_Total( string count, string requiredCount, string locale );
     string Batch_Use( string locale );
     string Batch_Used( string count, string name, string remainingCount, string locale );
-    string Batch_UsedCountPrompt( string locale );
+    string Batch_UsedCountPrompt( string unit, string locale );
     string Common_Cancel( string locale );
     string Common_No( string locale );
     string Common_Yes( string locale );
@@ -24,7 +36,7 @@ public interface ITelegramBotResource
     string Create_Completed( string name, string locale );
     string Create_ConfirmDetails( string? name, int expirationDays, string actualCount, string requiredCount, string group, string locale );
     string Create_ConfirmPrompt( string locale );
-    string Create_EnterActualCount( string locale );
+    string Create_EnterActualCount( string unit, string locale );
     string Create_EnterExpirationDays( string locale );
     string Create_EnterName( string locale );
     string Create_EnterRequiredCount( string locale );

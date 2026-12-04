@@ -10,8 +10,8 @@ public class ProductPrinter( ITelegramBotResource resources ) : IProductPrinter
         return resources.Product_Card(
             product.GetPrettyName(),
             product.ExpirationDays,
-            PrettyPrinter.Print( actualCount ),
-            PrettyPrinter.Print( product.RequiredCount ),
+            resources.Quantity( actualCount, product.Unit, locale ),
+            resources.Quantity( product.RequiredCount, product.Unit, locale ),
             resources.TranslateGroup( product.GroupType, locale ),
             locale );
     }

@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+﻿using MeHome.TelegramBot.Messages.Common;
 using MeHome.Entities;
 using MeHome.TelegramBot.Messages.Contexts;
 using MeHome.TelegramBot.Messages.Handlers.StateHandlers;
@@ -20,8 +20,7 @@ public class EnterTextStateHandler : IBotStateHandler
     {
         string strBatchCount = ctx.Message;
         if ( String.IsNullOrWhiteSpace( strBatchCount ) ||
-            !Decimal.TryParse( strBatchCount.Replace( ',', '.' ), NumberStyles.Number & ~NumberStyles.AllowThousands,
-                CultureInfo.InvariantCulture, out decimal batchCount ) )
+            !ProductQuantityParser.TryParse( strBatchCount, out decimal batchCount ) )
         {
             await ctx.SendMessage( 
                 ctx.Resources.Validation_NotNumber( ctx.Locale ),

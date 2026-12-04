@@ -6,4 +6,5 @@ public enum DraftType
     UpdateProduct = 2,
     AddProductBatch = 3,
     RemoveProductBatch = 4,
+    ChangeProductUnit = 5,
 }

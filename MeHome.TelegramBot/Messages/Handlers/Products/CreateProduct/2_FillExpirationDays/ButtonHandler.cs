@@ -1,4 +1,5 @@
-﻿using MeHome.Entities.Telegram;
+﻿using MeHome.Entities;
+using MeHome.Entities.Telegram;
 using MeHome.TelegramBot.Messages.Common;
 using MeHome.TelegramBot.Messages.Contexts;
 using MeHome.TelegramBot.Messages.Handlers.Products.CreateProduct.Implementation;
@@ -25,6 +26,10 @@ public class ButtonHandler : ITelegramButtonHandler
 
     public async Task HandleAsync( TelegramContext ctx, TelegramCallback additionalData, CancellationToken token )
     {
+        if ( ctx.UserModel.TelegramUser.State != TelegramUserState.CreateProduct_WaitingProductExpirationDays )
+        {
+            return;
+        }
         if ( !additionalData.TryDeserialize( out InlineData? data ) )
         {
             await _createProductStateCancellationService.CancelProductCreationAsync( ctx, true, token );

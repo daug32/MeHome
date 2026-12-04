@@ -1,8 +1,9 @@
-﻿namespace MeHome.Entities.Drafts;
+namespace MeHome.Entities.Drafts;
 
 public class Draft
 {
     public long Id { get; private set; }
+    public long UserId { get; private set; }
     public DateTime CreationDateUtc { get; private set; }
     public DateTime UpdateDateUtc { get; private set; }
     public DraftType Type { get; private set; }
@@ -12,8 +13,9 @@ public class Draft
     // Private ctor for EF
     private Draft() {}
 
-    public Draft( DraftType draftType ) 
+    public Draft( long userId, DraftType draftType )
     {
+        UserId = userId;
         CreationDateUtc = DateTime.UtcNow;
         UpdateDateUtc = DateTime.UtcNow;
         Type = draftType;

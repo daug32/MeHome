@@ -19,20 +19,6 @@ public class DraftService : IDraftService
         _draftRepository = draftRepository;
     }
 
-    public Task<List<Draft>> FindAllDraftsAsync( DraftType draftType, CancellationToken token )
-    {
-        return _draftRepository.FindAsync(
-            x => x.IsCompleted == false && x.Type == draftType,
-            token );
-    }
-
-    public Task<Draft?> FindDraftAsync( DraftType draftType, CancellationToken token )
-    {
-        return _draftRepository.FirstOrDefaultAsync(
-            x => x.IsCompleted == false && x.Type == draftType,
-            token );
-    }
-
     public TData? DeserializeDraft<TData>( Draft? draft ) where TData : class, IDraftData
     {
         if ( String.IsNullOrWhiteSpace( draft?.JsonValue ) )
@@ -52,7 +38,7 @@ public class DraftService : IDraftService
 
     public async Task<Draft> CreateDraft( long userId, DraftType draftType, CancellationToken token )
     {
-        Draft draft = new Draft( draftType );
+        Draft draft = new Draft( userId, draftType );
         await _draftRepository.AddAsync( draft, token );
         await _userActionLoggerService.LogDraftCreatedAsync( userId, draftType, token );
         await _unitOfWork.SaveChangesAsync( token );
@@ -62,7 +48,7 @@ public class DraftService : IDraftService
 
     public async Task<Draft> CreateDraft<TData>( long userId, DraftType draftType, TData data, CancellationToken token ) where TData : class, IDraftData
     {
-        Draft draft = new Draft( draftType );
+        Draft draft = new Draft( userId, draftType );
         draft.Update( new UpdateDraftCommand( JsonSerializer.Serialize( data ) ) );
         
         await _draftRepository.AddAsync( draft, token );
@@ -74,6 +60,7 @@ public class DraftService : IDraftService
 
     public async Task CompleteDraftAsync( long userId, Draft draft, CancellationToken token )
     {
+        EnsureOwner( userId, draft );
         draft.Update( new CompleteDraftCommand() );
         await _userActionLoggerService.LogDraftCompleted( userId, draft.Id, token );
         await _unitOfWork.SaveChangesAsync( token );
@@ -81,6 +68,7 @@ public class DraftService : IDraftService
 
     public async Task UpdateDraft<TData>( long userId, Draft draft, TData newData, CancellationToken token ) where TData : class, IDraftData
     {
+        EnsureOwner( userId, draft );
         string? previousValue = draft.JsonValue;
 
         try
@@ -99,5 +87,13 @@ public class DraftService : IDraftService
             draft.JsonValue,
             token );
         await _unitOfWork.SaveChangesAsync( token );
+    }
+
+    private static void EnsureOwner( long userId, Draft draft )
+    {
+        if ( draft.UserId != userId )
+        {
+            throw new InvalidOperationException( "The draft belongs to another user." );
+        }
     }
 }

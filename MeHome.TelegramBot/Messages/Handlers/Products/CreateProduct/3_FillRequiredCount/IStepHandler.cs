@@ -4,5 +4,5 @@ namespace MeHome.TelegramBot.Messages.Handlers.Products.CreateProduct._3_FillReq
 
 public interface IStepHandler
 {
-    Task ProcessStepAsync( decimal productRequiredCount, TelegramContext ctx, CancellationToken token );
+    Task ProcessStepAsync( decimal productRequiredCount, TelegramContext ctx, CancellationToken token, long? expectedDraftId = null );
 }

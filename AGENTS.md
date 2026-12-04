@@ -21,12 +21,13 @@ The bot supports GUID-link verification (`/start <hidden GUID>`), shopping sessi
 - **Infrastructure** — `Common.Configuration` (loads `appsettings.json`, binds configuration models, exposes the `MeHome` connection string) and `MeHome.DataAccess.SQLite` (EF Core + SQLite: `MeHomeDbContext`, `Configurations/`, `Repository<TEntity>` plus `UserRepository` / `TelegramUserRepository`, `UnitOfWork`, DI registration).
 - **Domain** — `MeHome.Entities` (domain entities such as `User`, `TelegramUser`).
 
-There are no tests or additional documentation yet beyond the purchases specification.
+Business behavior tests live in MeHome.Application.Tests.
 
 ## Agent Artifacts & Documentation
 
 | Path | Description | When to Read |
 |------|-------------|--------------|
+| `MeHome.Application.Tests/` | xUnit tests for application behavior | When changing draft ownership rules |
 | `AGENTS.md` | This map of agent-relevant files and repo conventions | At the start of any session |
 | `MeHome.Resources/I18n/BotMessages.resx` | Russian default Telegram messages in the `MeHome.Resources` project (Application solution folder). Each `ITelegramBotResource` method takes an explicit `string locale` as its last argument. | Before adding or changing bot messages or button labels |
 | `MeHome.sln` | Solution referencing all projects, grouped into `Application`, `Infrastructure`, `Domain`, `Executables` solution folders | When adding/removing projects or changing build config |
@@ -49,6 +50,10 @@ There are no tests or additional documentation yet beyond the purchases specific
 
 > No skills or agent config (`opencode.json`, `.opencode/`) exist yet. Add rows here as they appear.
 
+## Product stock
+
+A product stores one ProductUnit for its required stock and all active batches. See `docs/BUSINESS/products.md` before changing the unit selection or stock replacement flow.
+
 ## Conventions
 
 - C# style: file-scoped namespaces, braces on their own lines, spaces inside parentheses (e.g. `Console.WriteLine( "Hello, World!" );`); `Program.cs` is an explicit `internal static class Program` with `static async Task<int> Main( string[] args )` — no top-level statements.
@@ -63,7 +68,7 @@ There are no tests or additional documentation yet beyond the purchases specific
 - Apply pending migrations and print the list: `dotnet run --project MeHome.Migrations` (pending migrations are prefixed with `[new]`, applied ones are indented).
 - Build/run from repo root: `dotnet build MeHome.sln`, `dotnet run --project MeHome.Console`, `dotnet run --project MeHome.Migrations`, `dotnet run --project MeHome.TelegramBot`.
 - Configuration is loaded from `appsettings.json` copied to the output by `Common.Configuration`; the SQLite connection string is `ConnectionStrings:MeHome`. `appsettings.{ME_ENVIRONMENT}.json` overrides it — the local `ivanov` env points to an absolute DB path (`D:\Projects\MeHome\mehome.db`), so every entry point uses the same database file. Environment variables are applied last by `AddCommonConfiguration`, so secrets override JSON (e.g. `Telegram__BotToken`; never commit a real bot token).
-- No tests or lint/format tooling configured yet.
+- Run application behavior tests with `dotnet test MeHome.Application.Tests`.
 
 ## Maintenance Rules
 

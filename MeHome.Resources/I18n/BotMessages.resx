@@ -17,10 +17,10 @@
     <value>Партия не найдена</value>
   </data>
   <data name="Batch_PurchasedCountPrompt" xml:space="preserve">
-    <value>Сколько продуктов вы купили?</value>
+    <value>Сколько куплено ({0})?</value>
   </data>
   <data name="Batch_RemainingCountPrompt" xml:space="preserve">
-    <value>Сколько продуктов осталось?</value>
+    <value>Какой остаток записать ({0})?</value>
   </data>
   <data name="Batch_SelectForRemainingCount" xml:space="preserve">
     <value>Для какой партии указать остаток?</value>
@@ -38,10 +38,10 @@
     <value>Я использовал</value>
   </data>
   <data name="Batch_Used" xml:space="preserve">
-    <value>Использовано {0} из {1}, осталось {2} ед.</value>
+    <value>Использовано {0} из {1}, осталось {2}</value>
   </data>
   <data name="Batch_UsedCountPrompt" xml:space="preserve">
-    <value>Сколько продуктов вы использовали?</value>
+    <value>Сколько использовано ({0})?</value>
   </data>
   <data name="Common_Cancel" xml:space="preserve">
     <value>Отменить</value>
@@ -65,7 +65,7 @@
     <value>Пожалуйста, подтвердите добавление нового продукта</value>
   </data>
   <data name="Create_EnterActualCount" xml:space="preserve">
-    <value>Введите текущее количество этого продукта</value>
+    <value>Введите текущий остаток ({0}).</value>
   </data>
   <data name="Create_EnterExpirationDays" xml:space="preserve">
     <value>За сколько дней испортится этот продукт?&#10;Введите 0, если он не портится, как, например, высушенные специи</value>
@@ -224,7 +224,7 @@
     <value>Все на месте</value>
   </data>
   <data name="Missing_Product" xml:space="preserve">
-    <value>{0} — нужно {1} — {2} из {3}</value>
+    <value>{0} — докупить {1}, в наличии {2}, желаемый запас {3}</value>
   </data>
   <data name="Missing_Show" xml:space="preserve">
     <value>Показать список нехватающих продуктов</value>
@@ -288,5 +288,41 @@
   </data>
   <data name="Validation_NotNumber" xml:space="preserve">
     <value>Введено не число</value>
+  </data>
+  <data name="Unit_Piece" xml:space="preserve">
+    <value>шт/ед</value>
+  </data>
+  <data name="Unit_Milliliter" xml:space="preserve">
+    <value>мл</value>
+  </data>
+  <data name="Unit_Gram" xml:space="preserve">
+    <value>г</value>
+  </data>
+  <data name="Unit_PieceLabel" xml:space="preserve">
+    <value>Штуки/единицы (шт/ед)</value>
+  </data>
+  <data name="Unit_MilliliterLabel" xml:space="preserve">
+    <value>Миллилитры (мл)</value>
+  </data>
+  <data name="Unit_GramLabel" xml:space="preserve">
+    <value>Граммы (г)</value>
+  </data>
+  <data name="Unit_Edit" xml:space="preserve">
+    <value>Единица измерения</value>
+  </data>
+  <data name="Unit_Select" xml:space="preserve">
+    <value>Выберите единицу измерения.</value>
+  </data>
+  <data name="Unit_Current" xml:space="preserve">
+    <value>Текущая единица — {0}. Выберите новую.</value>
+  </data>
+  <data name="Unit_Actual" xml:space="preserve">
+    <value>Сейчас в наличии {0}. Новая единица — {1}. Старые партии будут обнулены. Какой остаток записать в новую партию ({1})?</value>
+  </data>
+  <data name="Unit_Required" xml:space="preserve">
+    <value>Какой желаемый запас установить ({0})?</value>
+  </data>
+  <data name="Unit_Changed" xml:space="preserve">
+    <value>Запас изменился. Откройте редактирование заново.</value>
   </data>
 </root>

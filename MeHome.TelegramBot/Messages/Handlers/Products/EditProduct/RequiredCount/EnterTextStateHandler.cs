@@ -1,4 +1,5 @@
-﻿using MeHome.Entities;
+﻿using MeHome.TelegramBot.Messages.Common;
+using MeHome.Entities;
 using MeHome.TelegramBot.Messages.Contexts;
 using MeHome.TelegramBot.Messages.Handlers.StateHandlers;
 
@@ -18,7 +19,7 @@ public class EnterTextStateHandler : IBotStateHandler
     public async Task HandleAsync( TelegramContext ctx, CancellationToken token )
     {
 
-        if ( !Int32.TryParse( ctx.Message, out int newRequiredCount ) )
+        if ( !ProductQuantityParser.TryParse( ctx.Message, out decimal newRequiredCount ) )
         {
             await ctx.SendMessage( 
                 ctx.Resources.Validation_NotNumber( ctx.Locale ),

@@ -55,8 +55,8 @@ public class ListProductsGroupButtonHandler : ITelegramButtonHandler
                 {
                     List<ProductBatch> productBatches = batches.Where( x => x.ProductId == product.Id ).ToList();
                     decimal totalCount = productBatches.Sum( x => x.Count );
-                    string strTotalCount = PrettyPrinter.Print( totalCount );
-                    string strRequiredCount = PrettyPrinter.Print( product.RequiredCount );
+                    string strTotalCount = ctx.Resources.Quantity( totalCount, product.Unit, ctx.Locale );
+                    string strRequiredCount = ctx.Resources.Quantity( product.RequiredCount, product.Unit, ctx.Locale );
 
                     var productTitle = ctx.Resources.Products_ListItem( product.GetPrettyName(), strTotalCount, strRequiredCount, ctx.Locale );
 

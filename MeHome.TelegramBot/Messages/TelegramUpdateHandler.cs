@@ -4,6 +4,7 @@ using MeHome.TelegramBot.Messages.Extensions;
 using MeHome.TelegramBot.Messages.Handlers.StateHandlers;
 using Microsoft.Extensions.Logging;
 using Telegram.Bot.Types;
+using Telegram.Bot.Types.Enums;
 
 namespace MeHome.TelegramBot.Messages;
 
@@ -31,6 +32,11 @@ public class TelegramUpdateHandler : ITelegramUpdateHandler
 
     public async Task HandleAsync( Update update, CancellationToken token )
     {
+        if ( (update.Message ?? update.CallbackQuery?.Message)?.Chat.Type != ChatType.Private )
+        {
+            return;
+        }
+
         _logger.LogInformation(
             "Received Telegram update {UpdateId} of type {UpdateType} from chat {ChatId}",
             update.Id,

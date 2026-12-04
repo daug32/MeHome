@@ -15,6 +15,7 @@ public class OperationCancellationService : IOperationCancellationService
     private static readonly HashSet<DraftType> CancellableDraftTypes =
     [
         DraftType.CreateProduct,
+        DraftType.ChangeProductUnit,
         DraftType.UpdateProduct,
         DraftType.AddProductBatch,
         DraftType.RemoveProductBatch
@@ -29,9 +30,7 @@ public class OperationCancellationService : IOperationCancellationService
 
     public async Task CancelAsync( TelegramContext ctx, CancellationToken token )
     {
-        List<Draft> drafts = await _draftRepository.FindAsync(
-            x => x.IsCompleted == false && CancellableDraftTypes.Contains( x.Type ), 
-            token );
+        List<Draft> drafts = await _draftRepository.FindAllActiveAsync( ctx.UserModel.User.Id, CancellableDraftTypes, token );
         foreach ( Draft draft in drafts )
         {
             await _draftService.CompleteDraftAsync( ctx.UserModel.User.Id, draft, token );

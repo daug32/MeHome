@@ -1,4 +1,4 @@
-﻿using MeHome.Application.Drafts;
+using MeHome.Application.Drafts;
 using MeHome.Application.Drafts.Datas;
 using MeHome.Application.Products;
 using MeHome.Entities;
@@ -13,6 +13,7 @@ namespace MeHome.TelegramBot.Messages.Handlers.Products.CreateProduct._1_FillNam
 
 public class CreateProductWaitingProductNameStateHandler : IBotStateHandler
 {
+    private readonly IDraftRepository _draftRepository;
     private readonly IDraftService _draftService;
     private readonly IProductRepository _productRepository;
     private readonly ICreateProductStateCancellationService _createProductStateCancellationService;
@@ -20,10 +21,12 @@ public class CreateProductWaitingProductNameStateHandler : IBotStateHandler
     public TelegramUserState State { get; } = TelegramUserState.CreateProduct_WaitingProductName;
 
     public CreateProductWaitingProductNameStateHandler(
+        IDraftRepository draftRepository,
         IDraftService draftService,
         IProductRepository productRepository, 
         ICreateProductStateCancellationService createProductStateCancellationService )
     {
+        _draftRepository = draftRepository;
         _draftService = draftService;
         _productRepository = productRepository;
         _createProductStateCancellationService = createProductStateCancellationService;
@@ -31,7 +34,7 @@ public class CreateProductWaitingProductNameStateHandler : IBotStateHandler
 
     public async Task HandleAsync( TelegramContext ctx, CancellationToken token )
     {
-        Draft? draft = await _draftService.FindDraftAsync( DraftType.CreateProduct, token );
+        Draft? draft = await _draftRepository.FirstOrDefaultActiveAsync( ctx.UserModel.User.Id, DraftType.CreateProduct, token );
         if ( draft is null )
         {
             await _createProductStateCancellationService.CancelProductCreationAsync( ctx, true, token );

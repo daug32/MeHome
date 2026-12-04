@@ -1,4 +1,4 @@
-﻿using MeHome.Application.DataAccess;
+using MeHome.Application.DataAccess;
 using MeHome.Application.Drafts;
 using MeHome.Entities;
 using MeHome.Entities.Drafts;
@@ -8,13 +8,16 @@ namespace MeHome.TelegramBot.Messages.Handlers.Products.Implementation;
 
 public class EditProductBatchCancellationService : IEditProductBatchCancellationService
 {
+    private readonly IDraftRepository _draftRepository;
     private readonly IDraftService _draftService;
     private readonly IUnitOfWork _unitOfWork;
 
     public EditProductBatchCancellationService( 
+        IDraftRepository draftRepository,
         IDraftService draftService,
         IUnitOfWork unitOfWork )
     {
+        _draftRepository = draftRepository;
         _draftService = draftService;
         _unitOfWork = unitOfWork;
     }
@@ -23,7 +26,7 @@ public class EditProductBatchCancellationService : IEditProductBatchCancellation
     {
         ctx.UserModel.TelegramUser.State = TelegramUserState.Free;
 
-        List<Draft> drafts = await _draftService.FindAllDraftsAsync( DraftType.UpdateProduct, token );
+        List<Draft> drafts = await _draftRepository.FindAllActiveAsync( ctx.UserModel.User.Id, [DraftType.UpdateProduct], token );
         foreach ( Draft draft in drafts )
         {
             await _draftService.CompleteDraftAsync( ctx.UserModel.User.Id, draft, token );

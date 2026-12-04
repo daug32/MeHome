@@ -13,8 +13,44 @@ internal sealed class TelegramBotResource : ITelegramBotResource
             ?? throw new MissingManifestResourceException( $"Missing translation '{key}' for locale '{locale}'." );
     }
 
-    public string Batch_Added( decimal count, string name, string locale ) =>
+    public string Batch_Added( string count, string name, string locale ) =>
         String.Format( Translate( nameof( Batch_Added ), locale ), count, name );
+
+    public string Unit_Piece( string locale ) =>
+        Translate( nameof( Unit_Piece ), locale );
+
+    public string Unit_Milliliter( string locale ) =>
+        Translate( nameof( Unit_Milliliter ), locale );
+
+    public string Unit_Gram( string locale ) =>
+        Translate( nameof( Unit_Gram ), locale );
+
+    public string Unit_PieceLabel( string locale ) =>
+        Translate( nameof( Unit_PieceLabel ), locale );
+
+    public string Unit_MilliliterLabel( string locale ) =>
+        Translate( nameof( Unit_MilliliterLabel ), locale );
+
+    public string Unit_GramLabel( string locale ) =>
+        Translate( nameof( Unit_GramLabel ), locale );
+
+    public string Unit_Edit( string locale ) =>
+        Translate( nameof( Unit_Edit ), locale );
+
+    public string Unit_Select( string locale ) =>
+        Translate( nameof( Unit_Select ), locale );
+
+    public string Unit_Current( string value, string locale ) =>
+        String.Format( Translate( nameof( Unit_Current ), locale ), value );
+
+    public string Unit_Actual( string value, string unit, string locale ) =>
+        String.Format( Translate( nameof( Unit_Actual ), locale ), value, unit );
+
+    public string Unit_Required( string value, string locale ) =>
+        String.Format( Translate( nameof( Unit_Required ), locale ), value );
+
+    public string Unit_Changed( string locale ) =>
+        Translate( nameof( Unit_Changed ), locale );
 
     public string Batch_Buy( string locale ) =>
         Translate( nameof( Batch_Buy ), locale );
@@ -25,11 +61,11 @@ internal sealed class TelegramBotResource : ITelegramBotResource
     public string Batch_NotFound( string locale ) =>
         Translate( nameof( Batch_NotFound ), locale );
 
-    public string Batch_PurchasedCountPrompt( string locale ) =>
-        Translate( nameof( Batch_PurchasedCountPrompt ), locale );
+    public string Batch_PurchasedCountPrompt( string unit, string locale ) =>
+        String.Format( Translate( nameof( Batch_PurchasedCountPrompt ), locale ), unit );
 
-    public string Batch_RemainingCountPrompt( string locale ) =>
-        Translate( nameof( Batch_RemainingCountPrompt ), locale );
+    public string Batch_RemainingCountPrompt( string unit, string locale ) =>
+        String.Format( Translate( nameof( Batch_RemainingCountPrompt ), locale ), unit );
 
     public string Batch_SelectForRemainingCount( string locale ) =>
         Translate( nameof( Batch_SelectForRemainingCount ), locale );
@@ -40,7 +76,7 @@ internal sealed class TelegramBotResource : ITelegramBotResource
     public string Batch_SetCount( string locale ) =>
         Translate( nameof( Batch_SetCount ), locale );
 
-    public string Batch_Total( string count, decimal requiredCount, string locale ) =>
+    public string Batch_Total( string count, string requiredCount, string locale ) =>
         String.Format( Translate( nameof( Batch_Total ), locale ), count, requiredCount );
 
     public string Batch_Use( string locale ) =>
@@ -49,8 +85,8 @@ internal sealed class TelegramBotResource : ITelegramBotResource
     public string Batch_Used( string count, string name, string remainingCount, string locale ) =>
         String.Format( Translate( nameof( Batch_Used ), locale ), count, name, remainingCount );
 
-    public string Batch_UsedCountPrompt( string locale ) =>
-        Translate( nameof( Batch_UsedCountPrompt ), locale );
+    public string Batch_UsedCountPrompt( string unit, string locale ) =>
+        String.Format( Translate( nameof( Batch_UsedCountPrompt ), locale ), unit );
 
     public string Common_Cancel( string locale ) =>
         Translate( nameof( Common_Cancel ), locale );
@@ -73,8 +109,8 @@ internal sealed class TelegramBotResource : ITelegramBotResource
     public string Create_ConfirmPrompt( string locale ) =>
         Translate( nameof( Create_ConfirmPrompt ), locale );
 
-    public string Create_EnterActualCount( string locale ) =>
-        Translate( nameof( Create_EnterActualCount ), locale );
+    public string Create_EnterActualCount( string unit, string locale ) =>
+        String.Format( Translate( nameof( Create_EnterActualCount ), locale ), unit );
 
     public string Create_EnterExpirationDays( string locale ) =>
         Translate( nameof( Create_EnterExpirationDays ), locale );

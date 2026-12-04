@@ -1,9 +1,7 @@
-﻿using MeHome.Application.Drafts;
+using MeHome.Application.Drafts;
 using MeHome.Application.Drafts.Datas;
-using MeHome.Application.Products;
 using MeHome.Entities;
 using MeHome.Entities.Drafts;
-using MeHome.TelegramBot.Messages.Common;
 using MeHome.TelegramBot.Messages.Contexts;
 using MeHome.TelegramBot.Messages.Handlers.Products.CreateProduct.Implementation;
 
@@ -12,66 +10,33 @@ namespace MeHome.TelegramBot.Messages.Handlers.Products.CreateProduct._2_FillExp
 public class StepHandler : IStepHandler
 {
     private readonly ICreateProductStateCancellationService _createProductStateCancellationService;
+    private readonly IDraftRepository _draftRepository;
     private readonly IDraftService _draftService;
-    private readonly IProductRepository _productsRepository;
 
     public StepHandler(
         ICreateProductStateCancellationService createProductStateCancellationService,
-        IDraftService draftService, 
-        IProductRepository productsRepository )
+        IDraftRepository draftRepository,
+        IDraftService draftService )
     {
         _createProductStateCancellationService = createProductStateCancellationService;
+        _draftRepository = draftRepository;
         _draftService = draftService;
-        _productsRepository = productsRepository;
     }
 
     public async Task ProcessStepAsync( int productExpirationDays, TelegramContext ctx, CancellationToken token )
     {
-        Draft? draft = await _draftService.FindDraftAsync( DraftType.CreateProduct, token );
+        Draft? draft = await _draftRepository.FirstOrDefaultActiveAsync( ctx.UserModel.User.Id, DraftType.CreateProduct, token );
         CreateProductDraft? prevProductDraft = _draftService.DeserializeDraft<CreateProductDraft>( draft );
-        if ( prevProductDraft is null )
+        if ( draft is null || prevProductDraft is null )
         {
             await _createProductStateCancellationService.CancelProductCreationAsync( ctx, true, token );
             return;
         }
 
-        ctx.UserModel.TelegramUser.State = TelegramUserState.CreateProduct_WaitingProductRequiredCount;
-        await _draftService.UpdateDraft( ctx.UserModel.User.Id, draft, new CreateProductDraft()
-        {
-            Name = prevProductDraft.Name, 
-            ExpirationDays = productExpirationDays
-        }, token );
+        ctx.UserModel.TelegramUser.State = TelegramUserState.CreateProduct_WaitingUnit;
+        prevProductDraft.ExpirationDays = productExpirationDays;
+        await _draftService.UpdateDraft( ctx.UserModel.User.Id, draft, prevProductDraft, token );
 
-        HashSet<decimal> mostPopularRequiredCounts = await GetMostPopularRequiredCountAsync( token );
-        
-        await ctx.SendMessage( 
-            ctx.Resources.Create_EnterRequiredCount( ctx.Locale ),
-            keyboard =>
-            {
-                foreach ( decimal requiredCount  in mostPopularRequiredCounts.OrderBy( x => x ) )
-                {
-                    keyboard.AddButton<
-                        _3_FillRequiredCount.ButtonHandler,
-                        _3_FillRequiredCount.ButtonHandler.InlineData>(
-                        PrettyPrinter.Print( requiredCount ),
-                        new _3_FillRequiredCount.ButtonHandler.InlineData()
-                        {
-                            RequiredCount = requiredCount
-                        } );
-                }
-                
-                return keyboard
-                    .AddNewRow()
-                    .AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) );
-            },
-            token );
+        await SelectUnitButtonHandler.PromptAsync( ctx, draft.Id, token );
     }
-
-    private async Task<HashSet<decimal>> GetMostPopularRequiredCountAsync( CancellationToken token )
-    {
-        List<decimal> result = await _productsRepository.GetMostPopularRequiredCountAsync( token );
-        result.Add( 0 );
-        return result.ToHashSet();
-    }
-
 }

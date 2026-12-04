@@ -1,4 +1,4 @@
-﻿using MeHome.Application.DataAccess;
+using MeHome.Application.DataAccess;
 using MeHome.Application.Drafts;
 using MeHome.Application.Drafts.Datas;
 using MeHome.Application.Products;
@@ -13,6 +13,7 @@ namespace MeHome.TelegramBot.Messages.Handlers.Products.EditProduct.Names;
 
 public class EditProductNameStateHandler : IBotStateHandler
 {
+    private readonly IDraftRepository _draftRepository;
     private readonly IDraftService _draftService;
     private readonly IEditProductMessageSender _editProductMessageSender;
     private readonly IEditProductCancellationService _editProductCancellationService;
@@ -22,12 +23,14 @@ public class EditProductNameStateHandler : IBotStateHandler
     public TelegramUserState State { get; } = TelegramUserState.UpdateProduct_WaitingProductName;
 
     public EditProductNameStateHandler( 
+        IDraftRepository draftRepository,
         IDraftService draftService, 
         IEditProductCancellationService editProductCancellationService,
         IEditProductMessageSender editProductMessageSender,
         IProductRepository productRepository,
         IUnitOfWork unitOfWork )
     {
+        _draftRepository = draftRepository;
         _draftService = draftService;
         _editProductCancellationService = editProductCancellationService;
         _editProductMessageSender = editProductMessageSender;
@@ -37,7 +40,7 @@ public class EditProductNameStateHandler : IBotStateHandler
 
     public async Task HandleAsync( TelegramContext ctx, CancellationToken token )
     {
-        Draft? draft = await _draftService.FindDraftAsync( DraftType.UpdateProduct, token );
+        Draft? draft = await _draftRepository.FirstOrDefaultActiveAsync( ctx.UserModel.User.Id, DraftType.UpdateProduct, token );
         UpdateProductDraft? prevProductDraft = _draftService.DeserializeDraft<UpdateProductDraft>( draft );
         Product? product = prevProductDraft == null
             ? null

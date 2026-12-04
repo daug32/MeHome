@@ -18,9 +18,10 @@ public class ProductRepository : Repository<Product>, IProductRepository
             .ToListAsync( cancellationToken: token );
     }
 
-    public Task<List<decimal>> GetMostPopularRequiredCountAsync( CancellationToken token )
+    public Task<List<decimal>> GetMostPopularRequiredCountAsync( ProductUnit unit, CancellationToken token )
     {
         return DbSet
+            .Where( x => x.Unit == unit )
             .GroupBy( x => x.RequiredCount )
             .OrderByDescending( x => x.Count() )
             .Select( x => x.Key )

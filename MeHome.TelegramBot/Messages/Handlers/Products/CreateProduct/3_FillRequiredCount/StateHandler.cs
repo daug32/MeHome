@@ -1,4 +1,5 @@
-﻿using MeHome.Entities;
+﻿using MeHome.TelegramBot.Messages.Common;
+using MeHome.Entities;
 using MeHome.TelegramBot.Messages.Contexts;
 using MeHome.TelegramBot.Messages.Handlers.StateHandlers;
 
@@ -27,7 +28,7 @@ public class StateHandler : IBotStateHandler
             return;
         }
 
-        if ( !Decimal.TryParse( strProductsRequiredCount, out decimal productsRequiredCount ) )
+        if ( !ProductQuantityParser.TryParse( strProductsRequiredCount, out decimal productsRequiredCount ) )
         {
             await ctx.SendMessage( 
                 ctx.Resources.Validation_NotNumber( ctx.Locale ),

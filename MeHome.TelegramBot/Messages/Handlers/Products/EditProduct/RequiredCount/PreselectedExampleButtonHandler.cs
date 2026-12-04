@@ -1,4 +1,5 @@
-﻿using MeHome.Entities.Telegram;
+﻿using MeHome.Entities;
+using MeHome.Entities.Telegram;
 using MeHome.TelegramBot.Messages.Common;
 using MeHome.TelegramBot.Messages.Contexts;
 using MeHome.TelegramBot.Messages.Handlers.Products.EditProduct.Implementation;
@@ -9,6 +10,7 @@ public class PreselectedExampleButtonHandler : ITelegramButtonHandler
 {
     public class InlineData
     {
+        public long DraftId { get; set; }
         public decimal RequiredCount { get; set; }
     }
     
@@ -31,6 +33,10 @@ public class PreselectedExampleButtonHandler : ITelegramButtonHandler
             return;
         }
 
-        await _stepHandler.ProcessStepAsync( data.RequiredCount, ctx, token );
+        if ( ctx.UserModel.TelegramUser.State != TelegramUserState.UpdateProduct_WaitingProductRequiredCount )
+        {
+            return;
+        }
+        await _stepHandler.ProcessStepAsync( data.RequiredCount, ctx, token, data.DraftId );
     }
 }

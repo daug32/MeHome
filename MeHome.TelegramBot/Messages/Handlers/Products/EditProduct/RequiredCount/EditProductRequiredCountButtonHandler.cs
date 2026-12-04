@@ -43,29 +43,38 @@ public class EditProductRequiredCountButtonHandler : ITelegramButtonHandler
             return;
         }
 
+        var product = await _productRepository.SingleOrDefaultAsync( x => x.Id == data.ProductId, token );
+        if ( product == null )
+        {
+            await ctx.SendMessageWithCancelButtonAsync( ctx.Resources.Product_NotFound( ctx.Locale ), token );
+            return;
+        }
+
         ctx.UserModel.TelegramUser.State = TelegramUserState.UpdateProduct_WaitingProductRequiredCount;
-        await _draftService.CreateDraft(
+        var draft = await _draftService.CreateDraft(
             ctx.UserModel.User.Id,
             DraftType.UpdateProduct, 
             new UpdateProductDraft()
             {
+                Unit = product.Unit,
                 ProductId = data.ProductId 
             }, 
             token );
         await _unitOfWork.SaveChangesAsync( token );
 
-        HashSet<decimal> examples = await GetMostPopularRequiredCountAsync( token );
+        var examples = await _productRepository.GetMostPopularRequiredCountAsync( product.Unit, token );
 
         await ctx.SendMessage(
-            ctx.Resources.Edit_EnterRequiredCount( ctx.Locale ),
+            ctx.Resources.Unit_Required( ctx.Resources.Symbol( product.Unit, ctx.Locale ), ctx.Locale ),
             keyboard =>
             {
-                foreach ( decimal example in examples.OrderBy( x => x ) )
+                foreach ( decimal example in examples.Append( 0 ).Distinct().Order() )
                 {
                     keyboard.AddButton<PreselectedExampleButtonHandler, PreselectedExampleButtonHandler.InlineData>(
-                        PrettyPrinter.Print( example ),
+                        ctx.Resources.Quantity( example, product.Unit, ctx.Locale ),
                         new PreselectedExampleButtonHandler.InlineData()
                         {
+                            DraftId = draft.Id,
                             RequiredCount = example
                         } );
                 }
@@ -77,10 +86,4 @@ public class EditProductRequiredCountButtonHandler : ITelegramButtonHandler
             token );
     }
 
-    public async Task<HashSet<decimal>> GetMostPopularRequiredCountAsync( CancellationToken token )
-    {
-        List<decimal> examples = await _productRepository.GetMostPopularRequiredCountAsync( token );
-        examples.Add( 0 );
-        return examples.ToHashSet();
-    }
 }

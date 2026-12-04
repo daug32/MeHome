@@ -1,4 +1,6 @@
-﻿using MeHome.Application.DataAccess;
+﻿using MeHome.Application.Products;
+using MeHome.TelegramBot.Messages.Common;
+using MeHome.Application.DataAccess;
 using MeHome.Application.Drafts;
 using MeHome.Application.Drafts.Datas;
 using MeHome.Entities;
@@ -9,19 +11,30 @@ namespace MeHome.TelegramBot.Messages.Handlers.Products.RemoveProductBatch;
 
 public class RemoveProductByDateStepHandler : IRemoveProductByDateStepHandler
 {
+    private readonly IProductRepository _products;
+    private readonly IProductBatchRepository _batches;
     private readonly IDraftService _draftService;
     private readonly IUnitOfWork _unitOfWork;
 
     public RemoveProductByDateStepHandler( 
-        IDraftService draftService,
+        IProductRepository products, IProductBatchRepository batches, IDraftService draftService,
         IUnitOfWork unitOfWork )
     {
+        _products = products;
+        _batches = batches;
         _draftService = draftService;
         _unitOfWork = unitOfWork;
     }
 
     public async Task ProcessStepAsync( long batchId, TelegramContext ctx, CancellationToken token )
     {
+        var batch = await _batches.SingleOrDefaultAsync( x => x.Id == batchId && x.Count > 0, token );
+        if ( batch == null )
+        {
+            await ctx.SendMessageWithCancelButtonAsync( ctx.Resources.Batch_NotFound( ctx.Locale ), token );
+            return;
+        }
+        var product = await _products.SingleAsync( x => x.Id == batch.ProductId, token );
         ctx.UserModel.TelegramUser.State = TelegramUserState.ProductBatch_WaitingRemovingCount;
         await _draftService.CreateDraft( 
             ctx.UserModel.User.Id,
@@ -34,7 +47,7 @@ public class RemoveProductByDateStepHandler : IRemoveProductByDateStepHandler
         await _unitOfWork.SaveChangesAsync( token );
 
         await ctx.SendMessage( 
-            ctx.Resources.Batch_UsedCountPrompt( ctx.Locale ),
+            ctx.Resources.Batch_UsedCountPrompt( ctx.Resources.Symbol( product.Unit, ctx.Locale ), ctx.Locale ),
             x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
             token );
     }

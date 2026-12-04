@@ -76,6 +76,8 @@ public class EditProductButtonHandler : ITelegramButtonHandler
                         ProductId = product.Id
                     } )
                 .AddNewRow()
+                .AddButton<Units.ChangeUnitButtonHandler, Units.ChangeUnitButtonHandler.Selection>(
+                    ctx.Resources.Unit_Edit( ctx.Locale ), new Units.ChangeUnitButtonHandler.Selection( product.Id ) )
                 .AddButton<EditProductGroupTypeSelectorButtonHandler, EditProductGroupTypeSelectorButtonHandler.InlineData>( 
                     ctx.Resources.Edit_Group( ctx.Locale ),
                     new EditProductGroupTypeSelectorButtonHandler.InlineData()

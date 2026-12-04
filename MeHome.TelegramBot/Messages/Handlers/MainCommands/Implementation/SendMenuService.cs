@@ -58,9 +58,9 @@ public class GetMissingProductsButtonHandler : ITelegramButtonHandler
 
             var productMessage = ctx.Resources.Missing_Product(
                 product.GetPrettyName(),
-                PrettyPrinter.Print( product.RequiredCount - actualCount ),
-                PrettyPrinter.Print( actualCount ),
-                PrettyPrinter.Print( product.RequiredCount ),
+                ctx.Resources.Quantity( product.RequiredCount - actualCount, product.Unit, ctx.Locale ),
+                ctx.Resources.Quantity( actualCount, product.Unit, ctx.Locale ),
+                ctx.Resources.Quantity( product.RequiredCount, product.Unit, ctx.Locale ),
                 ctx.Locale );
             missingProducts.Add( productMessage );
         }

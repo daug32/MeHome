@@ -1,4 +1,4 @@
-﻿using MeHome.Application.DataAccess;
+using MeHome.Application.DataAccess;
 using MeHome.Application.Drafts;
 using MeHome.Application.Drafts.Datas;
 using MeHome.Application.Products;
@@ -15,6 +15,7 @@ namespace MeHome.TelegramBot.Messages.Handlers.Products.SetProductBatchCount;
 public class SetProductBatchCountByDateStateHandler : IBotStateHandler
 {
     private readonly IProductBatchRepository _productBatchRepository;
+    private readonly IDraftRepository _draftRepository;
     private readonly IDraftService _draftService;
     private readonly IUnitOfWork _unitOfWork;
     private readonly ISendProductsListService _sendProductsListService;
@@ -23,12 +24,14 @@ public class SetProductBatchCountByDateStateHandler : IBotStateHandler
     public TelegramUserState State { get; } = TelegramUserState.ProductBatch_WaitingSettingCount;
 
     public SetProductBatchCountByDateStateHandler(
+        IDraftRepository draftRepository,
         IDraftService draftService,
         IProductBatchRepository productBatchRepository,
         IUnitOfWork unitOfWork, 
         ISendProductsListService sendProductsListService, 
         IProductRepository productRepository )
     {
+        _draftRepository = draftRepository;
         _draftService = draftService;
         _productBatchRepository = productBatchRepository;
         _unitOfWork = unitOfWork;
@@ -38,12 +41,12 @@ public class SetProductBatchCountByDateStateHandler : IBotStateHandler
 
     public async Task HandleAsync( TelegramContext ctx, CancellationToken token )
     {
-        Draft? draft = await _draftService.FindDraftAsync( DraftType.RemoveProductBatch, token );
+        Draft? draft = await _draftRepository.FirstOrDefaultActiveAsync( ctx.UserModel.User.Id, DraftType.RemoveProductBatch, token );
         RemoveProductBatchDraft? batchDraft = _draftService.DeserializeDraft<RemoveProductBatchDraft>( draft );
         ProductBatch? batch = batchDraft == null
             ? null
             : await _productBatchRepository.SingleOrDefaultAsync(
-                x => x.Id == batchDraft.BatchId,
+                x => x.Id == batchDraft.BatchId && x.Count > 0,
                 token );
         if ( batch is null )
         {
@@ -64,7 +67,7 @@ public class SetProductBatchCountByDateStateHandler : IBotStateHandler
             return;
         }
 
-        if ( !Decimal.TryParse( strCount, out decimal count ) )
+        if ( !ProductQuantityParser.TryParse( strCount, out decimal count ) )
         {
             await ctx.SendMessage(
                 ctx.Resources.Validation_NotNumber( ctx.Locale ),
@@ -91,9 +94,10 @@ public class SetProductBatchCountByDateStateHandler : IBotStateHandler
             x => x.Id == batch.ProductId,
             token );
 
+        decimal total = await _productBatchRepository.CountAvailableProductsAsync( product.Id, token );
         await _sendProductsListService.SendProductsListAsync(
             ctx,
-            ctx.Resources.Batch_Total( PrettyPrinter.Print( count ), product.RequiredCount, ctx.Locale ),
+            ctx.Resources.Batch_Total( ctx.Resources.Quantity( total, product.Unit, ctx.Locale ), ctx.Resources.Quantity( product.RequiredCount, product.Unit, ctx.Locale ), ctx.Locale ),
             token );
     }
 }

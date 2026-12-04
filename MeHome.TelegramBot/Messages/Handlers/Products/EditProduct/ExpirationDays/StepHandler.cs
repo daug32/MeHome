@@ -1,4 +1,4 @@
-﻿using MeHome.Application.DataAccess;
+using MeHome.Application.DataAccess;
 using MeHome.Application.Drafts;
 using MeHome.Application.Drafts.Datas;
 using MeHome.Application.Products;
@@ -12,6 +12,7 @@ namespace MeHome.TelegramBot.Messages.Handlers.Products.EditProduct.ExpirationDa
 
 public class StepHandler : IStepHandler
 {
+    private readonly IDraftRepository _draftRepository;
     private readonly IDraftService _draftService;
     private readonly IEditProductMessageSender _editProductMessageSender;
     private readonly IEditProductCancellationService _editProductCancellationService;
@@ -19,12 +20,14 @@ public class StepHandler : IStepHandler
     private readonly IUnitOfWork _unitOfWork;
 
     public StepHandler( 
+        IDraftRepository draftRepository,
         IDraftService draftService, 
         IEditProductMessageSender editProductMessageSender, 
         IEditProductCancellationService editProductCancellationService,
         IProductRepository productRepository, 
         IUnitOfWork unitOfWork )
     {
+        _draftRepository = draftRepository;
         _draftService = draftService;
         _editProductMessageSender = editProductMessageSender;
         _editProductCancellationService = editProductCancellationService;
@@ -34,7 +37,7 @@ public class StepHandler : IStepHandler
 
     public async Task ProcessStepAsync( int newExpirationDays, TelegramContext ctx, CancellationToken token )
     {
-        Draft? draft = await _draftService.FindDraftAsync( DraftType.UpdateProduct, token );
+        Draft? draft = await _draftRepository.FirstOrDefaultActiveAsync( ctx.UserModel.User.Id, DraftType.UpdateProduct, token );
         UpdateProductDraft? prevProductDraft = _draftService.DeserializeDraft<UpdateProductDraft>( draft );
         Product? product = prevProductDraft == null
             ? null

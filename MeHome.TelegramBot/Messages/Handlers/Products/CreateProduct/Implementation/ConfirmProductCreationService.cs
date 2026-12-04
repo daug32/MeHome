@@ -26,8 +26,8 @@ public class ConfirmProductCreationService : IConfirmProductCreationService
         string message = ctx.Resources.Create_ConfirmDetails(
             Product.GetPrettyName( draft.Name ),
             draft.ExpirationDays,
-            PrettyPrinter.Print( draft.ActualCount ),
-            PrettyPrinter.Print( draft.RequiredCount ),
+            ctx.Resources.Quantity( draft.ActualCount, draft.Unit, ctx.Locale ),
+            ctx.Resources.Quantity( draft.RequiredCount, draft.Unit, ctx.Locale ),
             ctx.Resources.TranslateGroup( draft.GroupType, ctx.Locale ),
             ctx.Locale );
 

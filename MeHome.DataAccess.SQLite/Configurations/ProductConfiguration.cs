@@ -14,6 +14,7 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
         builder.Property( x => x.Id );
         builder.Property( x => x.Name ).IsRequired();
         builder.HasIndex( x => x.Name ).IsUnique();
+        builder.Property( x => x.Unit ).HasDefaultValue( ProductUnit.Piece ).IsRequired();
         builder.Property( x => x.GroupType ).HasDefaultValue( ProductGroupType.Other ).IsRequired();
         builder.Property( x => x.ExpirationDays ).IsRequired();
         builder.Property( x => x.RequiredCount ).IsRequired();

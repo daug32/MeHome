@@ -10,10 +10,12 @@ public class Product
     public decimal RequiredCount { get; private set; } = 0;
     public decimal DefaultCountDecrement { get; private set; }
     public ProductGroupType GroupType { get; private set; }
+    public ProductUnit Unit { get; private set; }
 
-    public Product( string name, decimal defaultCountDecrement )
+    public Product( string name, decimal defaultCountDecrement, ProductUnit unit = ProductUnit.Piece )
     {
         Name = SerializeName( name ) ?? throw new ArgumentException( "Name was not provided" );
+        Unit = unit;
         DefaultCountDecrement = defaultCountDecrement;
         GroupType = ProductGroupType.Other;
     }
@@ -65,6 +67,29 @@ public class Product
         }
 
         return strBuilder.ToString();
+    }
+
+    /// <summary>Заменяет остатки при смене единицы и возвращает новую партию.</summary>
+    public ProductBatch ChangeUnit( ProductUnit unit, decimal actualCount, decimal requiredCount, IReadOnlyCollection<ProductBatch> batches )
+    {
+        if ( !Enum.IsDefined( unit ) || unit == Unit )
+        {
+            throw new ArgumentException( "Expected a different product unit.", nameof( unit ) );
+        }
+        ArgumentOutOfRangeException.ThrowIfNegative( actualCount );
+        ArgumentOutOfRangeException.ThrowIfNegative( requiredCount );
+        if ( batches.Any( batch => batch.ProductId != Id ) )
+        {
+            throw new ArgumentException( "Batch belongs to another product.", nameof( batches ) );
+        }
+
+        foreach ( ProductBatch batch in batches )
+        {
+            batch.Count = 0;
+        }
+        Unit = unit;
+        RequiredCount = requiredCount;
+        return new ProductBatch( Id, actualCount );
     }
 
     public void Update( UpdateProductCommand command )

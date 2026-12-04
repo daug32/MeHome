@@ -40,7 +40,12 @@ namespace MeHome.Migrations.Migrations
                     b.Property<DateTime>("UpdateDateUtc")
                         .HasColumnType("TEXT");
 
+                    b.Property<long>("UserId")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("UserId", "Type", "IsCompleted");
 
                     b.ToTable("Drafts", (string)null);
                 });
@@ -68,6 +73,11 @@ namespace MeHome.Migrations.Migrations
 
                     b.Property<decimal>("RequiredCount")
                         .HasColumnType("TEXT");
+
+                    b.Property<int>("Unit")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasDefaultValue(0);
 
                     b.HasKey("Id");
 
@@ -197,6 +207,15 @@ namespace MeHome.Migrations.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("UserActionLogs", (string)null);
+                });
+
+            modelBuilder.Entity("MeHome.Entities.Drafts.Draft", b =>
+                {
+                    b.HasOne("MeHome.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("MeHome.Entities.Products.ProductBatch", b =>
