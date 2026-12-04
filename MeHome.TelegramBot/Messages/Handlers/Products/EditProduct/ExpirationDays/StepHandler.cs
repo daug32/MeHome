@@ -52,7 +52,7 @@ public class StepHandler : IStepHandler
             product.Name,
             newExpirationDays,
             product.RequiredCount,
-            ProductGroupType.Other ) );
+            product.GroupType ) );
         ctx.UserModel.TelegramUser.State = TelegramUserState.Free;
         await _draftService.CompleteDraftAsync( ctx.UserModel.User.Id, draft, token );
         await _unitOfWork.SaveChangesAsync( token );

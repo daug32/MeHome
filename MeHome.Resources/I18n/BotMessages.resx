@@ -22,6 +22,9 @@
   <data name="Batch_RemainingCountPrompt" xml:space="preserve">
     <value>Сколько продуктов осталось?</value>
   </data>
+  <data name="Batch_SelectForRemainingCount" xml:space="preserve">
+    <value>Для какой партии указать остаток?</value>
+  </data>
   <data name="Batch_SelectUsed" xml:space="preserve">
     <value>Какую партию вы использовали?</value>
   </data>

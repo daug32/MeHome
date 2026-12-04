@@ -9,6 +9,8 @@ public interface ITelegramBotResource
     string Batch_NotFound( string locale );
     string Batch_PurchasedCountPrompt( string locale );
     string Batch_RemainingCountPrompt( string locale );
+    /// <summary>Предлагает выбрать партию, для которой пользователь укажет остаток.</summary>
+    string Batch_SelectForRemainingCount( string locale );
     string Batch_SelectUsed( string locale );
     string Batch_SetCount( string locale );
     string Batch_Total( string count, decimal requiredCount, string locale );

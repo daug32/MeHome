@@ -4,7 +4,6 @@ using MeHome.Entities.Telegram;
 using MeHome.TelegramBot.Messages.Common;
 using MeHome.TelegramBot.Messages.Contexts;
 using MeHome.TelegramBot.Messages.Handlers.Products.Implementation;
-using MeHome.TelegramBot.Messages.Handlers.Products.RemoveProductBatch;
 
 namespace MeHome.TelegramBot.Messages.Handlers.Products.SetProductBatchCount;
 
@@ -47,7 +46,7 @@ public class SetProductBatchCountButtonHandler : ITelegramButtonHandler
         }
 
         await ctx.SendMessage( 
-            ctx.Resources.Batch_SelectUsed( ctx.Locale ),
+            ctx.Resources.Batch_SelectForRemainingCount( ctx.Locale ),
             keyboard =>
             {
                 foreach ( ProductBatch batch in batches.OrderBy( x => x.AdditionDateTimeUtc ) )
@@ -58,7 +57,7 @@ public class SetProductBatchCountButtonHandler : ITelegramButtonHandler
 
                     keyboard
                         .AddNewRow()
-                        .AddButton<RemoveProductBatchByDateSelectDateButtonHandler,
+                        .AddButton<SetProductBatchCountByDateSelectDateButtonHandler,
                             SetProductBatchCountByDateSelectDateButtonHandler.InlineData>(
                             btnText,
                             new SetProductBatchCountByDateSelectDateButtonHandler.InlineData()

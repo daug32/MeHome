@@ -31,6 +31,9 @@ internal sealed class TelegramBotResource : ITelegramBotResource
     public string Batch_RemainingCountPrompt( string locale ) =>
         Translate( nameof( Batch_RemainingCountPrompt ), locale );
 
+    public string Batch_SelectForRemainingCount( string locale ) =>
+        Translate( nameof( Batch_SelectForRemainingCount ), locale );
+
     public string Batch_SelectUsed( string locale ) =>
         Translate( nameof( Batch_SelectUsed ), locale );
 
