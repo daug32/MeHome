@@ -1,0 +1,43 @@
+using Common.Configuration;
+using Common.Configuration.Helpers;
+using MeHome.Application;
+using MeHome.DataAccess.SQLite;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+
+namespace MeHome.TelegramBot;
+
+internal static class Program
+{
+    public static async Task Main( string[] args )
+    {
+        try
+        {
+            HostApplicationBuilder builder = Host.CreateApplicationBuilder( args );
+            builder.ConfigureContainer(
+                new DefaultServiceProviderFactory(
+                    new ServiceProviderOptions
+                    {
+                        ValidateOnBuild = true, 
+                        ValidateScopes = true
+                    } ) );
+
+            builder.Configuration.AddCommonConfiguration();
+
+            builder.Services
+                .AddConfigurations( builder.Configuration )
+                .AddApplication()
+                .AddDataAccess( builder.Configuration )
+                .AddTelegram( builder.Configuration );
+
+            using IHost host = builder.Build();
+
+            await host.RunAsync();
+        }
+        catch ( Exception exception )
+        {
+            await Console.Error.WriteLineAsync( exception.Message );
+            Environment.ExitCode = 1;
+        }
+    }
+}

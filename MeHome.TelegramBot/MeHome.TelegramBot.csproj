@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.14" />
+        <PackageReference Include="Telegram.Bot" Version="22.10.3.3" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Common.Assemblies\Common.Assemblies.csproj" />
+        <ProjectReference Include="..\Common.Configuration\Common.Configuration.csproj" />
+        <ProjectReference Include="..\MeHome.Application\MeHome.Application.csproj" />
+        <ProjectReference Include="..\MeHome.DataAccess.SQLite\MeHome.DataAccess.SQLite.csproj" />
+    </ItemGroup>
+
+</Project>

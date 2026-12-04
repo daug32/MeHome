@@ -1,0 +1,66 @@
+﻿using MeHome.Application.DataAccess;
+using MeHome.Application.Drafts;
+using MeHome.Application.Drafts.Datas;
+using MeHome.Application.Products;
+using MeHome.Entities;
+using MeHome.Entities.Drafts;
+using MeHome.Entities.Products;
+using MeHome.TelegramBot.Messages.Contexts;
+using MeHome.TelegramBot.Messages.Handlers.Products.EditProduct.Implementation;
+
+namespace MeHome.TelegramBot.Messages.Handlers.Products.EditProduct.RequiredCount;
+
+public class StepHandler : IStepHandler
+{
+    private readonly IDraftService _draftService;
+    private readonly IEditProductMessageSender _editProductMessageSender;
+    private readonly IEditProductCancellationService _editProductCancellationService;
+    private readonly IProductRepository _productRepository;
+    private readonly IUnitOfWork _unitOfWork;
+
+    public StepHandler(
+        IDraftService draftService,
+        IEditProductMessageSender editProductMessageSender,
+        IEditProductCancellationService editProductCancellationService,
+        IProductRepository productRepository,
+        IUnitOfWork unitOfWork )
+    {
+        _draftService = draftService;
+        _editProductMessageSender = editProductMessageSender;
+        _editProductCancellationService = editProductCancellationService;
+        _productRepository = productRepository;
+        _unitOfWork = unitOfWork;
+    }
+
+    public async Task ProcessStepAsync( decimal newRequiredCount, TelegramContext ctx, CancellationToken token )
+    {
+        Draft? draft = await _draftService.FindDraftAsync( DraftType.UpdateProduct, token );
+        UpdateProductDraft? prevProductDraft = _draftService.DeserializeDraft<UpdateProductDraft>( draft );
+        Product? product = prevProductDraft == null
+            ? null
+            : await _productRepository.SingleOrDefaultAsync(
+                x => x.Id == prevProductDraft.ProductId,
+                token );
+        
+        if ( product is null )
+        {
+            await _editProductCancellationService.CancelAsync( ctx, true, token );
+            return;
+        }
+
+        product.Update( new UpdateProductCommand(
+            product.Name,
+            product.ExpirationDays,
+            newRequiredCount,
+            ProductGroupType.Other ) );
+        ctx.UserModel.TelegramUser.State = TelegramUserState.Free;
+        await _draftService.CompleteDraftAsync( ctx.UserModel.User.Id, draft, token );
+        await _unitOfWork.SaveChangesAsync( token );
+
+        await _editProductMessageSender.SendMessageAsync(
+            ctx,
+            product,
+            "Желаемое число продуктов изменено",
+            token );
+    }
+}

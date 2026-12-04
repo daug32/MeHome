@@ -1,0 +1,88 @@
+﻿using MeHome.Application.DataAccess;
+using MeHome.Application.Drafts;
+using MeHome.Application.Drafts.Datas;
+using MeHome.Application.Products;
+using MeHome.Entities;
+using MeHome.Entities.Drafts;
+using MeHome.Entities.Products;
+using MeHome.TelegramBot.Messages.Contexts;
+using MeHome.TelegramBot.Messages.Handlers.Products.EditProduct.Implementation;
+using MeHome.TelegramBot.Messages.Handlers.StateHandlers;
+
+namespace MeHome.TelegramBot.Messages.Handlers.Products.EditProduct.Names;
+
+public class EditProductNameStateHandler : IBotStateHandler
+{
+    private readonly IDraftService _draftService;
+    private readonly IEditProductMessageSender _editProductMessageSender;
+    private readonly IEditProductCancellationService _editProductCancellationService;
+    private readonly IProductRepository _productRepository;
+    private readonly IUnitOfWork _unitOfWork;
+
+    public TelegramUserState State { get; } = TelegramUserState.UpdateProduct_WaitingProductName;
+
+    public EditProductNameStateHandler( 
+        IDraftService draftService, 
+        IEditProductCancellationService editProductCancellationService,
+        IEditProductMessageSender editProductMessageSender,
+        IProductRepository productRepository,
+        IUnitOfWork unitOfWork )
+    {
+        _draftService = draftService;
+        _editProductCancellationService = editProductCancellationService;
+        _editProductMessageSender = editProductMessageSender;
+        _productRepository = productRepository;
+        _unitOfWork = unitOfWork;
+    }
+
+    public async Task HandleAsync( TelegramContext ctx, CancellationToken token )
+    {
+        Draft? draft = await _draftService.FindDraftAsync( DraftType.UpdateProduct, token );
+        UpdateProductDraft? prevProductDraft = _draftService.DeserializeDraft<UpdateProductDraft>( draft );
+        Product? product = prevProductDraft == null
+            ? null
+            : await _productRepository.SingleOrDefaultAsync(
+                x => x.Id == prevProductDraft.ProductId,
+                token );
+        
+        if ( product is null )
+        {
+            await _editProductCancellationService.CancelAsync( ctx, true, token );
+            return;
+        }
+
+        string? productNewName = Product.SerializeName( ctx.Message );
+        if ( String.IsNullOrWhiteSpace( productNewName ) )
+        {
+            await ctx.SendMessage( 
+                "Нужно укзаать название продукта текстом", 
+                x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                token );
+            return;
+        }
+
+        if ( await _productRepository.AnyAsync( x => x.Name == productNewName, token ) )
+        {
+            await ctx.SendMessage(
+                "Такой продукт уже есть",
+                x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                token );
+            return;
+        }
+
+        product.Update( new UpdateProductCommand(
+            productNewName,
+            product.ExpirationDays,
+            product.RequiredCount,
+            ProductGroupType.Other ) );
+        ctx.UserModel.TelegramUser.State = TelegramUserState.Free;
+        await _draftService.CompleteDraftAsync( ctx.UserModel.User.Id, draft, token );
+        await _unitOfWork.SaveChangesAsync( token );
+
+        await _editProductMessageSender.SendMessageAsync(
+            ctx,
+            product,
+            "Название продукта изменено",
+            token );
+    }
+}

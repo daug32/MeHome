@@ -1,0 +1,21 @@
+﻿namespace MeHome.Entities;
+
+// ReSharper disable InconsistentNaming
+public enum TelegramUserState
+{
+    Free = 1,
+
+    CreateProduct_WaitingProductName = 2,
+    CreateProduct_WaitingProductExpirationDays = 3,
+    CreateProduct_WaitingProductRequiredCount = 4,
+    CreateProduct_WaitingProductActualCount = 11,
+    CreateProduct_WaitingConfirmation = 5,
+
+    UpdateProduct_WaitingProductName = 6,
+    UpdateProduct_WaitingProductExpirationDays = 7,
+    UpdateProduct_WaitingProductRequiredCount = 8,
+    
+    ProductBatch_WaitingAdditionCount = 9,
+    ProductBatch_WaitingRemovingCount = 10,
+    ProductBatch_WaitingSettingCount = 12,
+}
