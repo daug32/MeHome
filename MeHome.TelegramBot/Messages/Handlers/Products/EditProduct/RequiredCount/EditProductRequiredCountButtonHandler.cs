@@ -57,7 +57,7 @@ public class EditProductRequiredCountButtonHandler : ITelegramButtonHandler
         HashSet<decimal> examples = await GetMostPopularRequiredCountAsync( token );
 
         await ctx.SendMessage(
-            "Введите желаемое число продуктов, которое необходимо иметь в запасе:",
+            ctx.Resources.Edit_EnterRequiredCount( ctx.Locale ),
             keyboard =>
             {
                 foreach ( decimal example in examples.OrderBy( x => x ) )
@@ -72,7 +72,7 @@ public class EditProductRequiredCountButtonHandler : ITelegramButtonHandler
                 
                 return keyboard
                     .AddNewRow()
-                    .AddButton<ListProductsButtonHandler>( "« Назад к списку продуктов" );
+                    .AddButton<ListProductsButtonHandler>( ctx.Resources.Products_BackToList( ctx.Locale ) );
             },
             token );
     }

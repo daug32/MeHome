@@ -39,22 +39,21 @@ public class RemoveProductButtonHandler : ITelegramButtonHandler
         }
 
         var message = 
-            $"\"{product.GetPrettyName()}\"" +
-            $"\nВы уверены, что хотите удалить этот продукт?";
+            ctx.Resources.Remove_Confirm( product.GetPrettyName(), ctx.Locale );
 
         await ctx.SendMessage(
             message,
             x => x
-                .AddButton<RemoveProductConfirmButtonHandler, RemoveProductConfirmButtonHandler.InlineData>( "Да", new RemoveProductConfirmButtonHandler.InlineData()
+                .AddButton<RemoveProductConfirmButtonHandler, RemoveProductConfirmButtonHandler.InlineData>( ctx.Resources.Common_Yes( ctx.Locale ), new RemoveProductConfirmButtonHandler.InlineData()
                 {
                     ProductId = productInlineData!.ProductId
                 } )
-                .AddButton<ListProductsButtonHandler>( "Нет" ),
+                .AddButton<ListProductsButtonHandler>( ctx.Resources.Common_No( ctx.Locale ) ),
             token );
     }
 
     private Task SendProductIsAlreadyDeletedMessageAsync( TelegramContext ctx, CancellationToken token )
     {
-        return ctx.SendMessage( "Продукт уже удален", token );
+        return ctx.SendMessage( ctx.Resources.Remove_AlreadyDeleted( ctx.Locale ), token );
     }
 }

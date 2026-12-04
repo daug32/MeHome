@@ -1,0 +1,297 @@
+using System.Globalization;
+using System.Resources;
+
+namespace MeHome.Resources;
+
+internal sealed class TelegramBotResource : ITelegramBotResource
+{
+    private static readonly ResourceManager Messages = new( "MeHome.Resources.I18n.BotMessages", typeof( TelegramBotResource ).Assembly );
+
+    private static string Translate( string key, string locale )
+    {
+        return Messages.GetString( key, CultureInfo.GetCultureInfo( locale ) )
+            ?? throw new MissingManifestResourceException( $"Missing translation '{key}' for locale '{locale}'." );
+    }
+
+    public string Batch_Added( decimal count, string name, string locale ) =>
+        String.Format( Translate( nameof( Batch_Added ), locale ), count, name );
+
+    public string Batch_Buy( string locale ) =>
+        Translate( nameof( Batch_Buy ), locale );
+
+    public string Batch_EnterUsedCount( string locale ) =>
+        Translate( nameof( Batch_EnterUsedCount ), locale );
+
+    public string Batch_NotFound( string locale ) =>
+        Translate( nameof( Batch_NotFound ), locale );
+
+    public string Batch_PurchasedCountPrompt( string locale ) =>
+        Translate( nameof( Batch_PurchasedCountPrompt ), locale );
+
+    public string Batch_RemainingCountPrompt( string locale ) =>
+        Translate( nameof( Batch_RemainingCountPrompt ), locale );
+
+    public string Batch_SelectUsed( string locale ) =>
+        Translate( nameof( Batch_SelectUsed ), locale );
+
+    public string Batch_SetCount( string locale ) =>
+        Translate( nameof( Batch_SetCount ), locale );
+
+    public string Batch_Total( string count, decimal requiredCount, string locale ) =>
+        String.Format( Translate( nameof( Batch_Total ), locale ), count, requiredCount );
+
+    public string Batch_Use( string locale ) =>
+        Translate( nameof( Batch_Use ), locale );
+
+    public string Batch_Used( string count, string name, string remainingCount, string locale ) =>
+        String.Format( Translate( nameof( Batch_Used ), locale ), count, name, remainingCount );
+
+    public string Batch_UsedCountPrompt( string locale ) =>
+        Translate( nameof( Batch_UsedCountPrompt ), locale );
+
+    public string Common_Cancel( string locale ) =>
+        Translate( nameof( Common_Cancel ), locale );
+
+    public string Common_No( string locale ) =>
+        Translate( nameof( Common_No ), locale );
+
+    public string Common_Yes( string locale ) =>
+        Translate( nameof( Common_Yes ), locale );
+
+    public string Create_ActualCountExpected( string locale ) =>
+        Translate( nameof( Create_ActualCountExpected ), locale );
+
+    public string Create_Completed( string name, string locale ) =>
+        String.Format( Translate( nameof( Create_Completed ), locale ), name );
+
+    public string Create_ConfirmDetails( string? name, int expirationDays, string actualCount, string requiredCount, string group, string locale ) =>
+        String.Format( Translate( nameof( Create_ConfirmDetails ), locale ), name, expirationDays, actualCount, requiredCount, group );
+
+    public string Create_ConfirmPrompt( string locale ) =>
+        Translate( nameof( Create_ConfirmPrompt ), locale );
+
+    public string Create_EnterActualCount( string locale ) =>
+        Translate( nameof( Create_EnterActualCount ), locale );
+
+    public string Create_EnterExpirationDays( string locale ) =>
+        Translate( nameof( Create_EnterExpirationDays ), locale );
+
+    public string Create_EnterName( string locale ) =>
+        Translate( nameof( Create_EnterName ), locale );
+
+    public string Create_EnterRequiredCount( string locale ) =>
+        Translate( nameof( Create_EnterRequiredCount ), locale );
+
+    public string Create_ExpirationDaysExpected( string locale ) =>
+        Translate( nameof( Create_ExpirationDaysExpected ), locale );
+
+    public string Create_InvalidActualCount( string locale ) =>
+        Translate( nameof( Create_InvalidActualCount ), locale );
+
+    public string Create_InvalidExpirationDays( string locale ) =>
+        Translate( nameof( Create_InvalidExpirationDays ), locale );
+
+    public string Create_InvalidRequiredCount( string locale ) =>
+        Translate( nameof( Create_InvalidRequiredCount ), locale );
+
+    public string Create_NameAlreadyRegistered( string locale ) =>
+        Translate( nameof( Create_NameAlreadyRegistered ), locale );
+
+    public string Create_NameExpected( string locale ) =>
+        Translate( nameof( Create_NameExpected ), locale );
+
+    public string Create_RequiredCountExpected( string locale ) =>
+        Translate( nameof( Create_RequiredCountExpected ), locale );
+
+    public string Create_SelectGroup( string locale ) =>
+        Translate( nameof( Create_SelectGroup ), locale );
+
+    public string Draft_NotFound( string locale ) =>
+        Translate( nameof( Draft_NotFound ), locale );
+
+    public string Edit_EnterExpirationDays( string locale ) =>
+        Translate( nameof( Edit_EnterExpirationDays ), locale );
+
+    public string Edit_EnterName( string locale ) =>
+        Translate( nameof( Edit_EnterName ), locale );
+
+    public string Edit_EnterRequiredCount( string locale ) =>
+        Translate( nameof( Edit_EnterRequiredCount ), locale );
+
+    public string Edit_ExpirationDays( string locale ) =>
+        Translate( nameof( Edit_ExpirationDays ), locale );
+
+    public string Edit_ExpirationDaysChanged( string locale ) =>
+        Translate( nameof( Edit_ExpirationDaysChanged ), locale );
+
+    public string Edit_Group( string locale ) =>
+        Translate( nameof( Edit_Group ), locale );
+
+    public string Edit_GroupChanged( string locale ) =>
+        Translate( nameof( Edit_GroupChanged ), locale );
+
+    public string Edit_InvalidExpirationDays( string locale ) =>
+        Translate( nameof( Edit_InvalidExpirationDays ), locale );
+
+    public string Edit_InvalidRequiredCount( string locale ) =>
+        Translate( nameof( Edit_InvalidRequiredCount ), locale );
+
+    public string Edit_Name( string locale ) =>
+        Translate( nameof( Edit_Name ), locale );
+
+    public string Edit_NameAlreadyExists( string locale ) =>
+        Translate( nameof( Edit_NameAlreadyExists ), locale );
+
+    public string Edit_NameChanged( string locale ) =>
+        Translate( nameof( Edit_NameChanged ), locale );
+
+    public string Edit_NameExpected( string locale ) =>
+        Translate( nameof( Edit_NameExpected ), locale );
+
+    public string Edit_RequiredCount( string locale ) =>
+        Translate( nameof( Edit_RequiredCount ), locale );
+
+    public string Edit_RequiredCountChanged( string locale ) =>
+        Translate( nameof( Edit_RequiredCountChanged ), locale );
+
+    public string Edit_SelectField( string card, string locale ) =>
+        String.Format( Translate( nameof( Edit_SelectField ), locale ), card );
+
+    public string Group_BakedGoods( string locale ) =>
+        Translate( nameof( Group_BakedGoods ), locale );
+
+    public string Group_ButterBread( string locale ) =>
+        Translate( nameof( Group_ButterBread ), locale );
+
+    public string Group_CannedGoods( string locale ) =>
+        Translate( nameof( Group_CannedGoods ), locale );
+
+    public string Group_Fruits( string locale ) =>
+        Translate( nameof( Group_Fruits ), locale );
+
+    public string Group_GroatsAndPasta( string locale ) =>
+        Translate( nameof( Group_GroatsAndPasta ), locale );
+
+    public string Group_Meat( string locale ) =>
+        Translate( nameof( Group_Meat ), locale );
+
+    public string Group_MilkBased( string locale ) =>
+        Translate( nameof( Group_MilkBased ), locale );
+
+    public string Group_Other( string locale ) =>
+        Translate( nameof( Group_Other ), locale );
+
+    public string Group_Pets( string locale ) =>
+        Translate( nameof( Group_Pets ), locale );
+
+    public string Group_Sauces( string locale ) =>
+        Translate( nameof( Group_Sauces ), locale );
+
+    public string Group_SelfCooked( string locale ) =>
+        Translate( nameof( Group_SelfCooked ), locale );
+
+    public string Group_Spices( string locale ) =>
+        Translate( nameof( Group_Spices ), locale );
+
+    public string Group_Sweets( string locale ) =>
+        Translate( nameof( Group_Sweets ), locale );
+
+    public string Group_TeaAndCoffee( string locale ) =>
+        Translate( nameof( Group_TeaAndCoffee ), locale );
+
+    public string Group_Vegetables( string locale ) =>
+        Translate( nameof( Group_Vegetables ), locale );
+
+    public string Help_Commands( string commands, string locale ) =>
+        String.Format( Translate( nameof( Help_Commands ), locale ), commands );
+
+    public string Help_Description( string locale ) =>
+        Translate( nameof( Help_Description ), locale );
+
+    public string Help_UnknownCommand( string command, string locale ) =>
+        String.Format( Translate( nameof( Help_UnknownCommand ), locale ), command );
+
+    public string Menu_Back( string locale ) =>
+        Translate( nameof( Menu_Back ), locale );
+
+    public string Menu_BackToMenu( string locale ) =>
+        Translate( nameof( Menu_BackToMenu ), locale );
+
+    public string Menu_Description( string locale ) =>
+        Translate( nameof( Menu_Description ), locale );
+
+    public string Menu_Title( string locale ) =>
+        Translate( nameof( Menu_Title ), locale );
+
+    public string Missing_List( string products, string locale ) =>
+        String.Format( Translate( nameof( Missing_List ), locale ), products );
+
+    public string Missing_None( string locale ) =>
+        Translate( nameof( Missing_None ), locale );
+
+    public string Missing_Product( string name, string missingCount, string actualCount, string requiredCount, string locale ) =>
+        String.Format( Translate( nameof( Missing_Product ), locale ), name, missingCount, actualCount, requiredCount );
+
+    public string Missing_Show( string locale ) =>
+        Translate( nameof( Missing_Show ), locale );
+
+    public string Operation_Cancelled( string locale ) =>
+        Translate( nameof( Operation_Cancelled ), locale );
+
+    public string Product_BackToGroup( string group, string locale ) =>
+        String.Format( Translate( nameof( Product_BackToGroup ), locale ), group );
+
+    public string Product_Card( string name, int expirationDays, string actualCount, string requiredCount, string group, string locale ) =>
+        String.Format( Translate( nameof( Product_Card ), locale ), name, expirationDays, actualCount, requiredCount, group );
+
+    public string Product_Edit( string locale ) =>
+        Translate( nameof( Product_Edit ), locale );
+
+    public string Product_NotFound( string locale ) =>
+        Translate( nameof( Product_NotFound ), locale );
+
+    public string Product_Remove( string locale ) =>
+        Translate( nameof( Product_Remove ), locale );
+
+    public string Product_SelectGroup( string? name, string locale ) =>
+        String.Format( Translate( nameof( Product_SelectGroup ), locale ), name );
+
+    public string Products_Add( string locale ) =>
+        Translate( nameof( Products_Add ), locale );
+
+    public string Products_Back( string locale ) =>
+        Translate( nameof( Products_Back ), locale );
+
+    public string Products_BackToList( string locale ) =>
+        Translate( nameof( Products_BackToList ), locale );
+
+    public string Products_ListItem( string name, string actualCount, string requiredCount, string locale ) =>
+        String.Format( Translate( nameof( Products_ListItem ), locale ), name, actualCount, requiredCount );
+
+    public string Products_Title( string locale ) =>
+        Translate( nameof( Products_Title ), locale );
+
+    public string Products_View( string locale ) =>
+        Translate( nameof( Products_View ), locale );
+
+    public string Registration_AnotherUser( string locale ) =>
+        Translate( nameof( Registration_AnotherUser ), locale );
+
+    public string Registration_Completed( string username, string locale ) =>
+        String.Format( Translate( nameof( Registration_Completed ), locale ), username );
+
+    public string Remove_AlreadyDeleted( string locale ) =>
+        Translate( nameof( Remove_AlreadyDeleted ), locale );
+
+    public string Remove_Completed( string name, string locale ) =>
+        String.Format( Translate( nameof( Remove_Completed ), locale ), name );
+
+    public string Remove_Confirm( string name, string locale ) =>
+        String.Format( Translate( nameof( Remove_Confirm ), locale ), name );
+
+    public string Validation_InvalidCount( string locale ) =>
+        Translate( nameof( Validation_InvalidCount ), locale );
+
+    public string Validation_NotNumber( string locale ) =>
+        Translate( nameof( Validation_NotNumber ), locale );
+}

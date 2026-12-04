@@ -57,7 +57,7 @@ public class EditProductExpirationDaysButtonHandler : ITelegramButtonHandler
         HashSet<int> examples = await GetMostPopularExpirationDaysExamplesAsync( token );
         
         await ctx.SendMessage(
-            "Введите новое число дней до порчи:",
+            ctx.Resources.Edit_EnterExpirationDays( ctx.Locale ),
             keyboard =>
             {
                 foreach ( int example in examples.OrderBy( x => x ) )
@@ -72,7 +72,7 @@ public class EditProductExpirationDaysButtonHandler : ITelegramButtonHandler
                 
                 return keyboard
                     .AddNewRow()
-                    .AddButton<ListProductsButtonHandler>( "« Назад к продуктам" );
+                    .AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) );
             },
             token );
     }

@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Batch_Added" xml:space="preserve">
+    <value>Добавлено {0} {1}</value>
+  </data>
+  <data name="Batch_Buy" xml:space="preserve">
+    <value>Я купил</value>
+  </data>
+  <data name="Batch_EnterUsedCount" xml:space="preserve">
+    <value>Введите число продуктов, которое использовали</value>
+  </data>
+  <data name="Batch_NotFound" xml:space="preserve">
+    <value>Партия не найдена</value>
+  </data>
+  <data name="Batch_PurchasedCountPrompt" xml:space="preserve">
+    <value>Сколько продуктов вы купили?</value>
+  </data>
+  <data name="Batch_RemainingCountPrompt" xml:space="preserve">
+    <value>Сколько продуктов осталось?</value>
+  </data>
+  <data name="Batch_SelectUsed" xml:space="preserve">
+    <value>Какую партию вы использовали?</value>
+  </data>
+  <data name="Batch_SetCount" xml:space="preserve">
+    <value>Указать количество</value>
+  </data>
+  <data name="Batch_Total" xml:space="preserve">
+    <value>Всего продуктов {0} из {1}</value>
+  </data>
+  <data name="Batch_Use" xml:space="preserve">
+    <value>Я использовал</value>
+  </data>
+  <data name="Batch_Used" xml:space="preserve">
+    <value>Использовано {0} из {1}, осталось {2} ед.</value>
+  </data>
+  <data name="Batch_UsedCountPrompt" xml:space="preserve">
+    <value>Сколько продуктов вы использовали?</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Отменить</value>
+  </data>
+  <data name="Common_No" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>Да</value>
+  </data>
+  <data name="Create_ActualCountExpected" xml:space="preserve">
+    <value>Нужно указать уже существующее число продуктов</value>
+  </data>
+  <data name="Create_Completed" xml:space="preserve">
+    <value>Продукт "{0}" успешно добавлен</value>
+  </data>
+  <data name="Create_ConfirmDetails" xml:space="preserve">
+    <value>Вы уверены, что хотите добавить этот продукт?&#10;Название: {0}&#10;Дней до порчи: {1}&#10;Запас: {2} из {3}&#10;Группа: {4}</value>
+  </data>
+  <data name="Create_ConfirmPrompt" xml:space="preserve">
+    <value>Пожалуйста, подтвердите добавление нового продукта</value>
+  </data>
+  <data name="Create_EnterActualCount" xml:space="preserve">
+    <value>Введите текущее количество этого продукта</value>
+  </data>
+  <data name="Create_EnterExpirationDays" xml:space="preserve">
+    <value>За сколько дней испортится этот продукт?&#10;Введите 0, если он не портится, как, например, высушенные специи</value>
+  </data>
+  <data name="Create_EnterName" xml:space="preserve">
+    <value>Введите название продукта: </value>
+  </data>
+  <data name="Create_EnterRequiredCount" xml:space="preserve">
+    <value>Какое желаемое число продуктов нужно иметь в запасе?&#10;Введите 0, если число этих продуктов не важно</value>
+  </data>
+  <data name="Create_ExpirationDaysExpected" xml:space="preserve">
+    <value>Нужно указать число дней, за которые портится продукт</value>
+  </data>
+  <data name="Create_InvalidActualCount" xml:space="preserve">
+    <value>Введено некорректное число продуктов</value>
+  </data>
+  <data name="Create_InvalidExpirationDays" xml:space="preserve">
+    <value>Введено некорректное число дней</value>
+  </data>
+  <data name="Create_InvalidRequiredCount" xml:space="preserve">
+    <value>Введено некорректное желаемое число продуктов</value>
+  </data>
+  <data name="Create_NameAlreadyRegistered" xml:space="preserve">
+    <value>Продукт с таким названием уже зарегистрирован</value>
+  </data>
+  <data name="Create_NameExpected" xml:space="preserve">
+    <value>Нужно указать название продукта текстом</value>
+  </data>
+  <data name="Create_RequiredCountExpected" xml:space="preserve">
+    <value>Нужно указать желаемое число продуктов, которое необходимо иметь в запасе</value>
+  </data>
+  <data name="Create_SelectGroup" xml:space="preserve">
+    <value>Указать группу</value>
+  </data>
+  <data name="Draft_NotFound" xml:space="preserve">
+    <value>Черновик продукта не найден. Давайте начнем с начала</value>
+  </data>
+  <data name="Edit_EnterExpirationDays" xml:space="preserve">
+    <value>Введите новое число дней до порчи:</value>
+  </data>
+  <data name="Edit_EnterName" xml:space="preserve">
+    <value>Введите новое название продукта:</value>
+  </data>
+  <data name="Edit_EnterRequiredCount" xml:space="preserve">
+    <value>Введите желаемое число продуктов, которое необходимо иметь в запасе:</value>
+  </data>
+  <data name="Edit_ExpirationDays" xml:space="preserve">
+    <value>Дни до порчи</value>
+  </data>
+  <data name="Edit_ExpirationDaysChanged" xml:space="preserve">
+    <value>Число дней до порчи изменено</value>
+  </data>
+  <data name="Edit_Group" xml:space="preserve">
+    <value>Группу</value>
+  </data>
+  <data name="Edit_GroupChanged" xml:space="preserve">
+    <value>Группа продукта изменена</value>
+  </data>
+  <data name="Edit_InvalidExpirationDays" xml:space="preserve">
+    <value>Введно некорректное число дней</value>
+  </data>
+  <data name="Edit_InvalidRequiredCount" xml:space="preserve">
+    <value>Введно некорректное число продуктов</value>
+  </data>
+  <data name="Edit_Name" xml:space="preserve">
+    <value>Название</value>
+  </data>
+  <data name="Edit_NameAlreadyExists" xml:space="preserve">
+    <value>Такой продукт уже есть</value>
+  </data>
+  <data name="Edit_NameChanged" xml:space="preserve">
+    <value>Название продукта изменено</value>
+  </data>
+  <data name="Edit_NameExpected" xml:space="preserve">
+    <value>Нужно укзаать название продукта текстом</value>
+  </data>
+  <data name="Edit_RequiredCount" xml:space="preserve">
+    <value>Желаемый запас</value>
+  </data>
+  <data name="Edit_RequiredCountChanged" xml:space="preserve">
+    <value>Желаемое число продуктов изменено</value>
+  </data>
+  <data name="Edit_SelectField" xml:space="preserve">
+    <value>Выберите, что хотите изменить:&#10;{0}</value>
+  </data>
+  <data name="Group_BakedGoods" xml:space="preserve">
+    <value>Специи для выпечки</value>
+  </data>
+  <data name="Group_ButterBread" xml:space="preserve">
+    <value>Бутерброды</value>
+  </data>
+  <data name="Group_CannedGoods" xml:space="preserve">
+    <value>Консервы</value>
+  </data>
+  <data name="Group_Fruits" xml:space="preserve">
+    <value>Фркуты</value>
+  </data>
+  <data name="Group_GroatsAndPasta" xml:space="preserve">
+    <value>Крупы и Макароны</value>
+  </data>
+  <data name="Group_Meat" xml:space="preserve">
+    <value>Мясо</value>
+  </data>
+  <data name="Group_MilkBased" xml:space="preserve">
+    <value>Молочные продукты</value>
+  </data>
+  <data name="Group_Other" xml:space="preserve">
+    <value>Другое</value>
+  </data>
+  <data name="Group_Pets" xml:space="preserve">
+    <value>Животинки</value>
+  </data>
+  <data name="Group_Sauces" xml:space="preserve">
+    <value>Соусы</value>
+  </data>
+  <data name="Group_SelfCooked" xml:space="preserve">
+    <value>Домашнаяя еда</value>
+  </data>
+  <data name="Group_Spices" xml:space="preserve">
+    <value>Специи</value>
+  </data>
+  <data name="Group_Sweets" xml:space="preserve">
+    <value>Сладости</value>
+  </data>
+  <data name="Group_TeaAndCoffee" xml:space="preserve">
+    <value>Чай и кофе</value>
+  </data>
+  <data name="Group_Vegetables" xml:space="preserve">
+    <value>Овощи</value>
+  </data>
+  <data name="Help_Commands" xml:space="preserve">
+    <value>Доступные команды:&#10;* {0}</value>
+  </data>
+  <data name="Help_Description" xml:space="preserve">
+    <value>Что может бот</value>
+  </data>
+  <data name="Help_UnknownCommand" xml:space="preserve">
+    <value>Неизвестная команда. Используй {0}, чтобы узнать, что может бот</value>
+  </data>
+  <data name="Menu_Back" xml:space="preserve">
+    <value>« Назад к меню</value>
+  </data>
+  <data name="Menu_BackToMenu" xml:space="preserve">
+    <value>« Назад в меню</value>
+  </data>
+  <data name="Menu_Description" xml:space="preserve">
+    <value>Получить меню команд</value>
+  </data>
+  <data name="Menu_Title" xml:space="preserve">
+    <value>Меню бота</value>
+  </data>
+  <data name="Missing_List" xml:space="preserve">
+    <value>Список нехватающих продуктов:&#10;{0}</value>
+  </data>
+  <data name="Missing_None" xml:space="preserve">
+    <value>Все на месте</value>
+  </data>
+  <data name="Missing_Product" xml:space="preserve">
+    <value>{0} — нужно {1} — {2} из {3}</value>
+  </data>
+  <data name="Missing_Show" xml:space="preserve">
+    <value>Показать список нехватающих продуктов</value>
+  </data>
+  <data name="Operation_Cancelled" xml:space="preserve">
+    <value>Операция отменена</value>
+  </data>
+  <data name="Product_BackToGroup" xml:space="preserve">
+    <value>« Назад к {0}</value>
+  </data>
+  <data name="Product_Card" xml:space="preserve">
+    <value>* Название: {0}&#10;* Дней до порчи: {1}&#10;* Запас: {2} из {3}&#10;* Группа: {4}</value>
+  </data>
+  <data name="Product_Edit" xml:space="preserve">
+    <value>Изменить</value>
+  </data>
+  <data name="Product_NotFound" xml:space="preserve">
+    <value>Продукт не найден</value>
+  </data>
+  <data name="Product_Remove" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="Product_SelectGroup" xml:space="preserve">
+    <value>Выберите группу для {0}</value>
+  </data>
+  <data name="Products_Add" xml:space="preserve">
+    <value>Добавить продукт</value>
+  </data>
+  <data name="Products_Back" xml:space="preserve">
+    <value>« Назад к продуктам</value>
+  </data>
+  <data name="Products_BackToList" xml:space="preserve">
+    <value>« Назад к списку продуктов</value>
+  </data>
+  <data name="Products_ListItem" xml:space="preserve">
+    <value>{0} ({1}/{2})</value>
+  </data>
+  <data name="Products_Title" xml:space="preserve">
+    <value>Список продуктов</value>
+  </data>
+  <data name="Products_View" xml:space="preserve">
+    <value>Просмотреть продукты</value>
+  </data>
+  <data name="Registration_AnotherUser" xml:space="preserve">
+    <value>Другой Telegram пользователь вошел под вашим именем</value>
+  </data>
+  <data name="Registration_Completed" xml:space="preserve">
+    <value>Аутентификация завершена, {0}</value>
+  </data>
+  <data name="Remove_AlreadyDeleted" xml:space="preserve">
+    <value>Продукт уже удален</value>
+  </data>
+  <data name="Remove_Completed" xml:space="preserve">
+    <value>Продукт "{0}" удален</value>
+  </data>
+  <data name="Remove_Confirm" xml:space="preserve">
+    <value>"{0}"&#10;Вы уверены, что хотите удалить этот продукт?</value>
+  </data>
+  <data name="Validation_InvalidCount" xml:space="preserve">
+    <value>Введено некорректное число</value>
+  </data>
+  <data name="Validation_NotNumber" xml:space="preserve">
+    <value>Введено не число</value>
+  </data>
+</root>

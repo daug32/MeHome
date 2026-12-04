@@ -1,4 +1,5 @@
-﻿using MeHome.Application.DataAccess;
+﻿using MeHome.Resources;
+using MeHome.Application.DataAccess;
 using MeHome.Application.Telegram;
 using MeHome.Entities.Telegram;
 using MeHome.TelegramBot.Messages.Handlers.Products;
@@ -11,8 +12,11 @@ public class KeyboardBuilderFactory : IKeyboardBuilderFactory
 {
     private readonly IServiceScopeFactory _serviceScopeFactory;
     
-    public KeyboardBuilderFactory( IServiceScopeFactory serviceScopeFactory )
+    private readonly ITelegramBotResource _resources;
+
+    public KeyboardBuilderFactory( ITelegramBotResource resources, IServiceScopeFactory serviceScopeFactory )
     {
+        _resources = resources;
         _serviceScopeFactory = serviceScopeFactory;
     }
 
@@ -24,10 +28,10 @@ public class KeyboardBuilderFactory : IKeyboardBuilderFactory
         return new Builder( _serviceScopeFactory.CreateScope() );
     }
 
-    public Task<InlineKeyboardMarkup> CreateMenuKeyboardAsync( CancellationToken token )
+    public Task<InlineKeyboardMarkup> CreateMenuKeyboardAsync( string locale, CancellationToken token )
     {
         return CreateBuilder()
-            .AddButton<ListProductsButtonHandler>( "Просмотреть продукты" )
+            .AddButton<ListProductsButtonHandler>( _resources.Products_View( locale ) )
             .BuildAsync( token );
     }
 

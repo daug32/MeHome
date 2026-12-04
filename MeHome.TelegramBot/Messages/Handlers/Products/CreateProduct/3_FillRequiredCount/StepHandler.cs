@@ -44,7 +44,7 @@ public class StepHandler : IStepHandler
         HashSet<decimal> mostPopularActualCounts = GetMostPopularActualCounts();
 
         await ctx.SendMessage(
-            "Введите текущее количество этого продукта",
+            ctx.Resources.Create_EnterActualCount( ctx.Locale ),
             keyboard =>
             {
                 foreach ( decimal actualCount in mostPopularActualCounts.OrderBy( x => x ) )
@@ -61,7 +61,7 @@ public class StepHandler : IStepHandler
 
                 return keyboard
                     .AddNewRow()
-                    .AddButton<ListProductsButtonHandler>( "« Назад к продуктам" );
+                    .AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) );
             },
         token );
     }

@@ -45,8 +45,8 @@ public class ShowProductCardButtonHandler : ITelegramButtonHandler
         if ( product is null )
         {
             await ctx.SendMessage(
-                "Продукт не найден",
-                x => x.AddButton<ListProductsButtonHandler>( "Просмотреть продукты" ),
+                ctx.Resources.Product_NotFound( ctx.Locale ),
+                x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_View( ctx.Locale ) ),
                 token );
             return;
         }
@@ -54,31 +54,31 @@ public class ShowProductCardButtonHandler : ITelegramButtonHandler
         decimal actualCount = await _productBatchRepository.CountAvailableProductsAsync( product.Id, token );
         
         await ctx.SendMessage(
-            _productPrinter.CreateMessage( product, actualCount ),
+            _productPrinter.CreateMessage( product, actualCount, ctx.Locale ),
             keyboard => keyboard
                 .AddButton<EditProductButtonHandler, EditProductButtonHandler.InlineData>(
-                    "Изменить",
+                    ctx.Resources.Product_Edit( ctx.Locale ),
                     new EditProductButtonHandler.InlineData() { ProductId = product.Id } )
                 .AddButton<RemoveProductButtonHandler, RemoveProductButtonHandler.InlineData>(
-                    "Удалить",
+                    ctx.Resources.Product_Remove( ctx.Locale ),
                     new RemoveProductButtonHandler.InlineData() { ProductId = product.Id } )
                 .AddNewRow()
                 .AddButton<AddProductBatchButtonHandler, AddProductBatchButtonHandler.InlineData>(
-                    "Я купил",
+                    ctx.Resources.Batch_Buy( ctx.Locale ),
                     new AddProductBatchButtonHandler.InlineData() { ProductId = product.Id } )
                 .AddNewRow()
                 .AddButton<RemoveProductBatchButtonHandler, RemoveProductBatchButtonHandler.InlineData>(
-                    "Я использовал",
+                    ctx.Resources.Batch_Use( ctx.Locale ),
                     new RemoveProductBatchButtonHandler.InlineData() { ProductId = product.Id } )
                 .AddNewRow()
                 .AddButton<SetProductBatchCountButtonHandler, SetProductBatchCountButtonHandler.InlineData>(
-                    "Указать количество",
+                    ctx.Resources.Batch_SetCount( ctx.Locale ),
                     new SetProductBatchCountButtonHandler.InlineData() { ProductId = product.Id } )
                 .AddNewRow()
-                .AddButton<ListProductsButtonHandler>( "« Назад к продуктам" )
+                .AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) )
                 .AddNewRow()
                 .AddButton<ListProductsGroupButtonHandler, ListProductsGroupButtonHandler.InlineData>(
-                    $"« Назад к {ProductGroupTypeDisplay.Translate( product.GroupType )}",
+                    ctx.Resources.Product_BackToGroup( ctx.Resources.TranslateGroup( product.GroupType, ctx.Locale ), ctx.Locale ),
                     new ListProductsGroupButtonHandler.InlineData()
                     {
                         GroupType = product.GroupType,

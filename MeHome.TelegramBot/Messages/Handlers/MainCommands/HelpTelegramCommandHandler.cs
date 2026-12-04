@@ -1,24 +1,26 @@
-﻿using MeHome.TelegramBot.Messages.Common;
+﻿using MeHome.Resources;
+using MeHome.TelegramBot.Messages.Common;
 using MeHome.TelegramBot.Messages.Contexts;
 
 namespace MeHome.TelegramBot.Messages.Handlers.MainCommands;
 
-public class HelpTelegramCommandHandler : ITelegramCommandHandler
+public class HelpTelegramCommandHandler( ITelegramBotResource resources ) : ITelegramCommandHandler
 {
     public string CommandName => "/help";
 
-    public string GetCommandDescription()
+    public string GetCommandDescription( string locale )
     {
-        return "Что может бот";
+        return resources.Help_Description( locale );
     }
 
     public async Task HandleAsync( TelegramContext ctx, CancellationToken token )
     {
         List<(string CommandName, string Description)> commands = ctx.AllCommands
-            .Select( x => ( x.CommandName, Description: x.GetCommandDescription() ) )
+            .Select( x => ( x.CommandName, Description: x.GetCommandDescription( ctx.Locale ) ) )
             .ToList();
 
-        var message = $"Доступные команды:\n* {String.Join( "\n* ", commands.Select( x => $"{x.CommandName}: {x.Description}" ) )}";
+        string commandList = String.Join( "\n* ", commands.Select( x => $"{x.CommandName}: {x.Description}" ) );
+        var message = ctx.Resources.Help_Commands( commandList, ctx.Locale );
 
         await ctx.SendMessage( message, token );
     }

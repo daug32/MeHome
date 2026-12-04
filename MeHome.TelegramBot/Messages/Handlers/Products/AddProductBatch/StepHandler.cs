@@ -68,7 +68,7 @@ public class StepHandler : IStepHandler
 
         await _sendProductsListService.SendProductsListAsync(
             ctx,
-            $"Добавлено {batch.Count} {product.GetPrettyName()}",
+            ctx.Resources.Batch_Added( batch.Count, product.GetPrettyName(), ctx.Locale ),
             token );
     }
 }

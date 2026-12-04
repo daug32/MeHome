@@ -47,7 +47,7 @@ public class SetProductBatchCountButtonHandler : ITelegramButtonHandler
         }
 
         await ctx.SendMessage( 
-            "Какую партию вы использовали?",
+            ctx.Resources.Batch_SelectUsed( ctx.Locale ),
             keyboard =>
             {
                 foreach ( ProductBatch batch in batches.OrderBy( x => x.AdditionDateTimeUtc ) )
@@ -69,7 +69,7 @@ public class SetProductBatchCountButtonHandler : ITelegramButtonHandler
 
                 return keyboard
                     .AddNewRow()
-                    .AddButton<ListProductsButtonHandler>( "« Назад к продуктам" );
+                    .AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) );
             },
             token );
     }

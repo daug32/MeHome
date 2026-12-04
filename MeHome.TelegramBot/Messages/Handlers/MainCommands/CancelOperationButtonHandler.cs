@@ -19,8 +19,8 @@ public class CancelOperationButtonHandler : ITelegramButtonHandler
         await _operationCancellationService.CancelAsync( ctx, token );
         
         await ctx.SendMessage(
-            "Операция отменена",
-            x => x.AddButton<MenuButtonHandler>( "« Назад к меню" ),
+            ctx.Resources.Operation_Cancelled( ctx.Locale ),
+            x => x.AddButton<MenuButtonHandler>( ctx.Resources.Menu_Back( ctx.Locale ) ),
             token );
     }
 }

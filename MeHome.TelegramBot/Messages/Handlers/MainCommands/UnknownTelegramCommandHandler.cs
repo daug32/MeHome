@@ -10,7 +10,7 @@ public class UnknownTelegramCommandHandler : IUnknownTelegramCommandHandler
         ITelegramCommandHandler helpCommandHandler = ctx.GetTelegramCommand<HelpTelegramCommandHandler>();
 
         await ctx.SendMessage(
-            $"Неизвестная команда. Используй {helpCommandHandler.CommandName}, чтобы узнать, что может бот",
+            ctx.Resources.Help_UnknownCommand( helpCommandHandler.CommandName, ctx.Locale ),
             token );
     }
 }

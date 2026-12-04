@@ -19,8 +19,8 @@ public class EnterTextStateHandler : IBotStateHandler
         if ( !Int32.TryParse( ctx.Message, out int newExpirationDays ) )
         {
             await ctx.SendMessage( 
-                "Введено не число", 
-                x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                ctx.Resources.Validation_NotNumber( ctx.Locale ),
+                x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
             return;
         }
@@ -28,8 +28,8 @@ public class EnterTextStateHandler : IBotStateHandler
         if ( newExpirationDays < 0 || newExpirationDays > 365 )
         {
             await ctx.SendMessage( 
-                "Введно некорректное число дней",
-                x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                ctx.Resources.Edit_InvalidExpirationDays( ctx.Locale ),
+                x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
             return;
         }

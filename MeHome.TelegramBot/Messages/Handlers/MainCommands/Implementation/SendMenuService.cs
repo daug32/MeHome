@@ -12,11 +12,11 @@ public class SendMenuService : ISendMenuService
     public Task SendMenuAsync( TelegramContext ctx, CancellationToken token )
     {
         return ctx.SendMessage(
-            "Меню бота",
+            ctx.Resources.Menu_Title( ctx.Locale ),
             x => x
-                .AddButton<ListProductsButtonHandler>( "Просмотреть продукты" )
+                .AddButton<ListProductsButtonHandler>( ctx.Resources.Products_View( ctx.Locale ) )
                 .AddNewRow()
-                .AddButton<GetMissingProductsButtonHandler>( "Показать список нехватающих продуктов" ),
+                .AddButton<GetMissingProductsButtonHandler>( ctx.Resources.Missing_Show( ctx.Locale ) ),
             token );
     }
 }
@@ -56,9 +56,12 @@ public class GetMissingProductsButtonHandler : ITelegramButtonHandler
                 continue;
             }
 
-            var productMessage = $"{product.GetPrettyName()} — " +
-                $"нужно {PrettyPrinter.Print( product.RequiredCount - actualCount )} — " +
-                $"{PrettyPrinter.Print( actualCount )} из {PrettyPrinter.Print( product.RequiredCount )}";
+            var productMessage = ctx.Resources.Missing_Product(
+                product.GetPrettyName(),
+                PrettyPrinter.Print( product.RequiredCount - actualCount ),
+                PrettyPrinter.Print( actualCount ),
+                PrettyPrinter.Print( product.RequiredCount ),
+                ctx.Locale );
             missingProducts.Add( productMessage );
         }
 
@@ -73,9 +76,9 @@ public class GetMissingProductsButtonHandler : ITelegramButtonHandler
 
         await ctx.SendMessage(
             missingProducts.Any() 
-                ? $"Список нехватающих продуктов:\n{message.Trim()}"
-                : "Все на месте",
-            x => x.AddButton<MenuButtonHandler>( "« Назад в меню" ),
+                ? ctx.Resources.Missing_List( message.Trim(), ctx.Locale )
+                : ctx.Resources.Missing_None( ctx.Locale ),
+            x => x.AddButton<MenuButtonHandler>( ctx.Resources.Menu_BackToMenu( ctx.Locale ) ),
             token );
     }
 }

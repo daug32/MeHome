@@ -60,7 +60,7 @@ public class StepHandler : IStepHandler
         await _editProductMessageSender.SendMessageAsync(
             ctx,
             product,
-            "Число дней до порчи изменено",
+            ctx.Resources.Edit_ExpirationDaysChanged( ctx.Locale ),
             token );
     }
 }

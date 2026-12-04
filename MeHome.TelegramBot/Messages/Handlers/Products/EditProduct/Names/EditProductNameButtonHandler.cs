@@ -51,8 +51,8 @@ public class EditProductNameButtonHandler : ITelegramButtonHandler
         await _unitOfWork.SaveChangesAsync( token );
 
         await ctx.SendMessage(
-            "Введите новое название продукта:",
-            keyboard => keyboard.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+            ctx.Resources.Edit_EnterName( ctx.Locale ),
+            keyboard => keyboard.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
             token );
     }
 }

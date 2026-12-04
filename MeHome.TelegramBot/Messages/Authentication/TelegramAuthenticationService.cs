@@ -1,4 +1,5 @@
-﻿using MeHome.Application.DataAccess;
+﻿using MeHome.Resources;
+using MeHome.Application.DataAccess;
 using MeHome.Application.Telegram;
 using MeHome.Application.Users.Repositories;
 using MeHome.Application.Users.Services;
@@ -20,7 +21,10 @@ public class TelegramAuthenticationService : ITelegramAuthenticationService
     private readonly IUserRepository _userRepository;
     private readonly IUnitOfWork _unitOfWork;
 
+    private readonly ITelegramBotResource _resources;
+
     public TelegramAuthenticationService(
+        ITelegramBotResource resources,
         ITelegramUserRepository telegramUserRepository,
         ITelegramBotClient telegramBotClient, 
         IUserActionLoggerService userActionLoggerService,
@@ -28,6 +32,7 @@ public class TelegramAuthenticationService : ITelegramAuthenticationService
         IUserRepository userRepository, 
         IKeyboardBuilderFactory keyboardBuilderFactory )
     {
+        _resources = resources;
         _telegramUserRepository = telegramUserRepository;
         _telegramBotClient = telegramBotClient;
         _userActionLoggerService = userActionLoggerService;
@@ -44,13 +49,13 @@ public class TelegramAuthenticationService : ITelegramAuthenticationService
         bool isAuthenticationRequested = message.StartsWith( "/start " );
         if ( isAuthenticationRequested )
         {
-            return await AuthenticateInternalAsync( message, chatId, token );
+            return await AuthenticateInternalAsync( message, chatId, updateDto.GetLocale(), token );
         }
      
         return await _telegramUserRepository.AnyAsync( x => x.TelegramId == chatId, token );
     }
 
-    private async Task<bool> AuthenticateInternalAsync( string message, long chatId, CancellationToken token )
+    private async Task<bool> AuthenticateInternalAsync( string message, long chatId, string locale, CancellationToken token )
     {
         string registrationKey = message.Replace( "/start ", "" ).Trim();
         TelegramUser? tgUser = await _telegramUserRepository.FirstOrDefaultAsync( x => x.RegistrationKey == registrationKey, token );
@@ -66,7 +71,7 @@ public class TelegramAuthenticationService : ITelegramAuthenticationService
 
         if ( tgUser.TelegramId != null && tgUser.TelegramId != chatId )
         {
-            await _telegramBotClient.SendMessage( tgUser.TelegramId, "Другой Telegram пользователь вошел под вашим именем", cancellationToken: token );
+            await _telegramBotClient.SendMessage( tgUser.TelegramId, _resources.Registration_AnotherUser( "ru" ), cancellationToken: token );
         }
 
         tgUser.Update( new UseTelegramRegistrationLinkCommand( chatId ) );
@@ -77,8 +82,8 @@ public class TelegramAuthenticationService : ITelegramAuthenticationService
 
         await _telegramBotClient.SendMessage( 
             chatId, 
-            $"Аутентификация завершена, {user.Username}",
-            replyMarkup: await _keyboardBuilderFactory.CreateMenuKeyboardAsync( token ),
+            _resources.Registration_Completed( user.Username, locale ),
+            replyMarkup: await _keyboardBuilderFactory.CreateMenuKeyboardAsync( locale, token ),
             cancellationToken: token );
 
         return true;

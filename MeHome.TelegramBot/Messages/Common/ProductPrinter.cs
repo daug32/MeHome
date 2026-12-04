@@ -1,15 +1,18 @@
-﻿using MeHome.Entities.Products;
+﻿using MeHome.Resources;
+using MeHome.Entities.Products;
 
 namespace MeHome.TelegramBot.Messages.Common;
 
-public class ProductPrinter : IProductPrinter
+public class ProductPrinter( ITelegramBotResource resources ) : IProductPrinter
 {
-    public string CreateMessage( Product product, decimal actualCount )
+    public string CreateMessage( Product product, decimal actualCount, string locale )
     {
-        return 
-            $"* Название: {product.GetPrettyName()}" +
-            $"\n* Дней до порчи: {product.ExpirationDays}" +
-            $"\n* Запас: {PrettyPrinter.Print( actualCount )} из {PrettyPrinter.Print( product.RequiredCount )}" +
-            $"\n* Группа: {ProductGroupTypeDisplay.Translate( product.GroupType )}";
+        return resources.Product_Card(
+            product.GetPrettyName(),
+            product.ExpirationDays,
+            PrettyPrinter.Print( actualCount ),
+            PrettyPrinter.Print( product.RequiredCount ),
+            resources.TranslateGroup( product.GroupType, locale ),
+            locale );
     }
 }

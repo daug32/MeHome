@@ -11,8 +11,8 @@ public class StateHandler : IBotStateHandler
     public async Task HandleAsync( TelegramContext ctx, CancellationToken token )
     {
         await ctx.SendMessage( 
-            "Пожалуйста, подтвердите добавление нового продукта", 
-            x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+            ctx.Resources.Create_ConfirmPrompt( ctx.Locale ),
+            x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
             token );
     }
 }

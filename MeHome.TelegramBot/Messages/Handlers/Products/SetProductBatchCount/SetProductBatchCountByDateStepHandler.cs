@@ -32,8 +32,8 @@ public class SetProductBatchCountByDateStepHandler : ISetProductBatchCountByDate
         await _unitOfWork.SaveChangesAsync( token );
 
         await ctx.SendMessage( 
-            "Сколько продуктов осталось?",
-            x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+            ctx.Resources.Batch_RemainingCountPrompt( ctx.Locale ),
+            x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
             token );
     }
 }

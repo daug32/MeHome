@@ -1,4 +1,5 @@
-﻿using MeHome.TelegramBot.Messages.Common;
+﻿using MeHome.Resources;
+using MeHome.TelegramBot.Messages.Common;
 using MeHome.TelegramBot.Messages.Contexts;
 using MeHome.TelegramBot.Messages.Handlers.MainCommands.Implementation;
 
@@ -10,14 +11,17 @@ public class MenuCommandHandler : ITelegramCommandHandler
 
     private readonly ISendMenuService _sendMenuService;
 
-    public MenuCommandHandler( ISendMenuService sendMenuService )
+    private readonly ITelegramBotResource _resources;
+
+    public MenuCommandHandler( ITelegramBotResource resources, ISendMenuService sendMenuService )
     {
+        _resources = resources;
         _sendMenuService = sendMenuService;
     }
 
-    public string GetCommandDescription()
+    public string GetCommandDescription( string locale )
     {
-        return "Получить меню команд";
+        return _resources.Menu_Description( locale );
     }
 
     public Task HandleAsync( TelegramContext ctx, CancellationToken token )

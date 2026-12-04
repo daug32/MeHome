@@ -14,5 +14,5 @@ public interface IKeyboardBuilderFactory
     
     IBuilder CreateBuilder();
 
-    Task<InlineKeyboardMarkup> CreateMenuKeyboardAsync( CancellationToken token );
+    Task<InlineKeyboardMarkup> CreateMenuKeyboardAsync( string locale, CancellationToken token );
 }

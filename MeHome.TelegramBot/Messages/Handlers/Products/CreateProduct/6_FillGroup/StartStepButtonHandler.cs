@@ -23,7 +23,7 @@ public class StartStepButtonHandler : ITelegramButtonHandler
         CreateProductDraft? productDraft = _draftService.DeserializeDraft<CreateProductDraft>( draft );
 
         await ctx.SendMessage(
-            $"Выберите группу для {productDraft.Name}",
+            ctx.Resources.Product_SelectGroup( productDraft.Name, ctx.Locale ),
             keyboard =>
             {
                 foreach ( ProductGroupType groupType in Enum.GetValues<ProductGroupType>().OrderBy( x => x ) )
@@ -31,7 +31,7 @@ public class StartStepButtonHandler : ITelegramButtonHandler
                     keyboard
                         .AddNewRow()
                         .AddButton<ButtonHandler, ButtonHandler.InlineData>(
-                            ProductGroupTypeDisplay.Translate( groupType ),
+                            ctx.Resources.TranslateGroup( groupType, ctx.Locale ),
                             new ButtonHandler.InlineData()
                             {
                                 GroupType = groupType

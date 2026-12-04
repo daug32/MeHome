@@ -6,7 +6,7 @@ public interface ITelegramCommandHandler
 {
     public string CommandName { get; }
 
-    string GetCommandDescription();
+    string GetCommandDescription( string locale );
 
     Task HandleAsync( TelegramContext ctx, CancellationToken token );
 }

@@ -45,7 +45,7 @@ public class StepHandler : IStepHandler
         HashSet<decimal> mostPopularRequiredCounts = await GetMostPopularRequiredCountAsync( token );
         
         await ctx.SendMessage( 
-            BuildMessage(),
+            ctx.Resources.Create_EnterRequiredCount( ctx.Locale ),
             keyboard =>
             {
                 foreach ( decimal requiredCount  in mostPopularRequiredCounts.OrderBy( x => x ) )
@@ -62,7 +62,7 @@ public class StepHandler : IStepHandler
                 
                 return keyboard
                     .AddNewRow()
-                    .AddButton<ListProductsButtonHandler>( "« Назад к продуктам" );
+                    .AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) );
             },
             token );
     }
@@ -74,10 +74,4 @@ public class StepHandler : IStepHandler
         return result.ToHashSet();
     }
 
-    private static string BuildMessage()
-    {
-        return 
-            "Какое желаемое число продуктов нужно иметь в запасе?" +
-            "\nВведите 0, если число этих продуктов не важно";
-    }
 }

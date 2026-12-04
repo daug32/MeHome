@@ -21,8 +21,8 @@ public class EnterTextStateHandler : IBotStateHandler
         if ( !Int32.TryParse( ctx.Message, out int newRequiredCount ) )
         {
             await ctx.SendMessage( 
-                "Введено не число", 
-                x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                ctx.Resources.Validation_NotNumber( ctx.Locale ),
+                x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
             return;
         }
@@ -30,8 +30,8 @@ public class EnterTextStateHandler : IBotStateHandler
         if ( newRequiredCount < 0 )
         {
             await ctx.SendMessage( 
-                "Введно некорректное число продуктов", 
-                x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                ctx.Resources.Edit_InvalidRequiredCount( ctx.Locale ),
+                x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
             return;
         }

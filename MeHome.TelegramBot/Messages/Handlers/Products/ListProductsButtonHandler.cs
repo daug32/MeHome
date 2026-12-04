@@ -22,6 +22,6 @@ public class ListProductsButtonHandler : ITelegramButtonHandler
     public async Task HandleAsync( TelegramContext ctx, TelegramCallback additionalData, CancellationToken token )
     {
         await _operationCancellationService.CancelAsync( ctx, token );
-        await _sendProductsListService.SendProductsListAsync( ctx, "Список продуктов", token );
+        await _sendProductsListService.SendProductsListAsync( ctx, ctx.Resources.Products_Title( ctx.Locale ), token );
     }
 }

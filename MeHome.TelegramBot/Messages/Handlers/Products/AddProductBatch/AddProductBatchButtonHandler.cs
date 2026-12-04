@@ -53,7 +53,7 @@ public class AddProductBatchButtonHandler : ITelegramButtonHandler
         HashSet<decimal> examples = GetBuyProductsCountsExamples();
 
         await ctx.SendMessage( 
-            "Сколько продуктов вы купили?",
+            ctx.Resources.Batch_PurchasedCountPrompt( ctx.Locale ),
             keyboard =>
             {
                 foreach ( decimal example in examples.OrderBy( x => x ) )
@@ -68,7 +68,7 @@ public class AddProductBatchButtonHandler : ITelegramButtonHandler
 
                 return keyboard
                     .AddNewRow()
-                    .AddButton<ListProductsButtonHandler>( "« Назад к продуктам" );
+                    .AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) );
             },
             token );
     }

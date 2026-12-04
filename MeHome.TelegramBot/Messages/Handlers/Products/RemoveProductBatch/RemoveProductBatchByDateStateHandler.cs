@@ -48,8 +48,8 @@ public class RemoveProductBatchByDateStateHandler : IBotStateHandler
         if ( batch is null )
         {
             await ctx.SendMessage(
-                "Партия не найдена",
-                x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                ctx.Resources.Batch_NotFound( ctx.Locale ),
+                x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
             return;
         }
@@ -58,8 +58,8 @@ public class RemoveProductBatchByDateStateHandler : IBotStateHandler
         if ( String.IsNullOrWhiteSpace( strCount ) )
         {
             await ctx.SendMessage( 
-                "Введите число продуктов, которое использовали", 
-                x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                ctx.Resources.Batch_EnterUsedCount( ctx.Locale ),
+                x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
             return;
         }
@@ -67,8 +67,8 @@ public class RemoveProductBatchByDateStateHandler : IBotStateHandler
         if ( !Decimal.TryParse( strCount, out decimal count ) )
         {
             await ctx.SendMessage(
-                "Введено не число",
-                x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                ctx.Resources.Validation_NotNumber( ctx.Locale ),
+                x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
             return;
         }
@@ -76,8 +76,8 @@ public class RemoveProductBatchByDateStateHandler : IBotStateHandler
         if ( count < 0 )
         {
             await ctx.SendMessage( 
-                "Введено некорректное число",
-                x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                ctx.Resources.Validation_InvalidCount( ctx.Locale ),
+                x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
             return;
         }
@@ -95,15 +95,7 @@ public class RemoveProductBatchByDateStateHandler : IBotStateHandler
 
         await _sendProductsListService.SendProductsListAsync(
             ctx,
-            BuildMessage( count, product, availableProducts ),
+            ctx.Resources.Batch_Used( PrettyPrinter.Print( count ), product.GetPrettyName(), PrettyPrinter.Print( availableProducts ), ctx.Locale ),
             token );
-    }
-
-    private static string BuildMessage( decimal count, Product? product, decimal availableProducts )
-    {
-        return 
-            $"Использовано {PrettyPrinter.Print( count )} " +
-            $"из {product.GetPrettyName()}, " +
-            $"осталось {PrettyPrinter.Print( availableProducts )} ед.";
     }
 }

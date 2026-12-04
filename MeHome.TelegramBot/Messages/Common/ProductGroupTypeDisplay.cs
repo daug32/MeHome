@@ -1,4 +1,5 @@
-﻿using MeHome.Entities.Products;
+﻿using MeHome.Resources;
+using MeHome.Entities.Products;
 
 namespace MeHome.TelegramBot.Messages.Common;
 
@@ -26,25 +27,25 @@ public static class ProductGroupTypeDisplay
             _ => 15,
         };
     }
-    public static string Translate( ProductGroupType groupType )
+    public static string TranslateGroup( this ITelegramBotResource resources, ProductGroupType groupType, string locale )
     {
         return groupType switch
         {
-            ProductGroupType.Other => "Другое",
-            ProductGroupType.GroatsAndPasta => "Крупы и Макароны",
-            ProductGroupType.MilkBased => "Молочные продукты",
-            ProductGroupType.Spices => "Специи",
-            ProductGroupType.BakedGoods => "Специи для выпечки",
-            ProductGroupType.TeaAndCoffee => "Чай и кофе",
-            ProductGroupType.Meat => "Мясо",
-            ProductGroupType.ButterBread => "Бутерброды",
-            ProductGroupType.Fruits => "Фркуты",
-            ProductGroupType.Vegetables => "Овощи",
-            ProductGroupType.SelfCooked => "Домашнаяя еда",
-            ProductGroupType.Sweets => "Сладости",
-            ProductGroupType.Pets => "Животинки",
-            ProductGroupType.Sauces => "Соусы",
-            ProductGroupType.CannedGoods => "Консервы",
+            ProductGroupType.Other => resources.Group_Other( locale ),
+            ProductGroupType.GroatsAndPasta => resources.Group_GroatsAndPasta( locale ),
+            ProductGroupType.MilkBased => resources.Group_MilkBased( locale ),
+            ProductGroupType.Spices => resources.Group_Spices( locale ),
+            ProductGroupType.BakedGoods => resources.Group_BakedGoods( locale ),
+            ProductGroupType.TeaAndCoffee => resources.Group_TeaAndCoffee( locale ),
+            ProductGroupType.Meat => resources.Group_Meat( locale ),
+            ProductGroupType.ButterBread => resources.Group_ButterBread( locale ),
+            ProductGroupType.Fruits => resources.Group_Fruits( locale ),
+            ProductGroupType.Vegetables => resources.Group_Vegetables( locale ),
+            ProductGroupType.SelfCooked => resources.Group_SelfCooked( locale ),
+            ProductGroupType.Sweets => resources.Group_Sweets( locale ),
+            ProductGroupType.Pets => resources.Group_Pets( locale ),
+            ProductGroupType.Sauces => resources.Group_Sauces( locale ),
+            ProductGroupType.CannedGoods => resources.Group_CannedGoods( locale ),
             _ => throw new ArgumentOutOfRangeException( nameof( groupType ), groupType, null )
         };
     }

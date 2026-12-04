@@ -25,7 +25,7 @@ public class EditProductMessageSender : IEditProductMessageSender
     {
         decimal actualProductCount  = await _productBatchRepository.CountAvailableProductsAsync( product.Id, token );
 
-        string message = _productPrinter.CreateMessage( product, actualProductCount );
+        string message = _productPrinter.CreateMessage( product, actualProductCount, ctx.Locale );
         if ( !String.IsNullOrWhiteSpace( customMessage ) )
         {
             message = $"{customMessage}\n{message}";
@@ -35,24 +35,24 @@ public class EditProductMessageSender : IEditProductMessageSender
             message,
             keyboard => keyboard
                 .AddButton<EditProductButtonHandler, EditProductButtonHandler.InlineData>(
-                    "Изменить",
+                    ctx.Resources.Product_Edit( ctx.Locale ),
                     new EditProductButtonHandler.InlineData() { ProductId = product.Id } )
                 .AddButton<RemoveProductButtonHandler, RemoveProductButtonHandler.InlineData>(
-                    "Удалить",
+                    ctx.Resources.Product_Remove( ctx.Locale ),
                     new RemoveProductButtonHandler.InlineData() { ProductId = product.Id } )
                 .AddNewRow()
                 .AddButton<AddProductBatchButtonHandler, AddProductBatchButtonHandler.InlineData>(
-                    "Я купил",
+                    ctx.Resources.Batch_Buy( ctx.Locale ),
                     new AddProductBatchButtonHandler.InlineData() { ProductId = product.Id } )
                 .AddNewRow()
                 .AddButton<RemoveProductBatchButtonHandler, RemoveProductBatchButtonHandler.InlineData>(
-                    "Я использовал",
+                    ctx.Resources.Batch_Use( ctx.Locale ),
                     new RemoveProductBatchButtonHandler.InlineData() { ProductId = product.Id } )
                 .AddNewRow()
-                .AddButton<ListProductsButtonHandler>( "« Назад к продуктам" )
+                .AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) )
                 .AddNewRow()
                 .AddButton<ListProductsGroupButtonHandler, ListProductsGroupButtonHandler.InlineData>(
-                    $"« Назад к {ProductGroupTypeDisplay.Translate( product.GroupType )}",
+                    ctx.Resources.Product_BackToGroup( ctx.Resources.TranslateGroup( product.GroupType, ctx.Locale ), ctx.Locale ),
                     new ListProductsGroupButtonHandler.InlineData()
                     {
                         GroupType = product.GroupType,

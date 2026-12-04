@@ -22,8 +22,8 @@ public class StateHandler : IBotStateHandler
         if ( String.IsNullOrWhiteSpace( strProductExpirationDays ) )
         {
             await ctx.SendMessage( 
-                "Нужно указать число дней, за которые портится продукт", 
-                x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                ctx.Resources.Create_ExpirationDaysExpected( ctx.Locale ),
+                x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
             return;
         }
@@ -31,8 +31,8 @@ public class StateHandler : IBotStateHandler
         if ( !Int32.TryParse( strProductExpirationDays, out Int32 productExpirationDays ) )
         {
             await ctx.SendMessage(
-                "Введено не число", 
-                x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                ctx.Resources.Validation_NotNumber( ctx.Locale ),
+                x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
             return;
         }
@@ -40,8 +40,8 @@ public class StateHandler : IBotStateHandler
         if ( productExpirationDays < 0 || productExpirationDays > 365 )
         {
             await ctx.SendMessage( 
-                "Введено некорректное число дней",
-                x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                ctx.Resources.Create_InvalidExpirationDays( ctx.Locale ),
+                x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
             return;
         }

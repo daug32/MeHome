@@ -35,7 +35,7 @@ public class SendProductsListService : ISendProductsListService
                         continue;
                     }
 
-                    string translation = ProductGroupTypeDisplay.Translate( groupType );
+                    string translation = ctx.Resources.TranslateGroup( groupType, ctx.Locale );
                     if ( currentRow.Sum( x => x.Length ) + translation.Length > 28
                         || currentRow.Count > 2 )
                     {
@@ -54,8 +54,8 @@ public class SendProductsListService : ISendProductsListService
                     currentRow.Add( translation );
                 }
 
-                keyboard.AddNewRow().AddButton<CreateProductButtonHandler>( "Добавить продукт" );
-                keyboard.AddNewRow().AddButton<MenuButtonHandler>( "« Назад в меню" );
+                keyboard.AddNewRow().AddButton<CreateProductButtonHandler>( ctx.Resources.Products_Add( ctx.Locale ) );
+                keyboard.AddNewRow().AddButton<MenuButtonHandler>( ctx.Resources.Menu_BackToMenu( ctx.Locale ) );
 
                 return keyboard;
             },

@@ -60,7 +60,7 @@ public class StepHandler : IStepHandler
         await _editProductMessageSender.SendMessageAsync(
             ctx,
             product,
-            "Желаемое число продуктов изменено",
+            ctx.Resources.Edit_RequiredCountChanged( ctx.Locale ),
             token );
     }
 }

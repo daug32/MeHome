@@ -33,7 +33,7 @@ public class ListProductsGroupButtonHandler : ITelegramButtonHandler
     {
         if ( !additionalData.TryDeserialize( out InlineData? data ) )
         {
-            await _sendProductsListService.SendProductsListAsync( ctx, "Список продуктов", token );
+            await _sendProductsListService.SendProductsListAsync( ctx, ctx.Resources.Products_Title( ctx.Locale ), token );
             return;
         }
 
@@ -46,7 +46,7 @@ public class ListProductsGroupButtonHandler : ITelegramButtonHandler
             token );
 
         await ctx.SendMessage(
-            ProductGroupTypeDisplay.Translate( data.GroupType ),
+            ctx.Resources.TranslateGroup( data.GroupType, ctx.Locale ),
             keyboard =>
             {
                 var currentRow = new List<string>();
@@ -58,7 +58,7 @@ public class ListProductsGroupButtonHandler : ITelegramButtonHandler
                     string strTotalCount = PrettyPrinter.Print( totalCount );
                     string strRequiredCount = PrettyPrinter.Print( product.RequiredCount );
 
-                    var productTitle = $"{product.GetPrettyName()} ({strTotalCount}/{strRequiredCount})";
+                    var productTitle = ctx.Resources.Products_ListItem( product.GetPrettyName(), strTotalCount, strRequiredCount, ctx.Locale );
 
                     int totalRowLength = currentRow.Sum( x => x.Length );
                     if ( totalRowLength + productTitle.Length > 28 )
@@ -77,8 +77,8 @@ public class ListProductsGroupButtonHandler : ITelegramButtonHandler
                     currentRow.Add( productTitle );
                 }
 
-                keyboard.AddNewRow().AddButton<CreateProductButtonHandler>( "Добавить продукт" );
-                keyboard.AddNewRow().AddButton<ListProductsButtonHandler>( "« Назад к продуктам" );
+                keyboard.AddNewRow().AddButton<CreateProductButtonHandler>( ctx.Resources.Products_Add( ctx.Locale ) );
+                keyboard.AddNewRow().AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) );
 
                 return keyboard;
             },

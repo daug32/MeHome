@@ -12,22 +12,24 @@ public class ConfirmProductCreationService : IConfirmProductCreationService
     public async Task SendMessageAsync( CreateProductDraft productDraft, string? customMessage, TelegramContext ctx, CancellationToken token )
     {
         await ctx.SendMessage(
-            BuildMessage( productDraft, customMessage ),
+            BuildMessage( productDraft, customMessage, ctx ),
             keyboard => keyboard
-                .AddButton<ButtonHandler>( "Да" )
-                .AddButton<ListProductsButtonHandler>( "Нет" )
+                .AddButton<ButtonHandler>( ctx.Resources.Common_Yes( ctx.Locale ) )
+                .AddButton<ListProductsButtonHandler>( ctx.Resources.Common_No( ctx.Locale ) )
                 .AddNewRow()
-                .AddButton<StartStepButtonHandler>( "Указать группу" ),
+                .AddButton<StartStepButtonHandler>( ctx.Resources.Create_SelectGroup( ctx.Locale ) ),
             token );
     }
 
-    private static string BuildMessage( CreateProductDraft draft, string? customMessage )
+    private static string BuildMessage( CreateProductDraft draft, string? customMessage, TelegramContext ctx )
     {
-        string message = "Вы уверены, что хотите добавить этот продукт?" +
-            $"\nНазвание: {Product.GetPrettyName( draft.Name )}" +
-            $"\nДней до порчи: {draft.ExpirationDays}" +
-            $"\nЗапас: {PrettyPrinter.Print( draft.ActualCount )} из {PrettyPrinter.Print( draft.RequiredCount )}" +
-            $"\nГруппа: {ProductGroupTypeDisplay.Translate( draft.GroupType )}";
+        string message = ctx.Resources.Create_ConfirmDetails(
+            Product.GetPrettyName( draft.Name ),
+            draft.ExpirationDays,
+            PrettyPrinter.Print( draft.ActualCount ),
+            PrettyPrinter.Print( draft.RequiredCount ),
+            ctx.Resources.TranslateGroup( draft.GroupType, ctx.Locale ),
+            ctx.Locale );
 
         if ( !String.IsNullOrWhiteSpace( customMessage ) )
         {

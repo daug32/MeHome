@@ -46,8 +46,8 @@ public class EditProductButtonHandler : ITelegramButtonHandler
         if ( product is null )
         {
             await ctx.SendMessage(
-                "Продукт не найден",
-                x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                ctx.Resources.Product_NotFound( ctx.Locale ),
+                x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
             return;
         }
@@ -55,35 +55,35 @@ public class EditProductButtonHandler : ITelegramButtonHandler
         decimal actualCount = await _productBatchRepository.CountAvailableProductsAsync( product.Id, token );
 
         await ctx.SendMessage(
-            $"Выберите, что хотите изменить:\n{_productPrinter.CreateMessage( product, actualCount )}",
+            ctx.Resources.Edit_SelectField( _productPrinter.CreateMessage( product, actualCount, ctx.Locale ), ctx.Locale ),
             keyboard => keyboard
                 .AddButton<EditProductNameButtonHandler, EditProductNameButtonHandler.InlineData>(
-                    "Название",
+                    ctx.Resources.Edit_Name( ctx.Locale ),
                     new EditProductNameButtonHandler.InlineData()
                     {
                         ProductId = product.Id
                     } )
                 .AddButton<EditProductExpirationDaysButtonHandler, EditProductExpirationDaysButtonHandler.InlineData>(
-                    "Дни до порчи",
+                    ctx.Resources.Edit_ExpirationDays( ctx.Locale ),
                     new EditProductExpirationDaysButtonHandler.InlineData()
                     {
                         ProductId = product.Id,
                     } )
                 .AddButton<EditProductRequiredCountButtonHandler, EditProductRequiredCountButtonHandler.InlineData>(
-                    "Желаемый запас",
+                    ctx.Resources.Edit_RequiredCount( ctx.Locale ),
                     new EditProductRequiredCountButtonHandler.InlineData()
                     {
                         ProductId = product.Id
                     } )
                 .AddNewRow()
                 .AddButton<EditProductGroupTypeSelectorButtonHandler, EditProductGroupTypeSelectorButtonHandler.InlineData>( 
-                    "Группу",
+                    ctx.Resources.Edit_Group( ctx.Locale ),
                     new EditProductGroupTypeSelectorButtonHandler.InlineData()
                     {
                         ProductId = product.Id
                     } )
                 .AddNewRow()
-                .AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                .AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
             token );
     }
 }

@@ -31,8 +31,8 @@ public class CreateProductStateCancellationService : ICreateProductStateCancella
         if ( sendMessage )
         {
             await ctx.SendMessage(
-                "Черновик продукта не найден. Давайте начнем с начала",
-                x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                ctx.Resources.Draft_NotFound( ctx.Locale ),
+                x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
         }
     }

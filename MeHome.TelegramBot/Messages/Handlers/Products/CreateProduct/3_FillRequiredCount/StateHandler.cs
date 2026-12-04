@@ -21,8 +21,8 @@ public class StateHandler : IBotStateHandler
         if ( string.IsNullOrWhiteSpace( strProductsRequiredCount ) )
         {
             await ctx.SendMessage(
-                "Нужно указать желаемое число продуктов, которое необходимо иметь в запасе",
-                x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                ctx.Resources.Create_RequiredCountExpected( ctx.Locale ),
+                x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
             return;
         }
@@ -30,8 +30,8 @@ public class StateHandler : IBotStateHandler
         if ( !Decimal.TryParse( strProductsRequiredCount, out decimal productsRequiredCount ) )
         {
             await ctx.SendMessage( 
-                "Введено не число",
-                x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                ctx.Resources.Validation_NotNumber( ctx.Locale ),
+                x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
             return;
         }
@@ -39,8 +39,8 @@ public class StateHandler : IBotStateHandler
         if ( productsRequiredCount < 0 )
         {
             await ctx.SendMessage( 
-                "Введено некорректное желаемое число продуктов", 
-                x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                ctx.Resources.Create_InvalidRequiredCount( ctx.Locale ),
+                x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
             return;
         }

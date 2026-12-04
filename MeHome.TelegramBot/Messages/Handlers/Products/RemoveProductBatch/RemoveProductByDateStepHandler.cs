@@ -34,8 +34,8 @@ public class RemoveProductByDateStepHandler : IRemoveProductByDateStepHandler
         await _unitOfWork.SaveChangesAsync( token );
 
         await ctx.SendMessage( 
-            "Сколько продуктов вы использовали?",
-            x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+            ctx.Resources.Batch_UsedCountPrompt( ctx.Locale ),
+            x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
             token );
     }
 }

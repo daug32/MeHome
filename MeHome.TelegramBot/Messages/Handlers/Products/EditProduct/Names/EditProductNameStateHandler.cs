@@ -55,8 +55,8 @@ public class EditProductNameStateHandler : IBotStateHandler
         if ( String.IsNullOrWhiteSpace( productNewName ) )
         {
             await ctx.SendMessage( 
-                "Нужно укзаать название продукта текстом", 
-                x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                ctx.Resources.Edit_NameExpected( ctx.Locale ),
+                x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
             return;
         }
@@ -64,8 +64,8 @@ public class EditProductNameStateHandler : IBotStateHandler
         if ( await _productRepository.AnyAsync( x => x.Name == productNewName, token ) )
         {
             await ctx.SendMessage(
-                "Такой продукт уже есть",
-                x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                ctx.Resources.Edit_NameAlreadyExists( ctx.Locale ),
+                x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
             return;
         }
@@ -82,7 +82,7 @@ public class EditProductNameStateHandler : IBotStateHandler
         await _editProductMessageSender.SendMessageAsync(
             ctx,
             product,
-            "Название продукта изменено",
+            ctx.Resources.Edit_NameChanged( ctx.Locale ),
             token );
     }
 }

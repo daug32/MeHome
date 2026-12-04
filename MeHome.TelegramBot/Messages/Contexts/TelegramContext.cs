@@ -1,4 +1,5 @@
-﻿using MeHome.Application.Users;
+﻿using MeHome.Resources;
+using MeHome.Application.Users;
 using MeHome.TelegramBot.Messages.Common;
 using MeHome.TelegramBot.Messages.Extensions;
 using MeHome.TelegramBot.Messages.Handlers.MainCommands;
@@ -15,6 +16,8 @@ public class TelegramContext
 
     public Update UpdateDto { get; private set; }
     public TelegramActionType ActionType { get; }
+    public string Locale => UpdateDto.GetLocale();
+    public ITelegramBotResource Resources { get; }
     public long ChatId => UpdateDto.GetChatId() ?? 0;
     public string Message => UpdateDto.Message?.Text ?? String.Empty;
     
@@ -29,6 +32,7 @@ public class TelegramContext
     {
         UserModel = userModel;
         UpdateDto = updateDto;
+        Resources = serviceProvider.GetRequiredService<ITelegramBotResource>();
         
         ActionType =
             !String.IsNullOrWhiteSpace( updateDto.Message?.Text ) ? TelegramActionType.TextMessage :

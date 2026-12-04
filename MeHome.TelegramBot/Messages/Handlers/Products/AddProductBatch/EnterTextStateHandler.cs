@@ -23,8 +23,8 @@ public class EnterTextStateHandler : IBotStateHandler
             !Decimal.TryParse( strBatchCount, CultureInfo.InvariantCulture, out decimal batchCount ) )
         {
             await ctx.SendMessage( 
-                "Введено не число", 
-                x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                ctx.Resources.Validation_NotNumber( ctx.Locale ),
+                x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
             return;
         }
@@ -32,8 +32,8 @@ public class EnterTextStateHandler : IBotStateHandler
         if ( batchCount < 0 )
         {
             await ctx.SendMessage( 
-                "Введено некорректное число",
-                x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                ctx.Resources.Validation_InvalidCount( ctx.Locale ),
+                x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
             return;
         }

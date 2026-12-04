@@ -53,7 +53,7 @@ public static class TelegramContextExtensions
     {
         await ctx.SendMessage(
             message,
-            keyboard => keyboard.AddButton<CancelOperationButtonHandler>( "Отменить" ),
+            keyboard => keyboard.AddButton<CancelOperationButtonHandler>( ctx.Resources.Common_Cancel( ctx.Locale ) ),
             token );
     }
 }

@@ -1,3 +1,4 @@
+using MeHome.Resources;
 using Common.Configuration.Configurations;
 using Common.Configuration.Helpers;
 using MeHome.TelegramBot.Messages;
@@ -31,6 +32,7 @@ public static class ConfigureServices
         serviceCollection.AddScoped<FreeBotStateHandler>();
         serviceCollection.AddScoped<IKeyboardBuilderFactory, KeyboardBuilderFactory>();
         serviceCollection.AddScoped<ISendMenuService, SendMenuService>();
+        serviceCollection.AddBotResources();
         serviceCollection.AddTelegramHandlers();
 
         serviceCollection.AddHostedService<TelegramPollingService>();

@@ -35,8 +35,8 @@ public class EditProductGroupTypeButtonHandler : ITelegramButtonHandler
         if ( !additionalData.TryDeserialize( out InlineData? data ) )
         {
             await ctx.SendMessage(
-                "Продукт не найден",
-                x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                ctx.Resources.Product_NotFound( ctx.Locale ),
+                x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
             return;
         }
@@ -52,7 +52,7 @@ public class EditProductGroupTypeButtonHandler : ITelegramButtonHandler
         await _editProductMessageSender.SendMessageAsync(
             ctx,
             product,
-            "Группа продукта изменена",
+            ctx.Resources.Edit_GroupChanged( ctx.Locale ),
             token );
     }
 }

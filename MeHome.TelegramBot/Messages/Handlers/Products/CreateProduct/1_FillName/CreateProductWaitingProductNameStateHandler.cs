@@ -42,8 +42,8 @@ public class CreateProductWaitingProductNameStateHandler : IBotStateHandler
         if ( String.IsNullOrWhiteSpace( productName ) )
         {
             await ctx.SendMessage( 
-                "Нужно указать название продукта текстом", 
-                x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                ctx.Resources.Create_NameExpected( ctx.Locale ),
+                x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
             return;
         }
@@ -52,8 +52,8 @@ public class CreateProductWaitingProductNameStateHandler : IBotStateHandler
         if ( hasSameProduct )
         {
             await ctx.SendMessage( 
-                "Продукт с таким названием уже зарегистрирован", 
-                x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                ctx.Resources.Create_NameAlreadyRegistered( ctx.Locale ),
+                x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
             return;
         }
@@ -68,7 +68,7 @@ public class CreateProductWaitingProductNameStateHandler : IBotStateHandler
         HashSet<int> mostUsedExpirationDays = await GetMostPopularExpirationDaysAsync( token );
 
         await ctx.SendMessage(
-            BuildMessage(),
+            ctx.Resources.Create_EnterExpirationDays( ctx.Locale ),
             keyboard =>
             {
                 foreach ( int expirationDay in mostUsedExpirationDays.OrderBy( x => x ) )
@@ -83,15 +83,9 @@ public class CreateProductWaitingProductNameStateHandler : IBotStateHandler
 
                 return keyboard
                     .AddNewRow()
-                    .AddButton<ListProductsButtonHandler>( "« Назад к продуктам" );
+                    .AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) );
             },
             token );
-    }
-
-    private string BuildMessage()
-    {
-        string message = "За сколько дней испортится этот продукт?";
-        return $"{message}\nВведите 0, если он не портится, как, например, высушенные специи";
     }
 
     private async Task<HashSet<int>> GetMostPopularExpirationDaysAsync( CancellationToken token )

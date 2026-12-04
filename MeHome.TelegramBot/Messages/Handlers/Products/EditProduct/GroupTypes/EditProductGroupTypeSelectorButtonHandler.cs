@@ -25,8 +25,8 @@ public class EditProductGroupTypeSelectorButtonHandler : ITelegramButtonHandler
         if ( !additionalData.TryDeserialize( out InlineData? data ) )
         {
             await ctx.SendMessage(
-                "Продукт не найден",
-                x => x.AddButton<ListProductsButtonHandler>( "« Назад к продуктам" ),
+                ctx.Resources.Product_NotFound( ctx.Locale ),
+                x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
             return;
         }
@@ -34,7 +34,7 @@ public class EditProductGroupTypeSelectorButtonHandler : ITelegramButtonHandler
         Product product = await _productRepository.SingleAsync( x => x.Id == data.ProductId, token );
 
         await ctx.SendMessage(
-            $"Выберите группу для {product.Name}",
+            ctx.Resources.Product_SelectGroup( product.Name, ctx.Locale ),
             keyboard =>
             {
                 foreach ( ProductGroupType groupType in Enum.GetValues<ProductGroupType>().OrderBy( x => x ) )
@@ -42,7 +42,7 @@ public class EditProductGroupTypeSelectorButtonHandler : ITelegramButtonHandler
                     keyboard
                         .AddNewRow()
                         .AddButton<EditProductGroupTypeButtonHandler, EditProductGroupTypeButtonHandler.InlineData>(
-                            ProductGroupTypeDisplay.Translate( groupType ),
+                            ctx.Resources.TranslateGroup( groupType, ctx.Locale ),
                             new EditProductGroupTypeButtonHandler.InlineData()
                             {
                                 ProductId = data.ProductId,

@@ -70,7 +70,7 @@ public class ButtonHandler : ITelegramButtonHandler
 
         await _sendProductsListService.SendProductsListAsync(
             ctx,
-            $"Продукт \"{product.GetPrettyName()}\" успешно добавлен",
+            ctx.Resources.Create_Completed( product.GetPrettyName(), ctx.Locale ),
             token );
     }
 }

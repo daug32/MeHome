@@ -28,6 +28,7 @@ There are no tests or additional documentation yet beyond the purchases specific
 | Path | Description | When to Read |
 |------|-------------|--------------|
 | `AGENTS.md` | This map of agent-relevant files and repo conventions | At the start of any session |
+| `MeHome.Resources/I18n/BotMessages.resx` | Russian default Telegram messages in the `MeHome.Resources` project (Application solution folder). Each `ITelegramBotResource` method takes an explicit `string locale` as its last argument. | Before adding or changing bot messages or button labels |
 | `MeHome.sln` | Solution referencing all projects, grouped into `Application`, `Infrastructure`, `Domain`, `Executables` solution folders | When adding/removing projects or changing build config |
 | `MeHome.Console/MeHome.Console.csproj` | Executable project: `net10.0`, references Application + Infrastructure projects, wires configuration and DI in `Program.cs` | Before changing startup, DI wiring, or package refs |
 | `MeHome.Console/Cli/` | CLI core: `CliBuilder` (builds `RootCommand`), `CommandExtensions.SetUseCaseHandler<T>` (binds a command to a use case inside a DI scope), `ConfigureServices.AddCli` (registers `CliBuilder` + all use-case handlers) | Before adding/changing CLI commands |
