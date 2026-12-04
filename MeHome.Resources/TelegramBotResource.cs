@@ -25,6 +25,9 @@ internal sealed class TelegramBotResource : ITelegramBotResource
     public string Unit_Gram( string locale ) =>
         Translate( nameof( Unit_Gram ), locale );
 
+    public string Unit_Pack( string locale ) =>
+        Translate( nameof( Unit_Pack ), locale );
+
     public string Unit_PieceLabel( string locale ) =>
         Translate( nameof( Unit_PieceLabel ), locale );
 
@@ -33,6 +36,9 @@ internal sealed class TelegramBotResource : ITelegramBotResource
 
     public string Unit_GramLabel( string locale ) =>
         Translate( nameof( Unit_GramLabel ), locale );
+
+    public string Unit_PackLabel( string locale ) =>
+        Translate( nameof( Unit_PackLabel ), locale );
 
     public string Unit_Edit( string locale ) =>
         Translate( nameof( Unit_Edit ), locale );

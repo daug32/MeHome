@@ -298,6 +298,9 @@
   <data name="Unit_Gram" xml:space="preserve">
     <value>г</value>
   </data>
+  <data name="Unit_Pack" xml:space="preserve">
+    <value>уп</value>
+  </data>
   <data name="Unit_PieceLabel" xml:space="preserve">
     <value>Штуки (шт)</value>
   </data>
@@ -306,6 +309,9 @@
   </data>
   <data name="Unit_GramLabel" xml:space="preserve">
     <value>Граммы (г)</value>
+  </data>
+  <data name="Unit_PackLabel" xml:space="preserve">
+    <value>Упаковки (уп)</value>
   </data>
   <data name="Unit_Edit" xml:space="preserve">
     <value>Единица измерения</value>

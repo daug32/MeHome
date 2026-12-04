@@ -7,9 +7,13 @@ public interface ITelegramBotResource
     string Unit_Piece( string locale );
     string Unit_Milliliter( string locale );
     string Unit_Gram( string locale );
+    /// <summary>Сокращение единицы «упаковка» для записи количества.</summary>
+    string Unit_Pack( string locale );
     string Unit_PieceLabel( string locale );
     string Unit_MilliliterLabel( string locale );
     string Unit_GramLabel( string locale );
+    /// <summary>Название упаковок для кнопки выбора единицы.</summary>
+    string Unit_PackLabel( string locale );
     string Unit_Edit( string locale );
     string Unit_Select( string locale );
     string Unit_Current( string value, string locale );
