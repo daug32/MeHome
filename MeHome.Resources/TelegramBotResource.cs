@@ -13,6 +13,27 @@ internal sealed class TelegramBotResource : ITelegramBotResource
             ?? throw new MissingManifestResourceException( $"Missing translation '{key}' for locale '{locale}'." );
     }
 
+    public string Settings_Title( string locale ) =>
+        Translate( nameof( Settings_Title ), locale );
+
+    public string Settings_Disabled( string locale ) =>
+        Translate( nameof( Settings_Disabled ), locale );
+
+    public string Settings_Enabled( string time, string locale ) =>
+        String.Format( Translate( nameof( Settings_Enabled ), locale ), time );
+
+    public string Settings_Edit( string locale ) =>
+        Translate( nameof( Settings_Edit ), locale );
+
+    public string Settings_Disable( string locale ) =>
+        Translate( nameof( Settings_Disable ), locale );
+
+    public string Settings_Prompt( string locale ) =>
+        Translate( nameof( Settings_Prompt ), locale );
+
+    public string Reminder_Title( string locale ) =>
+        Translate( nameof( Reminder_Title ), locale );
+
     public string Batch_Added( string count, string name, string locale ) =>
         String.Format( Translate( nameof( Batch_Added ), locale ), count, name );
 

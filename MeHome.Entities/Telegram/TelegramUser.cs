@@ -4,6 +4,7 @@ public class TelegramUser
 {
     public long Id { get; private set; }
 
+    public BotSettings Settings { get; private set; } = null!;
     public long UserId { get; set; }
     public long? TelegramId { get; set; }
     public TelegramUserState State { get; set; }
@@ -16,6 +17,7 @@ public class TelegramUser
 
     public TelegramUser( long userId )
     {
+        Settings = new BotSettings();
         UserId = userId;
         State = TelegramUserState.Free;
     }

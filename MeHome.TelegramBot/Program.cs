@@ -36,6 +36,12 @@ internal static class Program
 
             using IHost host = builder.Build();
 
+            using ( IServiceScope scope = host.Services.CreateScope() )
+            {
+                scope.ServiceProvider.GetRequiredService<Scheduler.Interfaces.ITaskScheduler>()
+                    .AddRecurringTask<Services.ShoppingReminderTask>( "default", "* * * * *" );
+            }
+
             await host.RunAsync();
         }
         catch ( Exception exception )

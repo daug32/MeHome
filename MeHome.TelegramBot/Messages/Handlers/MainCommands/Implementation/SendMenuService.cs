@@ -16,7 +16,9 @@ public class SendMenuService : ISendMenuService
             x => x
                 .AddButton<ListProductsButtonHandler>( ctx.Resources.Products_View( ctx.Locale ) )
                 .AddNewRow()
-                .AddButton<GetMissingProductsButtonHandler>( ctx.Resources.Missing_Show( ctx.Locale ) ),
+                .AddButton<GetMissingProductsButtonHandler>( ctx.Resources.Missing_Show( ctx.Locale ) )
+                .AddNewRow()
+                .AddButton<Settings.BotSettingsButtonHandler>( ctx.Resources.Settings_Title( ctx.Locale ) ),
             token );
     }
 }

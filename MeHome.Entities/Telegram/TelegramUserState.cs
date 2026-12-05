@@ -4,6 +4,7 @@
 public enum TelegramUserState
 {
     Free = 1,
+    WaitingShoppingReminderTime = 15,
 
     CreateProduct_WaitingProductName = 2,
     CreateProduct_WaitingProductExpirationDays = 3,

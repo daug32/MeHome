@@ -53,6 +53,8 @@ Business behavior tests live in MeHome.Application.Tests.
 
 > No skills or agent config (`opencode.json`, `.opencode/`) exist yet. Add rows here as they appear.
 
+Shopping reminders are opt-in per Telegram user. `IBotSettingsRepository` selects chats by their reminder settings and records delivery attempts. See `docs/BUSINESS/products.md` before changing reminder settings, scheduling or stock selection.
+
 ## Product stock
 
 A product stores one ProductUnit for its required stock and all active batches. See `docs/BUSINESS/products.md` before changing the unit selection or stock replacement flow.

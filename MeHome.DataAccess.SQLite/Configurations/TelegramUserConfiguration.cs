@@ -11,6 +11,8 @@ public class TelegramUserConfiguration : IEntityTypeConfiguration<TelegramUser>
         builder.ToTable( "TelegramUsers" );
 
         builder.HasKey( x => x.Id );
+        builder.HasOne( x => x.Settings ).WithOne().HasForeignKey<BotSettings>( x => x.TelegramUserId );
+        builder.Navigation( x => x.Settings ).AutoInclude();
         builder.Property( x => x.Id );
 
         builder.Property( x => x.State ).HasDefaultValue( TelegramUserState.Free ).IsRequired();

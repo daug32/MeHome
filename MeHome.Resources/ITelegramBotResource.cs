@@ -3,6 +3,21 @@ namespace MeHome.Resources;
 /// <summary>Тексты Telegram-бота для указанной локали.</summary>
 public interface ITelegramBotResource
 {
+    /// <summary>Настройки бота</summary>
+    string Settings_Title( string locale );
+    /// <summary>Напоминания о покупках выключены</summary>
+    string Settings_Disabled( string locale );
+    /// <summary>Напоминание о покупках в указанное время МСК</summary>
+    string Settings_Enabled( string time, string locale );
+    /// <summary>Указать время</summary>
+    string Settings_Edit( string locale );
+    /// <summary>Отключить</summary>
+    string Settings_Disable( string locale );
+    /// <summary>Введите московское время в формате ЧЧ:ММ, например 17:30.</summary>
+    string Settings_Prompt( string locale );
+    /// <summary>Нужно купить</summary>
+    string Reminder_Title( string locale );
+
     string Batch_Added( string count, string name, string locale );
     string Unit_Piece( string locale );
     string Unit_Milliliter( string locale );

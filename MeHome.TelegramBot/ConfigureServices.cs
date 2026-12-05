@@ -1,3 +1,4 @@
+using MeHome.Application.Products;
 using MeHome.Resources;
 using Common.Configuration.Configurations;
 using Common.Configuration.Helpers;
@@ -32,6 +33,10 @@ public static class ConfigureServices
         serviceCollection.AddScoped<FreeBotStateHandler>();
         serviceCollection.AddScoped<IKeyboardBuilderFactory, KeyboardBuilderFactory>();
         serviceCollection.AddScoped<ISendMenuService, SendMenuService>();
+        serviceCollection.AddSingleton( TimeProvider.System );
+        serviceCollection.AddScoped<ShoppingReminderTask>();
+        serviceCollection.AddScoped<ShoppingReminderService>();
+        serviceCollection.AddScoped<IShoppingReminderSender, ShoppingReminderSender>();
         serviceCollection.AddBotResources();
         serviceCollection.AddTelegramHandlers();
 

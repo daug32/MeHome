@@ -17,6 +17,24 @@ namespace MeHome.Migrations.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.14");
 
+            modelBuilder.Entity("MeHome.Entities.BotSettings", b =>
+                {
+                    b.Property<long>("TelegramUserId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateOnly?>("LastAttemptDateMsk")
+                        .HasColumnType("TEXT");
+
+                    b.Property<TimeOnly?>("ReminderTimeMsk")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("TelegramUserId");
+
+                    b.HasIndex("ReminderTimeMsk");
+
+                    b.ToTable("BotSettings", (string)null);
+                });
+
             modelBuilder.Entity("MeHome.Entities.Drafts.Draft", b =>
                 {
                     b.Property<long>("Id")
@@ -209,6 +227,15 @@ namespace MeHome.Migrations.Migrations
                     b.ToTable("UserActionLogs", (string)null);
                 });
 
+            modelBuilder.Entity("MeHome.Entities.BotSettings", b =>
+                {
+                    b.HasOne("MeHome.Entities.TelegramUser", null)
+                        .WithOne("Settings")
+                        .HasForeignKey("MeHome.Entities.BotSettings", "TelegramUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("MeHome.Entities.Drafts.Draft", b =>
                 {
                     b.HasOne("MeHome.Entities.User", null)
@@ -242,6 +269,12 @@ namespace MeHome.Migrations.Migrations
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("MeHome.Entities.TelegramUser", b =>
+                {
+                    b.Navigation("Settings")
                         .IsRequired();
                 });
 #pragma warning restore 612, 618

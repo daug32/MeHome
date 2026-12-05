@@ -18,6 +18,7 @@ public static class ConfigureServices
         serviceCollection.AddDbContext<MeHomeDbContext>(
             options => options.UseSqlite( configuration.GetDatabaseConnectionString() ) );
 
+        serviceCollection.AddScoped<IBotSettingsRepository, BotSettingsRepository>();
         serviceCollection.AddScoped<IUnitOfWork, UnitOfWork>();
         serviceCollection.AddScoped<IUserRepository, UserRepository>();
         serviceCollection.AddScoped<ITelegramUserRepository, TelegramUserRepository>();
