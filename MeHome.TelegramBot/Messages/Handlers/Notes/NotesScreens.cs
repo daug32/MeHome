@@ -95,7 +95,7 @@ internal sealed class NotesScreens
 
     private static string Label( string text )
     {
-        string line = String.Join( " ", text.Split( (char[]?)null, StringSplitOptions.RemoveEmptyEntries ) );
+        string line = "📝 " + String.Join( " ", text.Split( (char[]?)null, StringSplitOptions.RemoveEmptyEntries ) );
         StringInfo info = new( line );
         return info.LengthInTextElements > 48 ? info.SubstringByTextElements( 0, 47 ) + "…" : line;
     }

@@ -353,7 +353,7 @@
     <value>Уведомления покупок</value>
   </data>
   <data name="Settings_Back" xml:space="preserve">
-    <value>&lt;&lt; Назад к настройкам</value>
+    <value>« Назад к настройкам</value>
   </data>
   <data name="Settings_Disabled" xml:space="preserve">
     <value>Напоминания о покупках выключены</value>
@@ -378,8 +378,8 @@
   <data name="Notes_Add" xml:space="preserve"><value>Добавить</value></data>
   <data name="Notes_Edit" xml:space="preserve"><value>Изменить текст</value></data>
   <data name="Notes_Delete" xml:space="preserve"><value>Удалить</value></data>
-  <data name="Notes_Menu" xml:space="preserve"><value>Назад в меню</value></data>
-  <data name="Notes_Back" xml:space="preserve"><value>Назад к заметкам</value></data>
+  <data name="Notes_Menu" xml:space="preserve"><value>« Назад в меню</value></data>
+  <data name="Notes_Back" xml:space="preserve"><value>« Назад к заметкам</value></data>
   <data name="Notes_Enter" xml:space="preserve"><value>Введите текст заметки</value></data>
   <data name="Notes_EnterEdit" xml:space="preserve"><value>Введите новый текст заметки</value></data>
   <data name="Notes_ConfirmEdit" xml:space="preserve"><value>Подтвердить изменение</value></data>
