@@ -250,6 +250,18 @@
   <data name="Product_SelectGroup" xml:space="preserve">
     <value>Выберите группу для {0}</value>
   </data>
+  <data name="Products_Search" xml:space="preserve">
+    <value>Поиск продукта</value>
+  </data>
+  <data name="Products_SearchPrompt" xml:space="preserve">
+    <value>Введите название продукта или группы.</value>
+  </data>
+  <data name="Products_SearchEmpty" xml:space="preserve">
+    <value>Ничего не найдено. Попробуйте другое название или группу.</value>
+  </data>
+  <data name="Products_SearchResults" xml:space="preserve">
+    <value>Найденные продукты</value>
+  </data>
   <data name="Products_Add" xml:space="preserve">
     <value>Добавить продукт</value>
   </data>

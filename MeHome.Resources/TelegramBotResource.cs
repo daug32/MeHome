@@ -561,6 +561,26 @@ internal sealed class TelegramBotResource : ITelegramBotResource
         return String.Format( Translate( nameof( Product_SelectGroup ), locale ), name );
     }
 
+    public string Products_Search( string locale )
+    {
+        return Translate( nameof( Products_Search ), locale );
+    }
+
+    public string Products_SearchPrompt( string locale )
+    {
+        return Translate( nameof( Products_SearchPrompt ), locale );
+    }
+
+    public string Products_SearchEmpty( string locale )
+    {
+        return Translate( nameof( Products_SearchEmpty ), locale );
+    }
+
+    public string Products_SearchResults( string locale )
+    {
+        return Translate( nameof( Products_SearchResults ), locale );
+    }
+
     public string Products_Add( string locale )
     {
         return Translate( nameof( Products_Add ), locale );

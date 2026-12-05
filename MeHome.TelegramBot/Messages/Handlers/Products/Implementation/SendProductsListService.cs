@@ -54,6 +54,7 @@ public class SendProductsListService : ISendProductsListService
                     currentRow.Add( translation );
                 }
 
+                keyboard.AddNewRow().AddButton<ProductSearchButtonHandler>( ctx.Resources.Products_Search( ctx.Locale ) );
                 keyboard.AddNewRow().AddButton<CreateProductButtonHandler>( ctx.Resources.Products_Add( ctx.Locale ) );
                 keyboard.AddNewRow().AddButton<MenuButtonHandler>( ctx.Resources.Menu_BackToMenu( ctx.Locale ) );
 

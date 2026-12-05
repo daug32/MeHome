@@ -9,6 +9,7 @@ public enum TelegramUserState
     NoteEditConfirmation = 18,
     NoteDeleteConfirmation = 19,
     WaitingShoppingReminderTime = 15,
+    WaitingProductSearchQuery = 20,
 
     CreateProduct_WaitingProductName = 2,
     CreateProduct_WaitingProductExpirationDays = 3,

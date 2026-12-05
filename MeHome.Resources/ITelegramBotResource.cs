@@ -139,6 +139,10 @@ public interface ITelegramBotResource
     string Product_NotFound( string locale );
     string Product_Remove( string locale );
     string Product_SelectGroup( string? name, string locale );
+    string Products_Search( string locale );
+    string Products_SearchPrompt( string locale );
+    string Products_SearchEmpty( string locale );
+    string Products_SearchResults( string locale );
     string Products_Add( string locale );
     string Products_Back( string locale );
     string Products_BackToList( string locale );
