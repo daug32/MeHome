@@ -11,9 +11,34 @@ using MeHome.TelegramBot.Messages.Handlers.StateHandlers;
 
 namespace MeHome.TelegramBot.Messages.Handlers.Products.CreateProduct._2_FillExpirationDays;
 
-public class SelectUnitButtonHandler( IDraftRepository drafts, IDraftService service, IProductRepository products ) : ITelegramButtonHandler, IBotStateHandler
+public class SelectUnitButtonHandler : ITelegramButtonHandler, IBotStateHandler
 {
-    public record Selection( long DraftId, ProductUnit Unit );
+    private readonly IDraftRepository _drafts;
+    private readonly IDraftService _service;
+    private readonly IProductRepository _products;
+
+    public SelectUnitButtonHandler(
+        IDraftRepository drafts,
+        IDraftService service,
+        IProductRepository products )
+    {
+        _drafts = drafts;
+        _service = service;
+        _products = products;
+    }
+
+    public record Selection
+    {
+        public long DraftId { get; init; }
+        public ProductUnit Unit { get; init; }
+
+        public Selection( long DraftId, ProductUnit Unit )
+        {
+            this.DraftId = DraftId;
+            this.Unit = Unit;
+        }
+    }
+
     public TelegramUserState State => TelegramUserState.CreateProduct_WaitingUnit;
 
     internal static Task PromptAsync( TelegramContext ctx, long draftId, CancellationToken token )
@@ -31,7 +56,7 @@ public class SelectUnitButtonHandler( IDraftRepository drafts, IDraftService ser
 
     public async Task HandleAsync( TelegramContext ctx, CancellationToken token )
     {
-        var draft = await drafts.FirstOrDefaultActiveAsync( ctx.UserModel.User.Id, DraftType.CreateProduct, token );
+        var draft = await _drafts.FirstOrDefaultActiveAsync( ctx.UserModel.User.Id, DraftType.CreateProduct, token );
         if ( draft != null )
         {
             await PromptAsync( ctx, draft.Id, token );
@@ -44,17 +69,17 @@ public class SelectUnitButtonHandler( IDraftRepository drafts, IDraftService ser
         {
             return;
         }
-        var draft = await drafts.FirstOrDefaultActiveAsync( ctx.UserModel.User.Id, DraftType.CreateProduct, token );
-        var creation = service.DeserializeDraft<CreateProductDraft>( draft );
+        var draft = await _drafts.FirstOrDefaultActiveAsync( ctx.UserModel.User.Id, DraftType.CreateProduct, token );
+        var creation = _service.DeserializeDraft<CreateProductDraft>( draft );
         if ( draft == null || creation == null || draft.Id != data.DraftId )
         {
             return;
         }
         creation.Unit = data.Unit;
         ctx.UserModel.TelegramUser.State = TelegramUserState.CreateProduct_WaitingProductRequiredCount;
-        await service.UpdateDraft( ctx.UserModel.User.Id, draft, creation, token );
+        await _service.UpdateDraft( ctx.UserModel.User.Id, draft, creation, token );
 
-        var suggestions = await products.GetMostPopularRequiredCountAsync( data.Unit, token );
+        var suggestions = await _products.GetMostPopularRequiredCountAsync( data.Unit, token );
 
         await ctx.SendMessage(
             ctx.Resources.Unit_Required( ctx.Resources.Symbol( data.Unit, ctx.Locale ), ctx.Locale ),

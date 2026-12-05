@@ -4,13 +4,20 @@ using MeHome.TelegramBot.Messages.Contexts;
 
 namespace MeHome.TelegramBot.Messages.Handlers.MainCommands;
 
-public class HelpTelegramCommandHandler( ITelegramBotResource resources ) : ITelegramCommandHandler
+public class HelpTelegramCommandHandler : ITelegramCommandHandler
 {
+    private readonly ITelegramBotResource _resources;
+
+    public HelpTelegramCommandHandler( ITelegramBotResource resources )
+    {
+        _resources = resources;
+    }
+
     public string CommandName => "/help";
 
     public string GetCommandDescription( string locale )
     {
-        return resources.Help_Description( locale );
+        return _resources.Help_Description( locale );
     }
 
     public async Task HandleAsync( TelegramContext ctx, CancellationToken token )

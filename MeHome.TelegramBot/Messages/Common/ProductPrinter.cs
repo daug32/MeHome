@@ -3,16 +3,23 @@ using MeHome.Entities.Products;
 
 namespace MeHome.TelegramBot.Messages.Common;
 
-public class ProductPrinter( ITelegramBotResource resources ) : IProductPrinter
+public class ProductPrinter : IProductPrinter
 {
+    private readonly ITelegramBotResource _resources;
+
+    public ProductPrinter( ITelegramBotResource resources )
+    {
+        _resources = resources;
+    }
+
     public string CreateMessage( Product product, decimal actualCount, string locale )
     {
-        return resources.Product_Card(
+        return _resources.Product_Card(
             product.GetPrettyName(),
             product.ExpirationDays,
-            resources.Quantity( actualCount, product.Unit, locale ),
-            resources.Quantity( product.RequiredCount, product.Unit, locale ),
-            resources.TranslateGroup( product.GroupType, locale ),
+            _resources.Quantity( actualCount, product.Unit, locale ),
+            _resources.Quantity( product.RequiredCount, product.Unit, locale ),
+            _resources.TranslateGroup( product.GroupType, locale ),
             locale );
     }
 }

@@ -1,0 +1,1 @@
+//ClassDeclaration/ParameterList | //StructDeclaration/ParameterList | //RecordDeclaration/ParameterList | //RecordStructDeclaration/ParameterList; Declare the constructor explicitly inside the type.

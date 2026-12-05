@@ -61,6 +61,7 @@ A product stores one ProductUnit for its required stock and all active batches. 
 
 ## Conventions
 
+- Declare constructors inside the type body. The build rejects primary constructors on classes, structs and records through the rule in `BannedSyntaxes.txt`.
 - C# style: file-scoped namespaces, braces on their own lines, spaces inside parentheses (e.g. `Console.WriteLine( "Hello, World!" );`); `Program.cs` is an explicit `internal static class Program` with `static async Task<int> Main( string[] args )` — no top-level statements.
 - CLI: `System.CommandLine`; new command = use case class (implementing `IUseCaseHandler`) + one line in `CliBuilder.Build()`: `new Command( ... ).SetUseCaseHandler<T>( _serviceProvider )`. Handler registration is automatic via `AddCli()` assembly scan. Command actions are `Task`-based — do not return manual `int` status codes (exit codes come from `ParseResult.InvokeAsync()`). Inside the `MeHome.Console` project `Console` resolves to the `MeHome.Console` namespace, so use `System.Console` explicitly.
 - Project layout: solution folder per layer (`Application`, `Infrastructure`, `Domain`, `Executables`); one folder per project; project name matches folder name.

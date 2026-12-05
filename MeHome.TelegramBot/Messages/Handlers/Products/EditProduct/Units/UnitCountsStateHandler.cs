@@ -11,17 +11,35 @@ using MeHome.TelegramBot.Messages.Handlers.StateHandlers;
 
 namespace MeHome.TelegramBot.Messages.Handlers.Products.EditProduct.Units;
 
-public class UnitCountsStateHandler(
-    IDraftRepository draftRepository, IDraftService drafts, IProductRepository products,
-    IProductBatchRepository batches, IEditProductMessageSender card ) : IBotStateHandler
+public class UnitCountsStateHandler : IBotStateHandler
 {
+    private readonly IDraftRepository _draftRepository;
+    private readonly IDraftService _drafts;
+    private readonly IProductRepository _products;
+    private readonly IProductBatchRepository _batches;
+    private readonly IEditProductMessageSender _card;
+
+    public UnitCountsStateHandler(
+        IDraftRepository draftRepository,
+        IDraftService drafts,
+        IProductRepository products,
+        IProductBatchRepository batches,
+        IEditProductMessageSender card )
+    {
+        _draftRepository = draftRepository;
+        _drafts = drafts;
+        _products = products;
+        _batches = batches;
+        _card = card;
+    }
+
     public TelegramUserState State => TelegramUserState.UpdateProduct_WaitingUnitCounts;
 
     public async Task HandleAsync( TelegramContext ctx, CancellationToken token )
     {
         long userId = ctx.UserModel.User.Id;
-        var draft = await draftRepository.FirstOrDefaultActiveAsync( userId, DraftType.ChangeProductUnit, token );
-        var change = drafts.DeserializeDraft<ChangeProductUnitDraft>( draft );
+        var draft = await _draftRepository.FirstOrDefaultActiveAsync( userId, DraftType.ChangeProductUnit, token );
+        var change = _drafts.DeserializeDraft<ChangeProductUnitDraft>( draft );
         if ( draft == null || change == null )
         {
             await ctx.SendMessageWithCancelButtonAsync( ctx.Resources.Draft_NotFound( ctx.Locale ), token );
@@ -32,11 +50,11 @@ public class UnitCountsStateHandler(
             return;
         }
 
-        var product = await products.SingleOrDefaultAsync( x => x.Id == change.ProductId, token );
+        var product = await _products.SingleOrDefaultAsync( x => x.Id == change.ProductId, token );
         if ( product == null || product.Unit == change.NewUnit )
         {
             ctx.UserModel.TelegramUser.State = TelegramUserState.Free;
-            await drafts.CompleteDraftAsync( userId, draft, token );
+            await _drafts.CompleteDraftAsync( userId, draft, token );
             if ( product == null )
             {
                 await ctx.SendMessageWithCancelButtonAsync( ctx.Resources.Product_NotFound( ctx.Locale ), token );
@@ -45,14 +63,14 @@ public class UnitCountsStateHandler(
             await ChangeUnitButtonHandler.SelectAsync( ctx, product, token );
             return;
         }
-        var activeBatches = await batches.FindAsync( x => x.ProductId == product.Id && x.Count > 0, token );
+        var activeBatches = await _batches.FindAsync( x => x.ProductId == product.Id && x.Count > 0, token );
         decimal total = activeBatches.Sum( x => x.Count );
         if ( product.Unit != change.OriginalUnit || total != change.OriginalCount )
         {
             change.OriginalUnit = product.Unit;
             change.OriginalCount = total;
             change.NewCount = null;
-            await drafts.UpdateDraft( userId, draft, change, token );
+            await _drafts.UpdateDraft( userId, draft, change, token );
             await ctx.SendMessageWithCancelButtonAsync( ChangeUnitButtonHandler.ActualPrompt( ctx, change ), token );
             return;
         }
@@ -68,15 +86,15 @@ public class UnitCountsStateHandler(
         {
             change.NewCount = count;
             change.LastUpdateId = ctx.UpdateDto.Id;
-            await drafts.UpdateDraft( userId, draft, change, token );
+            await _drafts.UpdateDraft( userId, draft, change, token );
             await ctx.SendMessageWithCancelButtonAsync( requiredPrompt, token );
             return;
         }
 
         var replacement = product.ChangeUnit( change.NewUnit, change.NewCount.Value, count, activeBatches );
-        await batches.AddAsync( replacement, token );
+        await _batches.AddAsync( replacement, token );
         ctx.UserModel.TelegramUser.State = TelegramUserState.Free;
-        await drafts.CompleteDraftAsync( userId, draft, token );
-        await card.SendMessageAsync( ctx, product, null, token );
+        await _drafts.CompleteDraftAsync( userId, draft, token );
+        await _card.SendMessageAsync( ctx, product, null, token );
     }
 }

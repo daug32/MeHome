@@ -1,0 +1,5 @@
+[*.cs]
+csharp_style_prefer_primary_constructors = false
+resharper_convert_to_primary_constructor_highlighting = none
+dotnet_diagnostic.MA0240.severity = error
+dotnet_diagnostic.MA0241.severity = error

@@ -11,11 +11,42 @@ using MeHome.TelegramBot.Messages.Handlers.Products.EditProduct.Implementation;
 
 namespace MeHome.TelegramBot.Messages.Handlers.Products.EditProduct.Units;
 
-public class ChangeUnitButtonHandler(
-    IProductRepository products, IProductBatchRepository batches, IDraftService drafts,
-    IEditProductCancellationService cancellation ) : ITelegramButtonHandler
+public class ChangeUnitButtonHandler : ITelegramButtonHandler
 {
-    public record Selection( long ProductId, ProductUnit? NewUnit = null );
+    private readonly IProductRepository _products;
+    private readonly IProductBatchRepository _batches;
+    private readonly IDraftService _drafts;
+    private readonly IEditProductCancellationService _cancellation;
+
+    public ChangeUnitButtonHandler(
+        IProductRepository products,
+        IProductBatchRepository batches,
+        IDraftService drafts,
+        IEditProductCancellationService cancellation )
+    {
+        _products = products;
+        _batches = batches;
+        _drafts = drafts;
+        _cancellation = cancellation;
+    }
+
+    public record Selection
+    {
+        public long ProductId { get; init; }
+        public ProductUnit? NewUnit { get; init; }
+
+        public Selection( long ProductId, ProductUnit? NewUnit = null )
+        {
+            this.ProductId = ProductId;
+            this.NewUnit = NewUnit;
+        }
+
+        public void Deconstruct( out long ProductId, out ProductUnit? NewUnit )
+        {
+            ProductId = this.ProductId;
+            NewUnit = this.NewUnit;
+        }
+    }
 
     public async Task HandleAsync( TelegramContext ctx, TelegramCallback callback, CancellationToken token )
     {
@@ -23,13 +54,13 @@ public class ChangeUnitButtonHandler(
         {
             return;
         }
-        var product = await products.SingleOrDefaultAsync( x => x.Id == data.ProductId, token );
+        var product = await _products.SingleOrDefaultAsync( x => x.Id == data.ProductId, token );
         if ( product == null )
         {
             await ctx.SendMessageWithCancelButtonAsync( ctx.Resources.Product_NotFound( ctx.Locale ), token );
             return;
         }
-        await cancellation.CancelAsync( ctx, false, token );
+        await _cancellation.CancelAsync( ctx, false, token );
         if ( data.NewUnit == null || data.NewUnit == product.Unit || !Enum.IsDefined( data.NewUnit.Value ) )
         {
             await SelectAsync( ctx, product, token );
@@ -41,10 +72,10 @@ public class ChangeUnitButtonHandler(
             ProductId = product.Id,
             OriginalUnit = product.Unit,
             NewUnit = data.NewUnit.Value,
-            OriginalCount = await batches.CountAvailableProductsAsync( product.Id, token )
+            OriginalCount = await _batches.CountAvailableProductsAsync( product.Id, token )
         };
         ctx.UserModel.TelegramUser.State = TelegramUserState.UpdateProduct_WaitingUnitCounts;
-        await drafts.CreateDraft( ctx.UserModel.User.Id, DraftType.ChangeProductUnit, change, token );
+        await _drafts.CreateDraft( ctx.UserModel.User.Id, DraftType.ChangeProductUnit, change, token );
         await ctx.SendMessageWithCancelButtonAsync( ActualPrompt( ctx, change ), token );
     }
 
