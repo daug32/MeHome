@@ -22,7 +22,11 @@ internal sealed class EditReminderButtonHandler : ITelegramButtonHandler
         await PromptAsync( ctx, token );
     }
 
-    internal static Task PromptAsync( TelegramContext ctx, CancellationToken token ) =>
-        ctx.SendMessage( ctx.Resources.Settings_Prompt( ctx.Locale ),
-            keyboard => keyboard.AddButton<BotSettingsButtonHandler>( ctx.Resources.Common_Cancel( ctx.Locale ) ), token );
+    internal static Task PromptAsync( TelegramContext ctx, CancellationToken token )
+    {
+        return ctx.SendMessage(
+            ctx.Resources.Settings_Prompt( ctx.Locale ),
+            keyboard => keyboard.AddButton<ShoppingRemindersButtonHandler>( ctx.Resources.Common_Cancel( ctx.Locale ) ),
+            token );
+    }
 }

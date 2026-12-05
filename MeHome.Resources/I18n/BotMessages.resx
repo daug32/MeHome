@@ -334,6 +334,15 @@
   <data name="Settings_Title" xml:space="preserve">
     <value>Настройки бота</value>
   </data>
+  <data name="Settings_Menu" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="Settings_ShoppingReminders" xml:space="preserve">
+    <value>Уведомления покупок</value>
+  </data>
+  <data name="Settings_Back" xml:space="preserve">
+    <value>&lt;&lt; Назад к настройкам</value>
+  </data>
   <data name="Settings_Disabled" xml:space="preserve">
     <value>Напоминания о покупках выключены</value>
   </data>
@@ -344,7 +353,7 @@
     <value>Указать время</value>
   </data>
   <data name="Settings_Disable" xml:space="preserve">
-    <value>Отключить</value>
+    <value>Отключить уведомления</value>
   </data>
   <data name="Settings_Prompt" xml:space="preserve">
     <value>Введите московское время в формате ЧЧ:ММ, например 17:30.</value>

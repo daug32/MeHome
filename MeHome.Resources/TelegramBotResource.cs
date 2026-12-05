@@ -18,6 +18,21 @@ internal sealed class TelegramBotResource : ITelegramBotResource
         return Translate( nameof( Settings_Title ), locale );
     }
 
+    public string Settings_Menu( string locale )
+    {
+        return Translate( nameof( Settings_Menu ), locale );
+    }
+
+    public string Settings_ShoppingReminders( string locale )
+    {
+        return Translate( nameof( Settings_ShoppingReminders ), locale );
+    }
+
+    public string Settings_Back( string locale )
+    {
+        return Translate( nameof( Settings_Back ), locale );
+    }
+
     public string Settings_Disabled( string locale )
     {
         return Translate( nameof( Settings_Disabled ), locale );

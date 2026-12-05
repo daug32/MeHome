@@ -20,24 +20,8 @@ internal sealed class BotSettingsButtonHandler : ITelegramButtonHandler
     {
         ctx.UserModel!.TelegramUser.State = TelegramUserState.Free;
         await _unitOfWork.SaveChangesAsync( token );
-        await ShowAsync( ctx, token );
-    }
-
-    internal static Task ShowAsync( TelegramContext ctx, CancellationToken token )
-    {
-        var time = ctx.UserModel!.TelegramUser.Settings.ReminderTimeMsk;
-        string status = time.HasValue
-            ? ctx.Resources.Settings_Enabled( time.Value.ToString( "HH:mm", System.Globalization.CultureInfo.InvariantCulture ), ctx.Locale )
-            : ctx.Resources.Settings_Disabled( ctx.Locale );
-
-        return ctx.SendMessage( status, keyboard =>
-        {
-            keyboard.AddButton<EditReminderButtonHandler>( ctx.Resources.Settings_Edit( ctx.Locale ) );
-            if ( time.HasValue )
-            {
-                keyboard.AddNewRow().AddButton<DisableReminderButtonHandler>( ctx.Resources.Settings_Disable( ctx.Locale ) );
-            }
-            return keyboard.AddNewRow().AddButton<MenuButtonHandler>( ctx.Resources.Menu_BackToMenu( ctx.Locale ) );
-        }, token );
+        await ctx.SendMessage( ctx.Resources.Settings_Menu( ctx.Locale ), keyboard => keyboard
+            .AddButton<ShoppingRemindersButtonHandler>( ctx.Resources.Settings_ShoppingReminders( ctx.Locale ) )
+            .AddNewRow().AddButton<MenuButtonHandler>( ctx.Resources.Menu_BackToMenu( ctx.Locale ) ), token );
     }
 }

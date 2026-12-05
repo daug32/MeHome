@@ -29,6 +29,6 @@ internal sealed class ReminderTimeStateHandler : IBotStateHandler
         user.Settings.ReminderTimeMsk = time;
         user.State = TelegramUserState.Free;
         await _unitOfWork.SaveChangesAsync( token );
-        await BotSettingsButtonHandler.ShowAsync( ctx, token );
+        await ShoppingRemindersButtonHandler.ShowAsync( ctx, token );
     }
 }

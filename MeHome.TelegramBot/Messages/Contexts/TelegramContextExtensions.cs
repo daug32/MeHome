@@ -5,6 +5,7 @@ using Telegram.Bot.Types.ReplyMarkups;
 
 namespace MeHome.TelegramBot.Messages.Contexts;
 
+/// <summary>Отправка сообщений в текущий чат Telegram.</summary>
 public static class TelegramContextExtensions
 {
     public static Task SendMessage( this TelegramContext ctx, string text, CancellationToken token )
@@ -12,15 +13,17 @@ public static class TelegramContextExtensions
         return ctx.BotClient.SendMessage( ctx.ChatId, text, cancellationToken: token );
     }
 
+    /// <summary>Показывает сообщение с кнопками. При нажатии кнопки обновляет исходное сообщение, если не запрошено новое.</summary>
     public static async Task SendMessage(
         this TelegramContext ctx,
         string text,
         Func<IKeyboardBuilderFactory.IBuilder, IKeyboardBuilderFactory.IBuilder> configureButtons,
-        CancellationToken token )
+        CancellationToken token,
+        bool sendNewMessage = false )
     {
         InlineKeyboardMarkup keyboard = await configureButtons( ctx.KeyboardBuilderFactory.CreateBuilder() ).BuildAsync( token );
 
-        if ( ctx.ActionType == TelegramActionType.ButtonCallback )
+        if ( !sendNewMessage && ctx.ActionType == TelegramActionType.ButtonCallback )
         {
             try
             {
