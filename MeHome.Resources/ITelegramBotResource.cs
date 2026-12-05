@@ -3,6 +3,22 @@
 /// <summary>Тексты Telegram-бота для указанной локали.</summary>
 public interface ITelegramBotResource
 {
+    string Notes_UseButtons( string locale );
+    string Notes_Title( string locale );
+    string Notes_Empty( string locale );
+    string Notes_Add( string locale );
+    string Notes_Edit( string locale );
+    string Notes_Delete( string locale );
+    string Notes_Menu( string locale );
+    string Notes_Back( string locale );
+    string Notes_Enter( string locale );
+    string Notes_EnterEdit( string locale );
+    string Notes_ConfirmEdit( string locale );
+    string Notes_AskDelete( string locale );
+    string Notes_Cancel( string locale );
+    string Notes_Unavailable( string locale );
+    string Notes_Previous( string locale );
+    string Notes_Next( string locale );
     /// <summary>Настройки бота</summary>
     string Settings_Title( string locale );
     /// <summary>Настройки</summary>

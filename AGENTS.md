@@ -6,7 +6,7 @@
 
 **What this project is:** `MeHome` is a starting point (foundation/blank slate) for a future **smart-home** project. It is not the smart home itself yet — only the base scaffold that the rest will be built on.
 
-**Current scope:** exactly **one module** — the **purchases module (shopping)**. No other smart-home modules are in scope for now.
+**Current scope:** purchases (shopping) and personal notes, both available through the Telegram bot.
 
 The purchases module has two parts:
 - **Telegram bot** — the user interface.
@@ -27,6 +27,7 @@ Business behavior tests live in MeHome.Application.Tests.
 
 | Path | Description | When to Read |
 |------|-------------|--------------|
+| `docs/BUSINESS/notes.md` | Personal notes, ownership, editing and confirmation | Before changing Notes behavior |
 | `MeHome.Application.Tests/` | xUnit tests for application behavior | When changing draft ownership rules |
 | `AGENTS.md` | This map of agent-relevant files and repo conventions | At the start of any session |
 | `.editorconfig` | Shared formatting and code style from TLCoreAccounts_1. Preserve existing constructor styles during cleanup. | Before formatting the solution |

@@ -68,6 +68,32 @@ namespace MeHome.Migrations.Migrations
                     b.ToTable("Drafts", (string)null);
                 });
 
+            modelBuilder.Entity("MeHome.Entities.Notes.Note", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreationDateUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId", "CreationDateUtc", "Id");
+
+                    b.ToTable("Notes", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Notes_Text", "Text <> ''");
+                        });
+                });
+
             modelBuilder.Entity("MeHome.Entities.Products.Product", b =>
                 {
                     b.Property<long>("Id")
@@ -237,6 +263,15 @@ namespace MeHome.Migrations.Migrations
                 });
 
             modelBuilder.Entity("MeHome.Entities.Drafts.Draft", b =>
+                {
+                    b.HasOne("MeHome.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("MeHome.Entities.Notes.Note", b =>
                 {
                     b.HasOne("MeHome.Entities.User", null)
                         .WithMany()

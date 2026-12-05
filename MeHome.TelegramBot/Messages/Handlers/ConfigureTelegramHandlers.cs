@@ -39,6 +39,8 @@ public static class ConfigureTelegramHandlers
         // Other
         services.AddScoped<IOperationCancellationService, OperationCancellationService>();
 
+        services.AddScoped<Notes.NotesScreens>();
+
         // Products
         services.AddScoped<Products.CreateProduct._2_FillExpirationDays.IStepHandler, Products.CreateProduct._2_FillExpirationDays.StepHandler>();
         services.AddScoped<Products.CreateProduct._3_FillRequiredCount.IStepHandler, Products.CreateProduct._3_FillRequiredCount.StepHandler>();

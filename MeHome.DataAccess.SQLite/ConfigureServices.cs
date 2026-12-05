@@ -2,6 +2,7 @@
 using MeHome.Application.DataAccess;
 using MeHome.Application.Drafts;
 using MeHome.Application.Products;
+using MeHome.Application.Notes;
 using MeHome.Application.Telegram;
 using MeHome.Application.Users.Repositories;
 using MeHome.DataAccess.SQLite.Repositories;
@@ -28,6 +29,7 @@ public static class ConfigureServices
         serviceCollection.AddScoped<IProductBatchRepository, ProductBatchRepository>();
         serviceCollection.AddScoped<IDraftRepository, DraftRepository>();
 
+        serviceCollection.AddScoped<INoteRepository, NoteRepository>();
         return serviceCollection;
     }
 }

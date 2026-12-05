@@ -32,6 +32,7 @@ public class KeyboardBuilderFactory : IKeyboardBuilderFactory
     {
         return CreateBuilder()
             .AddButton<ListProductsButtonHandler>( _resources.Products_View( locale ) )
+            .AddNewRow().AddButton<Handlers.Notes.ListNotesButtonHandler>( _resources.Notes_Title( locale ) )
             .AddNewRow().AddButton<Handlers.Settings.BotSettingsButtonHandler>( _resources.Settings_Title( locale ) )
             .BuildAsync( token );
     }

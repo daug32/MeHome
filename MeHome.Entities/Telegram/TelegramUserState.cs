@@ -4,6 +4,10 @@
 public enum TelegramUserState
 {
     Free = 1,
+    NoteCreationText = 16,
+    NoteEditText = 17,
+    NoteEditConfirmation = 18,
+    NoteDeleteConfirmation = 19,
     WaitingShoppingReminderTime = 15,
 
     CreateProduct_WaitingProductName = 2,

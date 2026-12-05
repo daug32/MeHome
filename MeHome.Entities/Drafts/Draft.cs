@@ -31,6 +31,10 @@ public class Draft
 
     public void Update( CompleteDraftCommand _ )
     {
+        if ( Type is DraftType.EditNote or DraftType.DeleteNote )
+        {
+            JsonValue = null;
+        }
         IsCompleted = true;
         UpdateDateUtc = DateTime.UtcNow;
     }

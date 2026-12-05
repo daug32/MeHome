@@ -13,6 +13,24 @@ internal sealed class TelegramBotResource : ITelegramBotResource
             ?? throw new MissingManifestResourceException( $"Missing translation '{key}' for locale '{locale}'." );
     }
 
+    public string Notes_Title( string locale ) => Translate( nameof( Notes_Title ), locale );
+    public string Notes_Empty( string locale ) => Translate( nameof( Notes_Empty ), locale );
+    public string Notes_Add( string locale ) => Translate( nameof( Notes_Add ), locale );
+    public string Notes_Edit( string locale ) => Translate( nameof( Notes_Edit ), locale );
+    public string Notes_Delete( string locale ) => Translate( nameof( Notes_Delete ), locale );
+    public string Notes_Menu( string locale ) => Translate( nameof( Notes_Menu ), locale );
+    public string Notes_Back( string locale ) => Translate( nameof( Notes_Back ), locale );
+    public string Notes_Enter( string locale ) => Translate( nameof( Notes_Enter ), locale );
+    public string Notes_EnterEdit( string locale ) => Translate( nameof( Notes_EnterEdit ), locale );
+    public string Notes_ConfirmEdit( string locale ) => Translate( nameof( Notes_ConfirmEdit ), locale );
+    public string Notes_AskDelete( string locale ) => Translate( nameof( Notes_AskDelete ), locale );
+    public string Notes_Cancel( string locale ) => Translate( nameof( Notes_Cancel ), locale );
+    public string Notes_Unavailable( string locale ) => Translate( nameof( Notes_Unavailable ), locale );
+    public string Notes_Previous( string locale ) => Translate( nameof( Notes_Previous ), locale );
+    public string Notes_Next( string locale ) => Translate( nameof( Notes_Next ), locale );
+
+    public string Notes_UseButtons( string locale ) => Translate( nameof( Notes_UseButtons ), locale );
+
     public string Settings_Title( string locale )
     {
         return Translate( nameof( Settings_Title ), locale );

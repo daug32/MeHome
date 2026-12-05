@@ -361,4 +361,20 @@
   <data name="Reminder_Title" xml:space="preserve">
     <value>Нужно купить</value>
   </data>
+  <data name="Notes_Title" xml:space="preserve"><value>Мои заметки</value></data>
+  <data name="Notes_Empty" xml:space="preserve"><value>Заметок нет</value></data>
+  <data name="Notes_Add" xml:space="preserve"><value>Добавить</value></data>
+  <data name="Notes_Edit" xml:space="preserve"><value>Изменить текст</value></data>
+  <data name="Notes_Delete" xml:space="preserve"><value>Удалить</value></data>
+  <data name="Notes_Menu" xml:space="preserve"><value>Назад в меню</value></data>
+  <data name="Notes_Back" xml:space="preserve"><value>Назад к заметкам</value></data>
+  <data name="Notes_Enter" xml:space="preserve"><value>Введите текст заметки</value></data>
+  <data name="Notes_EnterEdit" xml:space="preserve"><value>Введите новый текст заметки</value></data>
+  <data name="Notes_ConfirmEdit" xml:space="preserve"><value>Подтвердить изменение</value></data>
+  <data name="Notes_AskDelete" xml:space="preserve"><value>Удалить заметку?</value></data>
+  <data name="Notes_Cancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="Notes_Unavailable" xml:space="preserve"><value>Заметка недоступна</value></data>
+  <data name="Notes_Previous" xml:space="preserve"><value>Предыдущая страница</value></data>
+  <data name="Notes_Next" xml:space="preserve"><value>Следующая страница</value></data>
+  <data name="Notes_UseButtons" xml:space="preserve"><value>Выберите подтверждение или отмену под предыдущим сообщением.</value></data>
 </root>

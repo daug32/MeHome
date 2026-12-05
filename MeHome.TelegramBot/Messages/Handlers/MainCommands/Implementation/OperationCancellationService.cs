@@ -18,7 +18,9 @@ public class OperationCancellationService : IOperationCancellationService
         DraftType.ChangeProductUnit,
         DraftType.UpdateProduct,
         DraftType.AddProductBatch,
-        DraftType.RemoveProductBatch
+        DraftType.RemoveProductBatch,
+        DraftType.EditNote,
+        DraftType.DeleteNote
     ];
 
     public OperationCancellationService( IDraftRepository draftRepository, IDraftService draftService, IUnitOfWork unitOfWork )

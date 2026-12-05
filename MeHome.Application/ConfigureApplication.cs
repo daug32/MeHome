@@ -12,6 +12,7 @@ public static class ConfigureApplication
         serviceCollection.AddScoped<IUserModelLoaderService, UserModelLoaderService>();
         serviceCollection.AddScoped<IUserActionLoggerService, UserActionLoggerService>();
         serviceCollection.AddScoped<IDraftService, DraftService>();
+        serviceCollection.AddScoped<Notes.NoteWorkflow>();
         return serviceCollection;
     }
 }

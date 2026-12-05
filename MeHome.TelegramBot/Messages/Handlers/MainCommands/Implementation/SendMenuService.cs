@@ -18,6 +18,8 @@ public class SendMenuService : ISendMenuService
                 .AddNewRow()
                 .AddButton<GetMissingProductsButtonHandler>( ctx.Resources.Missing_Show( ctx.Locale ) )
                 .AddNewRow()
+                .AddButton<Notes.ListNotesButtonHandler>( ctx.Resources.Notes_Title( ctx.Locale ) )
+                .AddNewRow()
                 .AddButton<Settings.BotSettingsButtonHandler>( ctx.Resources.Settings_Title( ctx.Locale ) ),
             token );
     }
