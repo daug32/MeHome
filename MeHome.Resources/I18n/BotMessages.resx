@@ -236,22 +236,22 @@
     <value>« Назад к {0}</value>
   </data>
   <data name="Product_Card" xml:space="preserve">
-    <value>* Название: {0}&#10;* Дней до порчи: {1}&#10;* Запас: {2} из {3}&#10;* Группа: {4}</value>
+    <value>{0}&#10;⏳ Дней до порчи — {1}&#10;📦 Запас — {2} из {3}&#10;Группа — {4}</value>
   </data>
   <data name="Product_Edit" xml:space="preserve">
-    <value>Изменить</value>
+    <value>✏️ Изменить</value>
   </data>
   <data name="Product_NotFound" xml:space="preserve">
     <value>Продукт не найден</value>
   </data>
   <data name="Product_Remove" xml:space="preserve">
-    <value>Удалить</value>
+    <value>🗑️ Удалить</value>
   </data>
   <data name="Product_SelectGroup" xml:space="preserve">
     <value>Выберите группу для {0}</value>
   </data>
   <data name="Products_Search" xml:space="preserve">
-    <value>Поиск продукта</value>
+    <value>🔍 Поиск продукта</value>
   </data>
   <data name="Products_SearchPrompt" xml:space="preserve">
     <value>Введите название продукта или группы.</value>
@@ -263,7 +263,7 @@
     <value>Найденные продукты</value>
   </data>
   <data name="Products_Add" xml:space="preserve">
-    <value>Добавить продукт</value>
+    <value>Добавить продукт ➕</value>
   </data>
   <data name="Products_Back" xml:space="preserve">
     <value>« Назад к продуктам</value>
@@ -278,7 +278,7 @@
     <value>Список продуктов</value>
   </data>
   <data name="Products_View" xml:space="preserve">
-    <value>Просмотреть продукты</value>
+    <value>🧺 Просмотреть продукты</value>
   </data>
   <data name="Registration_AnotherUser" xml:space="preserve">
     <value>Другой Telegram пользователь вошел под вашим именем</value>
@@ -344,7 +344,7 @@
     <value>Запас изменился. Откройте редактирование заново.</value>
   </data>
   <data name="Settings_Title" xml:space="preserve">
-    <value>Настройки бота</value>
+    <value>⚙️ Настройки бота</value>
   </data>
   <data name="Settings_Menu" xml:space="preserve">
     <value>Настройки</value>
@@ -373,16 +373,16 @@
   <data name="Reminder_Title" xml:space="preserve">
     <value>Нужно купить</value>
   </data>
-  <data name="Notes_Title" xml:space="preserve"><value>Мои заметки</value></data>
+  <data name="Notes_Title" xml:space="preserve"><value>📓 Мои заметки</value></data>
   <data name="Notes_Empty" xml:space="preserve"><value>Заметок нет</value></data>
-  <data name="Notes_Add" xml:space="preserve"><value>Добавить</value></data>
-  <data name="Notes_Edit" xml:space="preserve"><value>Изменить текст</value></data>
-  <data name="Notes_Delete" xml:space="preserve"><value>Удалить</value></data>
+  <data name="Notes_Add" xml:space="preserve"><value>Добавить ➕</value></data>
+  <data name="Notes_Edit" xml:space="preserve"><value>✏️ Изменить текст</value></data>
+  <data name="Notes_Delete" xml:space="preserve"><value>🗑️ Удалить</value></data>
   <data name="Notes_Menu" xml:space="preserve"><value>« Назад в меню</value></data>
   <data name="Notes_Back" xml:space="preserve"><value>« Назад к заметкам</value></data>
   <data name="Notes_Enter" xml:space="preserve"><value>Введите текст заметки</value></data>
   <data name="Notes_EnterEdit" xml:space="preserve"><value>Введите новый текст заметки</value></data>
-  <data name="Notes_ConfirmEdit" xml:space="preserve"><value>Подтвердить изменение</value></data>
+  <data name="Notes_ConfirmEdit" xml:space="preserve"><value>✅ Подтвердить изменение</value></data>
   <data name="Notes_AskDelete" xml:space="preserve"><value>Удалить заметку?</value></data>
   <data name="Notes_Cancel" xml:space="preserve"><value>Отмена</value></data>
   <data name="Notes_Unavailable" xml:space="preserve"><value>Заметка недоступна</value></data>
