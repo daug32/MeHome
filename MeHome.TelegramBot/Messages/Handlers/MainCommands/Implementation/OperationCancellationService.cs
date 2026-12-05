@@ -12,7 +12,7 @@ public class OperationCancellationService : IOperationCancellationService
     private readonly IDraftService _draftService;
     private readonly IUnitOfWork _unitOfWork;
 
-    private static readonly HashSet<DraftType> CancellableDraftTypes =
+    private static readonly HashSet<DraftType> _cancellableDraftTypes =
     [
         DraftType.CreateProduct,
         DraftType.ChangeProductUnit,
@@ -30,12 +30,12 @@ public class OperationCancellationService : IOperationCancellationService
 
     public async Task CancelAsync( TelegramContext ctx, CancellationToken token )
     {
-        List<Draft> drafts = await _draftRepository.FindAllActiveAsync( ctx.UserModel.User.Id, CancellableDraftTypes, token );
+        List<Draft> drafts = await _draftRepository.FindAllActiveAsync( ctx.UserModel.User.Id, _cancellableDraftTypes, token );
         foreach ( Draft draft in drafts )
         {
             await _draftService.CompleteDraftAsync( ctx.UserModel.User.Id, draft, token );
         }
-        
+
         ctx.UserModel.TelegramUser.State = TelegramUserState.Free;
         await _unitOfWork.SaveChangesAsync( token );
     }

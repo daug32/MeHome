@@ -1,4 +1,4 @@
-namespace MeHome.Resources;
+﻿namespace MeHome.Resources;
 
 /// <summary>Тексты Telegram-бота для указанной локали.</summary>
 public interface ITelegramBotResource

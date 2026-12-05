@@ -12,7 +12,7 @@ public static class TelegramContextExtensions
         return ctx.BotClient.SendMessage( ctx.ChatId, text, cancellationToken: token );
     }
 
-    public static async Task SendMessage( 
+    public static async Task SendMessage(
         this TelegramContext ctx,
         string text,
         Func<IKeyboardBuilderFactory.IBuilder, IKeyboardBuilderFactory.IBuilder> configureButtons,

@@ -38,7 +38,7 @@ public class RemoveProductButtonHandler : ITelegramButtonHandler
             return;
         }
 
-        var message = 
+        string message =
             ctx.Resources.Remove_Confirm( product.GetPrettyName(), ctx.Locale );
 
         await ctx.SendMessage(

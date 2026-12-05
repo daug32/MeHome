@@ -1,4 +1,4 @@
-using Common.Configuration.Helpers;
+﻿using Common.Configuration.Helpers;
 
 namespace Common.Configuration.Configurations;
 

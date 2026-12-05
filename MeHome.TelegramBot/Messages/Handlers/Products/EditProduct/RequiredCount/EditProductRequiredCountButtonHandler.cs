@@ -4,6 +4,7 @@ using MeHome.Application.Drafts.Datas;
 using MeHome.Application.Products;
 using MeHome.Entities;
 using MeHome.Entities.Drafts;
+using MeHome.Entities.Products;
 using MeHome.Entities.Telegram;
 using MeHome.TelegramBot.Messages.Common;
 using MeHome.TelegramBot.Messages.Contexts;
@@ -43,7 +44,7 @@ public class EditProductRequiredCountButtonHandler : ITelegramButtonHandler
             return;
         }
 
-        var product = await _productRepository.SingleOrDefaultAsync( x => x.Id == data.ProductId, token );
+        Product? product = await _productRepository.SingleOrDefaultAsync( x => x.Id == data.ProductId, token );
         if ( product == null )
         {
             await ctx.SendMessageWithCancelButtonAsync( ctx.Resources.Product_NotFound( ctx.Locale ), token );
@@ -51,18 +52,18 @@ public class EditProductRequiredCountButtonHandler : ITelegramButtonHandler
         }
 
         ctx.UserModel.TelegramUser.State = TelegramUserState.UpdateProduct_WaitingProductRequiredCount;
-        var draft = await _draftService.CreateDraft(
+        Draft draft = await _draftService.CreateDraft(
             ctx.UserModel.User.Id,
-            DraftType.UpdateProduct, 
+            DraftType.UpdateProduct,
             new UpdateProductDraft()
             {
                 Unit = product.Unit,
-                ProductId = data.ProductId 
-            }, 
+                ProductId = data.ProductId
+            },
             token );
         await _unitOfWork.SaveChangesAsync( token );
 
-        var examples = await _productRepository.GetMostPopularRequiredCountAsync( product.Unit, token );
+        List<decimal> examples = await _productRepository.GetMostPopularRequiredCountAsync( product.Unit, token );
 
         await ctx.SendMessage(
             ctx.Resources.Unit_Required( ctx.Resources.Symbol( product.Unit, ctx.Locale ), ctx.Locale ),
@@ -78,7 +79,7 @@ public class EditProductRequiredCountButtonHandler : ITelegramButtonHandler
                             RequiredCount = example
                         } );
                 }
-                
+
                 return keyboard
                     .AddNewRow()
                     .AddButton<ListProductsButtonHandler>( ctx.Resources.Products_BackToList( ctx.Locale ) );

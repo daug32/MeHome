@@ -17,24 +17,24 @@ public static class ConfigureTelegramHandlers
     public static IServiceCollection AddTelegramHandlers( this IServiceCollection services )
     {
         // Button handlers
-        IEnumerable<Type> buttonHandlers = AssemblyScanner.GetImplementations( 
-            typeof ( ConfigureTelegramHandlers ).Assembly,
-            typeof ( ITelegramButtonHandler ) );
-        services.AddImplementations( typeof ( ITelegramButtonHandler ), buttonHandlers );
-        
+        IEnumerable<Type> buttonHandlers = AssemblyScanner.GetImplementations(
+            typeof( ConfigureTelegramHandlers ).Assembly,
+            typeof( ITelegramButtonHandler ) );
+        services.AddImplementations( typeof( ITelegramButtonHandler ), buttonHandlers );
+
         // Command handlers
-        IEnumerable<Type> commandHandlers = AssemblyScanner.GetImplementations( 
-            typeof ( ConfigureTelegramHandlers ).Assembly,
-            typeof ( ITelegramCommandHandler ) );
-        services.AddImplementations( typeof ( ITelegramCommandHandler ), commandHandlers );
+        IEnumerable<Type> commandHandlers = AssemblyScanner.GetImplementations(
+            typeof( ConfigureTelegramHandlers ).Assembly,
+            typeof( ITelegramCommandHandler ) );
+        services.AddImplementations( typeof( ITelegramCommandHandler ), commandHandlers );
         services.AddScoped<IUnknownTelegramCommandHandler, UnknownTelegramCommandHandler>();
-        
+
         // State handlers
         services.AddScoped<FreeBotStateHandler>();
         IEnumerable<Type> stateHandlers = AssemblyScanner.GetImplementations(
-            typeof ( ConfigureTelegramHandlers ).Assembly,
-            typeof ( IBotStateHandler ) );
-        services.AddImplementations( typeof ( IBotStateHandler ), stateHandlers );
+            typeof( ConfigureTelegramHandlers ).Assembly,
+            typeof( IBotStateHandler ) );
+        services.AddImplementations( typeof( IBotStateHandler ), stateHandlers );
 
         // Other
         services.AddScoped<IOperationCancellationService, OperationCancellationService>();

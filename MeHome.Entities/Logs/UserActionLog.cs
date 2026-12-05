@@ -7,7 +7,7 @@ public class UserActionLog
     public string? Value { get; set; }
     public UserActionLogType ActionType { get; set; }
     public DateTime CreationDateUtc { get; set; }
-    
+
     // Private ctor for EF
     private UserActionLog() {}
 

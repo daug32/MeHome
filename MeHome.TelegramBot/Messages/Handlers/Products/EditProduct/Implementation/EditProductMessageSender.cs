@@ -23,14 +23,14 @@ public class EditProductMessageSender : IEditProductMessageSender
 
     public async Task SendMessageAsync( TelegramContext ctx, Product product, string? customMessage, CancellationToken token )
     {
-        decimal actualProductCount  = await _productBatchRepository.CountAvailableProductsAsync( product.Id, token );
+        decimal actualProductCount = await _productBatchRepository.CountAvailableProductsAsync( product.Id, token );
 
         string message = _productPrinter.CreateMessage( product, actualProductCount, ctx.Locale );
         if ( !String.IsNullOrWhiteSpace( customMessage ) )
         {
             message = $"{customMessage}\n{message}";
         }
-        
+
         await ctx.SendMessage(
             message,
             keyboard => keyboard

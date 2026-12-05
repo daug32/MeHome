@@ -1,4 +1,4 @@
-using MeHome.Application.Drafts;
+﻿using MeHome.Application.Drafts;
 using MeHome.Application.Drafts.Datas;
 using MeHome.Entities;
 using MeHome.Entities.Drafts;
@@ -45,7 +45,7 @@ public class ButtonHandler : ITelegramButtonHandler
             await _createProductStateCancellationService.CancelProductCreationAsync( ctx, true, token );
             return;
         }
-        
+
         Draft? draft = await _draftRepository.FirstOrDefaultActiveAsync( ctx.UserModel.User.Id, DraftType.CreateProduct, token );
         CreateProductDraft? prevProductDraft = _draftService.DeserializeDraft<CreateProductDraft>( draft );
         if ( prevProductDraft is null )
@@ -53,7 +53,7 @@ public class ButtonHandler : ITelegramButtonHandler
             await _createProductStateCancellationService.CancelProductCreationAsync( ctx, true, token );
             return;
         }
-        
+
         ctx.UserModel.TelegramUser.State = TelegramUserState.CreateProduct_WaitingConfirmation;
         var productDraft = new CreateProductDraft()
         {
@@ -62,7 +62,7 @@ public class ButtonHandler : ITelegramButtonHandler
             ExpirationDays = prevProductDraft.ExpirationDays,
             RequiredCount = prevProductDraft.RequiredCount,
             ActualCount = prevProductDraft.ActualCount,
-            GroupType = data.GroupType, 
+            GroupType = data.GroupType,
         };
 
         await _draftService.UpdateDraft( ctx.UserModel.User.Id, draft, productDraft, token );

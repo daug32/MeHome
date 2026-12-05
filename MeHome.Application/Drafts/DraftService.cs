@@ -50,7 +50,7 @@ public class DraftService : IDraftService
     {
         Draft draft = new Draft( userId, draftType );
         draft.Update( new UpdateDraftCommand( JsonSerializer.Serialize( data ) ) );
-        
+
         await _draftRepository.AddAsync( draft, token );
         await _userActionLoggerService.LogDraftCreatedAsync( userId, draftType, token );
         await _unitOfWork.SaveChangesAsync( token );
@@ -81,9 +81,9 @@ public class DraftService : IDraftService
         }
 
         await _userActionLoggerService.LogDraftUpdatedAsync(
-            userId, 
+            userId,
             draft.Id,
-            previousValue, 
+            previousValue,
             draft.JsonValue,
             token );
         await _unitOfWork.SaveChangesAsync( token );

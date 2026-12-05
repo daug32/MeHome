@@ -1,5 +1,5 @@
-﻿using MeHome.TelegramBot.Messages.Common;
-using MeHome.Entities;
+﻿using MeHome.Entities;
+using MeHome.TelegramBot.Messages.Common;
 using MeHome.TelegramBot.Messages.Contexts;
 using MeHome.TelegramBot.Messages.Handlers.StateHandlers;
 
@@ -19,7 +19,7 @@ public class StateHandler : IBotStateHandler
     public async Task HandleAsync( TelegramContext ctx, CancellationToken token )
     {
         string strActualCount = ctx.Message.Trim();
-        if ( string.IsNullOrWhiteSpace( strActualCount ) )
+        if ( String.IsNullOrWhiteSpace( strActualCount ) )
         {
             await ctx.SendMessage(
                 ctx.Resources.Create_ActualCountExpected( ctx.Locale ),

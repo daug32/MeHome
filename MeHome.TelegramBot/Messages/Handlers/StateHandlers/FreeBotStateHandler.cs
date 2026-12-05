@@ -40,7 +40,7 @@ public class FreeBotStateHandler : IBotStateHandler
         if ( ctx.ActionType == TelegramActionType.ButtonCallback )
         {
             TelegramCallback? callback = await ParseCallbackAsync( ctx.UpdateDto.CallbackQuery?.Data, token );
-            
+
             ITelegramButtonHandler? handler = ctx.GetButtonHandler( callback?.HandlerTypeName );
             if ( handler is not null )
             {
@@ -50,11 +50,11 @@ public class FreeBotStateHandler : IBotStateHandler
             {
                 await ctx.UnknownCommandHandler.HandleAsync( ctx, token );
             }
-            
+
             await _telegramBotClient.AnswerCallbackQuery(
                 callbackQueryId: ctx.UpdateDto.CallbackQuery?.Id,
                 cancellationToken: token );
-            
+
             return;
         }
 
@@ -63,7 +63,7 @@ public class FreeBotStateHandler : IBotStateHandler
 
     private async Task<TelegramCallback?> ParseCallbackAsync( string? callbackId, CancellationToken token )
     {
-        return TelegramCallback.IsCallback( callbackId ) 
+        return TelegramCallback.IsCallback( callbackId )
             ? await _telegramCallbackRepository.FirstOrDefaultAsync( x => x.Id == callbackId, token )
             : null;
     }

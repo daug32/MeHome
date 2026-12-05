@@ -1,4 +1,4 @@
-namespace MeHome.Entities.Drafts;
+﻿namespace MeHome.Entities.Drafts;
 
 public class Draft
 {
@@ -9,7 +9,7 @@ public class Draft
     public DraftType Type { get; private set; }
     public string? JsonValue { get; private set; }
     public bool IsCompleted { get; private set; }
-    
+
     // Private ctor for EF
     private Draft() {}
 

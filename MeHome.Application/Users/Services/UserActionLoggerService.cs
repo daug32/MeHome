@@ -22,11 +22,11 @@ public class UserActionLoggerService : IUserActionLoggerService
             ChatId = chatId,
         } );
 
-        return _userActionLogRepository.AddAsync( 
+        return _userActionLogRepository.AddAsync(
             UserActionLog.Create(
                 userId,
                 value,
-                UserActionLogType.TelegramAuthenticated ), 
+                UserActionLogType.TelegramAuthenticated ),
             token );
     }
 
@@ -60,10 +60,10 @@ public class UserActionLoggerService : IUserActionLoggerService
             token );
     }
 
-    public Task LogDraftUpdatedAsync( 
-        long userId, 
-        long draftId, 
-        string? previousValue, 
+    public Task LogDraftUpdatedAsync(
+        long userId,
+        long draftId,
+        string? previousValue,
         string? newValue,
         CancellationToken token )
     {

@@ -1,4 +1,4 @@
-using MeHome.TelegramBot.Messages.Authentication;
+﻿using MeHome.TelegramBot.Messages.Authentication;
 using MeHome.TelegramBot.Messages.Contexts;
 using MeHome.TelegramBot.Messages.Extensions;
 using MeHome.TelegramBot.Messages.Handlers.StateHandlers;
@@ -32,7 +32,7 @@ public class TelegramUpdateHandler : ITelegramUpdateHandler
 
     public async Task HandleAsync( Update update, CancellationToken token )
     {
-        if ( (update.Message ?? update.CallbackQuery?.Message)?.Chat.Type != ChatType.Private )
+        if ( ( update.Message ?? update.CallbackQuery?.Message )?.Chat.Type != ChatType.Private )
         {
             return;
         }

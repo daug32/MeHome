@@ -1,12 +1,12 @@
-using MeHome.Application.Drafts;
+﻿using MeHome.Application.Drafts;
 using MeHome.Application.Drafts.Datas;
 using MeHome.Application.Products;
 using MeHome.Entities;
 using MeHome.Entities.Drafts;
 using MeHome.Entities.Products;
+using MeHome.Entities.Telegram;
 using MeHome.TelegramBot.Messages.Common;
 using MeHome.TelegramBot.Messages.Contexts;
-using MeHome.Entities.Telegram;
 using MeHome.TelegramBot.Messages.Handlers.Products.EditProduct.Implementation;
 
 namespace MeHome.TelegramBot.Messages.Handlers.Products.EditProduct.Units;
@@ -54,7 +54,7 @@ public class ChangeUnitButtonHandler : ITelegramButtonHandler
         {
             return;
         }
-        var product = await _products.SingleOrDefaultAsync( x => x.Id == data.ProductId, token );
+        Product? product = await _products.SingleOrDefaultAsync( x => x.Id == data.ProductId, token );
         if ( product == null )
         {
             await ctx.SendMessageWithCancelButtonAsync( ctx.Resources.Product_NotFound( ctx.Locale ), token );
@@ -91,7 +91,7 @@ public class ChangeUnitButtonHandler : ITelegramButtonHandler
         return ctx.SendMessage( ctx.Resources.Unit_Current( ctx.Resources.Label( product.Unit, ctx.Locale ), ctx.Locale ),
             keyboard =>
             {
-                foreach ( var unit in Enum.GetValues<ProductUnit>().Where( x => x != product.Unit ) )
+                foreach ( ProductUnit unit in Enum.GetValues<ProductUnit>().Where( x => x != product.Unit ) )
                 {
                     keyboard.AddNewRow().AddButton<ChangeUnitButtonHandler, Selection>(
                         ctx.Resources.Label( unit, ctx.Locale ), new Selection( product.Id, unit ) );

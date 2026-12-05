@@ -7,7 +7,7 @@ public static class UpdateExtensions
 {
     public static string GetLocale( this Update update )
     {
-        string? languageCode = (update.CallbackQuery?.From ?? update.Message?.From)?.LanguageCode;
+        string? languageCode = ( update.CallbackQuery?.From ?? update.Message?.From )?.LanguageCode;
         return String.IsNullOrWhiteSpace( languageCode ) ? "ru" : languageCode;
     }
 

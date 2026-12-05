@@ -1,4 +1,4 @@
-using Common.Configuration.Helpers;
+﻿using Common.Configuration.Helpers;
 using Microsoft.Extensions.Configuration;
 
 namespace MeHome.Migrations;
@@ -33,14 +33,14 @@ public static class MigrationConfiguration
             .AddInMemoryCollection(
                 new Dictionary<string, string?>
                 {
-                    [$"ConnectionStrings:{ConnectionStringName}"] = DefaultConnectionString
+                    [ $"ConnectionStrings:{ConnectionStringName}" ] = DefaultConnectionString
                 } )
             .Build();
     }
 
     private static IEnumerable<string> GetCandidateBasePaths()
     {
-        List<string> basePaths = [AppContext.BaseDirectory, Directory.GetCurrentDirectory()];
+        List<string> basePaths = [ AppContext.BaseDirectory, Directory.GetCurrentDirectory() ];
 
         string? repositoryRoot = FindRepositoryRoot( Directory.GetCurrentDirectory() )
             ?? FindRepositoryRoot( AppContext.BaseDirectory );

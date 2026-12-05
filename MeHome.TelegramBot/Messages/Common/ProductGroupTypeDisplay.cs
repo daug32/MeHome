@@ -1,5 +1,5 @@
-﻿using MeHome.Resources;
-using MeHome.Entities.Products;
+﻿using MeHome.Entities.Products;
+using MeHome.Resources;
 
 namespace MeHome.TelegramBot.Messages.Common;
 

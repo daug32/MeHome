@@ -1,4 +1,4 @@
-using Common.Configuration.Configurations;
+﻿using Common.Configuration.Configurations;
 using MeHome.TelegramBot.Messages;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -132,7 +132,7 @@ public class TelegramPollingService : BackgroundService
             return null;
         }
 
-        int offset = updates[^1].Id + 1;
+        int offset = updates[ ^1 ].Id + 1;
 
         _logger.LogInformation( "Pending Telegram updates dropped, starting from offset {Offset}", offset );
 

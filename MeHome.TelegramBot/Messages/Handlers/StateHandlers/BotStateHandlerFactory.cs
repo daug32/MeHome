@@ -19,8 +19,8 @@ public class BotStateHandlerFactory : IBotStateHandlerFactory
 
     public IBotStateHandler Create( TelegramContext ctx )
     {
-        return ctx.ActionType == TelegramActionType.ButtonCallback 
-            ? _freeBotStateHandler 
-            : _stateHandlers[ctx.UserModel.TelegramUser.State];
+        return ctx.ActionType == TelegramActionType.ButtonCallback
+            ? _freeBotStateHandler
+            : _stateHandlers[ ctx.UserModel.TelegramUser.State ];
     }
 }

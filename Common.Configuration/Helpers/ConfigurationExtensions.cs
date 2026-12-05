@@ -1,4 +1,4 @@
-using Microsoft.Extensions.Configuration;
+﻿using Microsoft.Extensions.Configuration;
 
 namespace Common.Configuration.Helpers;
 
@@ -15,7 +15,7 @@ public static class ConfigurationExtensions
         {
             config = configuration.GetRequiredSection( sectionName ).Get<TConfiguration>();
         }
-        catch {}
+        catch { }
 
         if ( config == null )
         {

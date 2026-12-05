@@ -1,4 +1,4 @@
-using MeHome.Application.Drafts;
+﻿using MeHome.Application.Drafts;
 using MeHome.Application.Drafts.Datas;
 using MeHome.Application.Products;
 using MeHome.Entities;
@@ -38,8 +38,8 @@ public class UnitCountsStateHandler : IBotStateHandler
     public async Task HandleAsync( TelegramContext ctx, CancellationToken token )
     {
         long userId = ctx.UserModel.User.Id;
-        var draft = await _draftRepository.FirstOrDefaultActiveAsync( userId, DraftType.ChangeProductUnit, token );
-        var change = _drafts.DeserializeDraft<ChangeProductUnitDraft>( draft );
+        Draft? draft = await _draftRepository.FirstOrDefaultActiveAsync( userId, DraftType.ChangeProductUnit, token );
+        ChangeProductUnitDraft? change = _drafts.DeserializeDraft<ChangeProductUnitDraft>( draft );
         if ( draft == null || change == null )
         {
             await ctx.SendMessageWithCancelButtonAsync( ctx.Resources.Draft_NotFound( ctx.Locale ), token );
@@ -50,7 +50,7 @@ public class UnitCountsStateHandler : IBotStateHandler
             return;
         }
 
-        var product = await _products.SingleOrDefaultAsync( x => x.Id == change.ProductId, token );
+        Product? product = await _products.SingleOrDefaultAsync( x => x.Id == change.ProductId, token );
         if ( product == null || product.Unit == change.NewUnit )
         {
             ctx.UserModel.TelegramUser.State = TelegramUserState.Free;
@@ -63,7 +63,7 @@ public class UnitCountsStateHandler : IBotStateHandler
             await ChangeUnitButtonHandler.SelectAsync( ctx, product, token );
             return;
         }
-        var activeBatches = await _batches.FindAsync( x => x.ProductId == product.Id && x.Count > 0, token );
+        List<ProductBatch> activeBatches = await _batches.FindAsync( x => x.ProductId == product.Id && x.Count > 0, token );
         decimal total = activeBatches.Sum( x => x.Count );
         if ( product.Unit != change.OriginalUnit || total != change.OriginalCount )
         {
@@ -91,7 +91,7 @@ public class UnitCountsStateHandler : IBotStateHandler
             return;
         }
 
-        var replacement = product.ChangeUnit( change.NewUnit, change.NewCount.Value, count, activeBatches );
+        ProductBatch replacement = product.ChangeUnit( change.NewUnit, change.NewCount.Value, count, activeBatches );
         await _batches.AddAsync( replacement, token );
         ctx.UserModel.TelegramUser.State = TelegramUserState.Free;
         await _drafts.CompleteDraftAsync( userId, draft, token );

@@ -42,11 +42,11 @@ public class EditProductNameButtonHandler : ITelegramButtonHandler
         ctx.UserModel.TelegramUser.State = TelegramUserState.UpdateProduct_WaitingProductName;
         await _draftService.CreateDraft(
             ctx.UserModel.User.Id,
-            DraftType.UpdateProduct, 
+            DraftType.UpdateProduct,
             new UpdateProductDraft()
             {
-                ProductId = data.ProductId 
-            }, 
+                ProductId = data.ProductId
+            },
             token );
         await _unitOfWork.SaveChangesAsync( token );
 

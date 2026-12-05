@@ -1,11 +1,11 @@
 ﻿using Common.Configuration;
+using Common.Configuration.Helpers;
+using MeHome.Application;
 using MeHome.Console.Cli;
+using MeHome.Console.UseCases;
 using MeHome.DataAccess.SQLite;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Common.Configuration.Helpers;
-using MeHome.Application;
-using MeHome.Console.UseCases;
 
 namespace MeHome.Console;
 

@@ -1,4 +1,4 @@
-namespace MeHome.Entities.Products;
+﻿namespace MeHome.Entities.Products;
 
 /// <summary>Единица учёта запасов продукта.</summary>
 public enum ProductUnit

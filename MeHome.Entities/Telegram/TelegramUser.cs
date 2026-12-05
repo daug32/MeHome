@@ -11,7 +11,7 @@ public class TelegramUser
 
     public string? RegistrationKey { get; set; }
     public DateTime? RegistrationKeyExpirationDateTimeUtc { get; set; }
-    
+
     // Private ctor for EF
     private TelegramUser() {}
 
@@ -33,13 +33,13 @@ public class TelegramUser
         {
             return null;
         }
-        
+
         return $"https://t.me/{botUsername}?start={RegistrationKey}";
     }
 
     public bool HasActiveRegistrationLink()
     {
-        return 
+        return
             !String.IsNullOrWhiteSpace( RegistrationKey ) &&
             DateTime.UtcNow < RegistrationKeyExpirationDateTimeUtc.Value;
     }

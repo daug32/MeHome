@@ -17,7 +17,7 @@ public class CreateUserCommandHandler
     {
         System.Console.Write( "Username: " );
         string? username = System.Console.ReadLine()?.Trim();
-        if ( string.IsNullOrWhiteSpace( username ) )
+        if ( String.IsNullOrWhiteSpace( username ) )
         {
             System.Console.WriteLine( "Username was not provided" );
             return;

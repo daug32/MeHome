@@ -1,4 +1,4 @@
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 using Scheduler.Interfaces;
 
 namespace Scheduler.Hangfire.Implementation.RecurringTasks;
@@ -14,7 +14,7 @@ internal sealed class RecurringTaskExecutor : IRecurringTaskExecutor
 
     public Task Execute( Type taskType, CancellationToken token )
     {
-        var task = (IRecurringTask)_services.GetRequiredService( taskType );
+        var task = ( IRecurringTask )_services.GetRequiredService( taskType );
         return task.Execute( token );
     }
 }

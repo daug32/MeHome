@@ -18,7 +18,7 @@ public class EnterTextStateHandler : IBotStateHandler
     {
         if ( !Int32.TryParse( ctx.Message, out int newExpirationDays ) )
         {
-            await ctx.SendMessage( 
+            await ctx.SendMessage(
                 ctx.Resources.Validation_NotNumber( ctx.Locale ),
                 x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
@@ -27,7 +27,7 @@ public class EnterTextStateHandler : IBotStateHandler
 
         if ( newExpirationDays < 0 || newExpirationDays > 365 )
         {
-            await ctx.SendMessage( 
+            await ctx.SendMessage(
                 ctx.Resources.Edit_InvalidExpirationDays( ctx.Locale ),
                 x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );

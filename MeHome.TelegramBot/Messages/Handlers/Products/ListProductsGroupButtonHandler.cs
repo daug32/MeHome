@@ -40,7 +40,7 @@ public class ListProductsGroupButtonHandler : ITelegramButtonHandler
         List<Product> products = await _productRepository.FindAsync(
             x => x.GroupType == data.GroupType,
             token );
-        List<long> productIds = products.Select( x => x.Id ).Distinct().ToList();
+        List<long> productIds = [ .. products.Select( x => x.Id ).Distinct() ];
         List<ProductBatch> batches = await _productBatchRepository.FindAsync(
             x => productIds.Contains( x.ProductId ) && x.Count > 0,
             token );
@@ -53,12 +53,12 @@ public class ListProductsGroupButtonHandler : ITelegramButtonHandler
 
                 foreach ( Product product in products.OrderBy( x => x.Name ) )
                 {
-                    List<ProductBatch> productBatches = batches.Where( x => x.ProductId == product.Id ).ToList();
+                    List<ProductBatch> productBatches = [ .. batches.Where( x => x.ProductId == product.Id ) ];
                     decimal totalCount = productBatches.Sum( x => x.Count );
                     string strTotalCount = ctx.Resources.Quantity( totalCount, product.Unit, ctx.Locale );
                     string strRequiredCount = ctx.Resources.Quantity( product.RequiredCount, product.Unit, ctx.Locale );
 
-                    var productTitle = ctx.Resources.Products_ListItem( product.GetPrettyName(), strTotalCount, strRequiredCount, ctx.Locale );
+                    string productTitle = ctx.Resources.Products_ListItem( product.GetPrettyName(), strTotalCount, strRequiredCount, ctx.Locale );
 
                     int totalRowLength = currentRow.Sum( x => x.Length );
                     if ( totalRowLength + productTitle.Length > 28 )

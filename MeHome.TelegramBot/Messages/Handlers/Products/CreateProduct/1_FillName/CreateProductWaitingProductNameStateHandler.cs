@@ -1,4 +1,4 @@
-using MeHome.Application.Drafts;
+﻿using MeHome.Application.Drafts;
 using MeHome.Application.Drafts.Datas;
 using MeHome.Application.Products;
 using MeHome.Entities;
@@ -44,7 +44,7 @@ public class CreateProductWaitingProductNameStateHandler : IBotStateHandler
         string? productName = Product.SerializeName( ctx.Message );
         if ( String.IsNullOrWhiteSpace( productName ) )
         {
-            await ctx.SendMessage( 
+            await ctx.SendMessage(
                 ctx.Resources.Create_NameExpected( ctx.Locale ),
                 x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
@@ -54,7 +54,7 @@ public class CreateProductWaitingProductNameStateHandler : IBotStateHandler
         bool hasSameProduct = await _productRepository.AnyAsync( x => x.Name == productName, token );
         if ( hasSameProduct )
         {
-            await ctx.SendMessage( 
+            await ctx.SendMessage(
                 ctx.Resources.Create_NameAlreadyRegistered( ctx.Locale ),
                 x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
@@ -64,8 +64,8 @@ public class CreateProductWaitingProductNameStateHandler : IBotStateHandler
         ctx.UserModel.TelegramUser.State = TelegramUserState.CreateProduct_WaitingProductExpirationDays;
         await _draftService.UpdateDraft(
             ctx.UserModel.User.Id,
-            draft, 
-            new CreateProductDraft() { Name = productName }, 
+            draft,
+            new CreateProductDraft() { Name = productName },
             token );
 
         HashSet<int> mostUsedExpirationDays = await GetMostPopularExpirationDaysAsync( token );
@@ -95,6 +95,6 @@ public class CreateProductWaitingProductNameStateHandler : IBotStateHandler
     {
         List<int> result = await _productRepository.GetMostPopularExpirationDaysAsync( token );
         result.Add( 0 );
-        return result.ToHashSet();
+        return [ .. result ];
     }
 }

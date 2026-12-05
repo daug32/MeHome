@@ -1,4 +1,4 @@
-using MeHome.Application.DataAccess;
+﻿using MeHome.Application.DataAccess;
 using MeHome.Application.Drafts;
 using MeHome.Application.Drafts.Datas;
 using MeHome.Application.Products;
@@ -47,7 +47,7 @@ public class EditProductNameStateHandler : IBotStateHandler
             : await _productRepository.SingleOrDefaultAsync(
                 x => x.Id == prevProductDraft.ProductId,
                 token );
-        
+
         if ( product is null )
         {
             await _editProductCancellationService.CancelAsync( ctx, true, token );
@@ -57,7 +57,7 @@ public class EditProductNameStateHandler : IBotStateHandler
         string? productNewName = Product.SerializeName( ctx.Message );
         if ( String.IsNullOrWhiteSpace( productNewName ) )
         {
-            await ctx.SendMessage( 
+            await ctx.SendMessage(
                 ctx.Resources.Edit_NameExpected( ctx.Locale ),
                 x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );

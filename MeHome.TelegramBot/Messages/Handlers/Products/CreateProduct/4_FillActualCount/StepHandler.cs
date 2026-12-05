@@ -1,4 +1,4 @@
-using MeHome.Application.Drafts;
+﻿using MeHome.Application.Drafts;
 using MeHome.Application.Drafts.Datas;
 using MeHome.Entities;
 using MeHome.Entities.Drafts;
@@ -39,7 +39,7 @@ public class StepHandler : IStepHandler
             await _createProductStateCancellationService.CancelProductCreationAsync( ctx, true, token );
             return;
         }
-        
+
         ctx.UserModel.TelegramUser.State = TelegramUserState.CreateProduct_WaitingConfirmation;
         var productDraft = new CreateProductDraft()
         {

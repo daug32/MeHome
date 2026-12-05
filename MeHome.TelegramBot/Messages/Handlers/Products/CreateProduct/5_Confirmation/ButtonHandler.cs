@@ -1,4 +1,4 @@
-using MeHome.Application.DataAccess;
+﻿using MeHome.Application.DataAccess;
 using MeHome.Application.Drafts;
 using MeHome.Application.Drafts.Datas;
 using MeHome.Application.Products;
@@ -53,9 +53,9 @@ public class ButtonHandler : ITelegramButtonHandler
         }
 
         var product = new Product( productDraft.Name!, 1, productDraft.Unit );
-        product.Update( new UpdateProductCommand( 
+        product.Update( new UpdateProductCommand(
             productDraft.Name,
-            productDraft.ExpirationDays, 
+            productDraft.ExpirationDays,
             productDraft.RequiredCount,
             Enum.IsDefined( productDraft.GroupType ) ? productDraft.GroupType : ProductGroupType.Other ) );
         await _productRepository.AddAsync( product, token );

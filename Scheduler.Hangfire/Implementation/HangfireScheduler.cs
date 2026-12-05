@@ -1,4 +1,4 @@
-using Hangfire;
+﻿using Hangfire;
 using Scheduler.Hangfire.Implementation.RecurringTasks;
 using Scheduler.Hangfire.Implementation.Tasks;
 using Scheduler.Interfaces;

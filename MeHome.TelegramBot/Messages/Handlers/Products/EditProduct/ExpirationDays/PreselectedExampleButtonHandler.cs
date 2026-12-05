@@ -27,7 +27,7 @@ public class PreselectedExampleButtonHandler : ITelegramButtonHandler
     {
         if ( !additionalData.TryDeserialize( out InlineData? data ) )
         {
-            await _editProductCancellationService.CancelAsync( ctx, true, token ); 
+            await _editProductCancellationService.CancelAsync( ctx, true, token );
             return;
         }
 

@@ -1,4 +1,4 @@
-using MeHome.Application.DataAccess;
+﻿using MeHome.Application.DataAccess;
 using MeHome.Application.Drafts;
 using MeHome.Application.Drafts.Datas;
 using MeHome.Application.Products;
@@ -60,7 +60,7 @@ public class SetProductBatchCountByDateStateHandler : IBotStateHandler
         string strCount = ctx.Message;
         if ( String.IsNullOrWhiteSpace( strCount ) )
         {
-            await ctx.SendMessage( 
+            await ctx.SendMessage(
                 ctx.Resources.Batch_EnterUsedCount( ctx.Locale ),
                 x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
@@ -78,7 +78,7 @@ public class SetProductBatchCountByDateStateHandler : IBotStateHandler
 
         if ( count < 0 )
         {
-            await ctx.SendMessage( 
+            await ctx.SendMessage(
                 ctx.Resources.Validation_InvalidCount( ctx.Locale ),
                 x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );

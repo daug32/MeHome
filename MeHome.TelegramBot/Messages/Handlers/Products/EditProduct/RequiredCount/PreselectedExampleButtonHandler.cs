@@ -13,10 +13,10 @@ public class PreselectedExampleButtonHandler : ITelegramButtonHandler
         public long DraftId { get; set; }
         public decimal RequiredCount { get; set; }
     }
-    
+
     private readonly IEditProductCancellationService _editProductCancellationService;
     private readonly IStepHandler _stepHandler;
-    
+
     public PreselectedExampleButtonHandler( 
         IEditProductCancellationService editProductCancellationService,
         IStepHandler stepHandler )
@@ -29,7 +29,7 @@ public class PreselectedExampleButtonHandler : ITelegramButtonHandler
     {
         if ( !additionalData.TryDeserialize( out InlineData? data ) )
         {
-            await _editProductCancellationService.CancelAsync( ctx, true, token ); 
+            await _editProductCancellationService.CancelAsync( ctx, true, token );
             return;
         }
 

@@ -22,12 +22,10 @@ public class HelpTelegramCommandHandler : ITelegramCommandHandler
 
     public async Task HandleAsync( TelegramContext ctx, CancellationToken token )
     {
-        List<(string CommandName, string Description)> commands = ctx.AllCommands
-            .Select( x => ( x.CommandName, Description: x.GetCommandDescription( ctx.Locale ) ) )
-            .ToList();
+        List<(string CommandName, string Description)> commands = [ .. ctx.AllCommands.Select( x => (x.CommandName, Description: x.GetCommandDescription( ctx.Locale )) ) ];
 
         string commandList = String.Join( "\n* ", commands.Select( x => $"{x.CommandName}: {x.Description}" ) );
-        var message = ctx.Resources.Help_Commands( commandList, ctx.Locale );
+        string message = ctx.Resources.Help_Commands( commandList, ctx.Locale );
 
         await ctx.SendMessage( message, token );
     }

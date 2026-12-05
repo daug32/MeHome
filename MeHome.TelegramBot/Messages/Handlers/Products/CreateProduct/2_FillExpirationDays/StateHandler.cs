@@ -21,14 +21,14 @@ public class StateHandler : IBotStateHandler
         string strProductExpirationDays = ctx.Message.Trim();
         if ( String.IsNullOrWhiteSpace( strProductExpirationDays ) )
         {
-            await ctx.SendMessage( 
+            await ctx.SendMessage(
                 ctx.Resources.Create_ExpirationDaysExpected( ctx.Locale ),
                 x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
             return;
         }
 
-        if ( !Int32.TryParse( strProductExpirationDays, out Int32 productExpirationDays ) )
+        if ( !Int32.TryParse( strProductExpirationDays, out int productExpirationDays ) )
         {
             await ctx.SendMessage(
                 ctx.Resources.Validation_NotNumber( ctx.Locale ),
@@ -39,7 +39,7 @@ public class StateHandler : IBotStateHandler
 
         if ( productExpirationDays < 0 || productExpirationDays > 365 )
         {
-            await ctx.SendMessage( 
+            await ctx.SendMessage(
                 ctx.Resources.Create_InvalidExpirationDays( ctx.Locale ),
                 x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );

@@ -1,6 +1,6 @@
-namespace Common.Configuration.Helpers;
+﻿namespace Common.Configuration.Helpers;
 
 public interface IConfigurationModel
 {
-    public string SectionName { get; }
+    string SectionName { get; }
 }

@@ -1,4 +1,4 @@
-namespace Scheduler.Interfaces;
+﻿namespace Scheduler.Interfaces;
 
 /// <summary>Задание, которое планировщик запускает по расписанию.</summary>
 public interface IRecurringTask

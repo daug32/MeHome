@@ -46,16 +46,16 @@ public class EditProductExpirationDaysButtonHandler : ITelegramButtonHandler
         ctx.UserModel.TelegramUser.State = TelegramUserState.UpdateProduct_WaitingProductExpirationDays;
         await _draftService.CreateDraft(
             ctx.UserModel.User.Id,
-            DraftType.UpdateProduct, 
+            DraftType.UpdateProduct,
             new UpdateProductDraft()
             {
-                ProductId = data.ProductId 
-            }, 
+                ProductId = data.ProductId
+            },
             token );
         await _unitOfWork.SaveChangesAsync( token );
 
         HashSet<int> examples = await GetMostPopularExpirationDaysExamplesAsync( token );
-        
+
         await ctx.SendMessage(
             ctx.Resources.Edit_EnterExpirationDays( ctx.Locale ),
             keyboard =>
@@ -69,7 +69,7 @@ public class EditProductExpirationDaysButtonHandler : ITelegramButtonHandler
                             ExpirationDays = example
                         } );
                 }
-                
+
                 return keyboard
                     .AddNewRow()
                     .AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) );
@@ -81,6 +81,6 @@ public class EditProductExpirationDaysButtonHandler : ITelegramButtonHandler
     {
         List<int> mostPopularExpirationDays = await _productRepository.GetMostPopularExpirationDaysAsync( token );
         mostPopularExpirationDays.Add( 0 );
-        return mostPopularExpirationDays.ToHashSet();
+        return [ .. mostPopularExpirationDays ];
     }
 }

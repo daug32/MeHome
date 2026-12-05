@@ -1,4 +1,4 @@
-namespace MeHome.Application.DataAccess;
+﻿namespace MeHome.Application.DataAccess;
 
 public interface IUnitOfWork
 {

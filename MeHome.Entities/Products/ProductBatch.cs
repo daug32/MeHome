@@ -6,7 +6,7 @@ public class ProductBatch
     public long ProductId { get; set; }
     public DateTime AdditionDateTimeUtc { get; set; }
     public decimal Count { get; set; }
-    
+
     // Private ctor for EF
     private ProductBatch() {}
 

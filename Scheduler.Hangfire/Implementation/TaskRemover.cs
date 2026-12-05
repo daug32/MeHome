@@ -1,4 +1,4 @@
-using Hangfire;
+﻿using Hangfire;
 using Hangfire.States;
 using Hangfire.Storage.Monitoring;
 using Scheduler.Hangfire.Implementation.Tasks;
@@ -23,7 +23,7 @@ internal sealed class TaskRemover : ITaskRemover
         foreach ( (string id, ScheduledJobDto scheduled) in _storage.GetMonitoringApi().ScheduledJobs( 0, Int32.MaxValue ) )
         {
             if ( scheduled.Job?.Type == typeof( ITaskExecutor )
-                 && scheduled.Job.Args[0] is ITask candidate
+                 && scheduled.Job.Args[ 0 ] is ITask candidate
                  && candidate.DisplayName() == displayName )
             {
                 _jobClient.Delete( id, ScheduledState.StateName );

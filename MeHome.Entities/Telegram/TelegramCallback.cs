@@ -6,7 +6,7 @@ public class TelegramCallback
 {
     public const int IdLength = 39; // "cb_" + guid
     public const int HandlerTypeNameMaxLength = 250;
-    
+
     public string Id { get; private set; }
     public string HandlerTypeName { get; private init; }
     public string? AdditionalData { get; private init; }
@@ -29,7 +29,7 @@ public class TelegramCallback
         return new TelegramCallback()
         {
             Id = CreateId(),
-            HandlerTypeName = typeof( TButtonHandler ).FullName, 
+            HandlerTypeName = typeof( TButtonHandler ).FullName,
             AdditionalData = JsonSerializer.Serialize( data ),
         };
     }
@@ -37,7 +37,7 @@ public class TelegramCallback
     public static bool IsCallback( string? callback )
     {
         return
-            !String.IsNullOrWhiteSpace( callback ) && 
+            !String.IsNullOrWhiteSpace( callback ) &&
             callback.StartsWith( "cb_" ) &&
             callback.Length == IdLength;
     }

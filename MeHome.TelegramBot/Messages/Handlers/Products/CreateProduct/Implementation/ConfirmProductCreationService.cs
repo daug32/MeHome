@@ -35,7 +35,7 @@ public class ConfirmProductCreationService : IConfirmProductCreationService
         {
             return $"{customMessage}\n{message}";
         }
-        
+
         return message;
     }
 }

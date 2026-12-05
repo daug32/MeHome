@@ -1,4 +1,4 @@
-namespace Scheduler.Interfaces;
+﻿namespace Scheduler.Interfaces;
 
 /// <summary>Планирование разовых и периодических фоновых заданий.</summary>
 public interface ITaskScheduler

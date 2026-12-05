@@ -1,4 +1,4 @@
-using System.Data.Common;
+﻿using System.Data.Common;
 using Hangfire;
 using Hangfire.Storage.SQLite;
 using Microsoft.Extensions.Configuration;
@@ -31,7 +31,7 @@ public static class ConfigureHangfireScheduler
             .SetDataCompatibilityLevel( CompatibilityLevel.Version_170 )
             .UseSimpleAssemblyNameTypeSerializer()
             .UseRecommendedSerializerSettings()
-            .UseFilter( new AutomaticRetryAttribute { Attempts = 2, DelaysInSeconds = [60, 300] } )
+            .UseFilter( new AutomaticRetryAttribute { Attempts = 2, DelaysInSeconds = [ 60, 300 ] } )
             .UseSQLiteStorage( databasePath ) );
 
         services.AddScoped<ITaskScheduler, HangfireScheduler>();

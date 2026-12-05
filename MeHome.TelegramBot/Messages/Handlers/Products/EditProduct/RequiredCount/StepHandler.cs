@@ -1,4 +1,4 @@
-using MeHome.Application.DataAccess;
+﻿using MeHome.Application.DataAccess;
 using MeHome.Application.Drafts;
 using MeHome.Application.Drafts.Datas;
 using MeHome.Application.Products;
@@ -48,7 +48,7 @@ public class StepHandler : IStepHandler
             : await _productRepository.SingleOrDefaultAsync(
                 x => x.Id == prevProductDraft.ProductId,
                 token );
-        
+
         if ( product is null )
         {
             await _editProductCancellationService.CancelAsync( ctx, true, token );

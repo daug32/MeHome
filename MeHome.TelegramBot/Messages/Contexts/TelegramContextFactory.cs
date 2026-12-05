@@ -42,7 +42,7 @@ public class TelegramContextFactory : ITelegramContextFactory
             return NeedAuth( updateDto );
         }
 
-        UserModel? userModel =  await _userModelLoaderService.LoadAsync( tgUser.UserId, token );
+        UserModel? userModel = await _userModelLoaderService.LoadAsync( tgUser.UserId, token );
         return new TelegramContext(
             userModel,
             updateDto,

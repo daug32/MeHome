@@ -21,7 +21,7 @@ public class ListUsersQueryHandler
             return;
         }
 
-        foreach ( var user in users )
+        foreach ( UserModel user in users )
         {
             System.Console.WriteLine( $"UserId: {user.User.Id} ({user.User.Username})" );
             System.Console.WriteLine( $"HasActiveRegistrationLink: {user.TelegramUser.HasActiveRegistrationLink()}" );

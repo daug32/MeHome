@@ -12,5 +12,5 @@ public static class ConfigureUseCases
         serviceCollection.AddScoped<DeleteUserCommandHandler>();
         serviceCollection.AddScoped<ListUsersQueryHandler>();
         return serviceCollection;
-    } 
+    }
 }

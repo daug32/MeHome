@@ -5,9 +5,9 @@ namespace MeHome.Application.Drafts;
 
 public interface IDraftService
 {
-    public TData? DeserializeDraft<TData>( Draft? draft ) where TData : class, IDraftData;
-    public Task<Draft> CreateDraft( long userId, DraftType draftType, CancellationToken token );
-    public Task<Draft> CreateDraft<TData>( long userId, DraftType draftType, TData data, CancellationToken token ) where TData : class, IDraftData;
-    public Task UpdateDraft<TData>( long userId, Draft draft, TData newData, CancellationToken token ) where TData : class, IDraftData;
+    TData? DeserializeDraft<TData>( Draft? draft ) where TData : class, IDraftData;
+    Task<Draft> CreateDraft( long userId, DraftType draftType, CancellationToken token );
+    Task<Draft> CreateDraft<TData>( long userId, DraftType draftType, TData data, CancellationToken token ) where TData : class, IDraftData;
+    Task UpdateDraft<TData>( long userId, Draft draft, TData newData, CancellationToken token ) where TData : class, IDraftData;
     Task CompleteDraftAsync( long userId, Draft draft, CancellationToken token );
 }

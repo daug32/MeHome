@@ -1,7 +1,7 @@
-﻿using MeHome.Resources;
-using MeHome.Application.DataAccess;
+﻿using MeHome.Application.DataAccess;
 using MeHome.Application.Telegram;
 using MeHome.Entities.Telegram;
+using MeHome.Resources;
 using MeHome.TelegramBot.Messages.Handlers.Products;
 using Microsoft.Extensions.DependencyInjection;
 using Telegram.Bot.Types.ReplyMarkups;
@@ -11,7 +11,7 @@ namespace MeHome.TelegramBot.Messages.Common;
 public class KeyboardBuilderFactory : IKeyboardBuilderFactory
 {
     private readonly IServiceScopeFactory _serviceScopeFactory;
-    
+
     private readonly ITelegramBotResource _resources;
 
     public KeyboardBuilderFactory( ITelegramBotResource resources, IServiceScopeFactory serviceScopeFactory )
@@ -42,7 +42,7 @@ public class KeyboardBuilderFactory : IKeyboardBuilderFactory
         private readonly IUnitOfWork _unitOfWork;
         private readonly IServiceScope _scope;
 
-        private readonly List<List<(string Text, TelegramCallback Callback)>> _buttonsRows = new();
+        private readonly List<List<(string Text, TelegramCallback Callback)>> _buttonsRows = [];
 
         public Builder( IServiceScope scope )
         {
@@ -51,15 +51,15 @@ public class KeyboardBuilderFactory : IKeyboardBuilderFactory
             _unitOfWork = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
         }
 
-        public IKeyboardBuilderFactory.IBuilder AddButton<TButtonHandler>( string text ) 
+        public IKeyboardBuilderFactory.IBuilder AddButton<TButtonHandler>( string text )
             where TButtonHandler : class, ITelegramButtonHandler
         {
             if ( _buttonsRows.Count == 0 )
             {
-                _buttonsRows.Add( new List<(string Text, TelegramCallback Callback)>() );
-            } 
-            
-            _buttonsRows.Last().Add( ( text, TelegramCallback.Create<TButtonHandler>() ) );
+                _buttonsRows.Add( [] );
+            }
+
+            _buttonsRows.Last().Add( (text, TelegramCallback.Create<TButtonHandler>()) );
             return this;
         }
 
@@ -68,16 +68,16 @@ public class KeyboardBuilderFactory : IKeyboardBuilderFactory
         {
             if ( _buttonsRows.Count == 0 )
             {
-                _buttonsRows.Add( new List<(string Text, TelegramCallback Callback)>() );
-            } 
-            
-            _buttonsRows.Last().Add( ( text, TelegramCallback.Create<TButtonHandler, TData>( data ) ) );
+                _buttonsRows.Add( [] );
+            }
+
+            _buttonsRows.Last().Add( (text, TelegramCallback.Create<TButtonHandler, TData>( data )) );
             return this;
         }
 
-        public IKeyboardBuilderFactory.IBuilder AddNewRow() 
+        public IKeyboardBuilderFactory.IBuilder AddNewRow()
         {
-            _buttonsRows.Add( new List<(string Text, TelegramCallback Callback)>() );
+            _buttonsRows.Add( [] );
             return this;
         }
 
@@ -94,18 +94,18 @@ public class KeyboardBuilderFactory : IKeyboardBuilderFactory
                 }
 
                 var telegramRow = new List<InlineKeyboardButton>();
-                foreach ( var button in row )
+                foreach ( (string? Text, TelegramCallback? Callback) in row )
                 {
-                    callbacks.Add( button.Callback );
-                    telegramRow.Add( InlineKeyboardButton.WithCallbackData( button.Text, button.Callback.Id ) );   
+                    callbacks.Add( Callback );
+                    telegramRow.Add( InlineKeyboardButton.WithCallbackData( Text, Callback.Id ) );
                 }
-                
+
                 buttons.Add( telegramRow );
             }
-            
+
             await _telegramCallbackRepository.AddAsync( callbacks, token );
             await _unitOfWork.SaveChangesAsync( token );
-            
+
             return new InlineKeyboardMarkup( buttons );
         }
 

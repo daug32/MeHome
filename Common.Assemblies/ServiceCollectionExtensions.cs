@@ -21,7 +21,7 @@ public static class ServiceCollectionExtensions
 
         return services;
     }
-    
+
     public static IServiceCollection AddSelfRegistrations(
         this IServiceCollection services,
         IEnumerable<Type> implementations,

@@ -1,4 +1,4 @@
-using MeHome.Application.Drafts;
+﻿using MeHome.Application.Drafts;
 using MeHome.Application.Drafts.Datas;
 using MeHome.Entities;
 using MeHome.Entities.Drafts;
@@ -31,13 +31,13 @@ public class StepHandler : IStepHandler
         {
             return;
         }
-        var prevProductDraft = _draftService.DeserializeDraft<CreateProductDraft>( draft );
+        CreateProductDraft? prevProductDraft = _draftService.DeserializeDraft<CreateProductDraft>( draft );
         if ( prevProductDraft is null )
         {
             await _createProductStateCancellationService.CancelProductCreationAsync( ctx, true, token );
             return;
         }
-        
+
         ctx.UserModel.TelegramUser.State = TelegramUserState.CreateProduct_WaitingProductActualCount;
         var productDraft = new CreateProductDraft()
         {

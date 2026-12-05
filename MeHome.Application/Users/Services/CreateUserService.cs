@@ -41,7 +41,7 @@ public class CreateUserService : ICreateUserService
             _userRepository.Remove( user );
             await _unitOfWork.SaveChangesAsync( token );
         }
-        
+
         return CommonApplicationResult<UserModel>.Success( new UserModel()
         {
             TelegramUser = tgUser,

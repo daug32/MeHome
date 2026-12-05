@@ -42,13 +42,13 @@ public class EditProductGroupTypeButtonHandler : ITelegramButtonHandler
         }
 
         Product product = await _productRepository.SingleAsync( x => x.Id == data.ProductId, token );
-        product.Update( new UpdateProductCommand( 
+        product.Update( new UpdateProductCommand(
             product.Name,
             product.ExpirationDays,
             product.RequiredCount,
             data.GroupType ) );
         await _unitOfWork.SaveChangesAsync( token );
-        
+
         await _editProductMessageSender.SendMessageAsync(
             ctx,
             product,

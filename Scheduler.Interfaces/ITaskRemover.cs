@@ -1,4 +1,4 @@
-namespace Scheduler.Interfaces;
+﻿namespace Scheduler.Interfaces;
 
 /// <summary>Отмена отложенных заданий.</summary>
 public interface ITaskRemover

@@ -1,5 +1,5 @@
-﻿using MeHome.Resources;
-using MeHome.Application.Users;
+﻿using MeHome.Application.Users;
+using MeHome.Resources;
 using MeHome.TelegramBot.Messages.Common;
 using MeHome.TelegramBot.Messages.Extensions;
 using MeHome.TelegramBot.Messages.Handlers.MainCommands;
@@ -20,7 +20,7 @@ public class TelegramContext
     public ITelegramBotResource Resources { get; }
     public long ChatId => UpdateDto.GetChatId() ?? 0;
     public string Message => UpdateDto.Message?.Text ?? String.Empty;
-    
+
     public IUnknownTelegramCommandHandler UnknownCommandHandler { get; }
     public IReadOnlyCollection<ITelegramCommandHandler> AllCommands { get; }
     private readonly Dictionary<string, ITelegramButtonHandler> _allButtons;
@@ -61,10 +61,10 @@ public class TelegramContext
 
     public ITelegramCommandHandler GetTelegramCommand<TTelegramCommand>() where TTelegramCommand : ITelegramCommandHandler
     {
-        Type expectedType = typeof ( TTelegramCommand );
+        Type expectedType = typeof( TTelegramCommand );
         return AllCommands.Single( x => x.GetType() == expectedType );
     }
-    
+
     public ITelegramButtonHandler? GetButtonHandler( string? handlerTypeName )
     {
         if ( String.IsNullOrWhiteSpace( handlerTypeName ) )

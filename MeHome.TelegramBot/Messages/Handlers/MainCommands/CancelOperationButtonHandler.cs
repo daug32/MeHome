@@ -17,7 +17,7 @@ public class CancelOperationButtonHandler : ITelegramButtonHandler
     public async Task HandleAsync( TelegramContext ctx, TelegramCallback additionalData, CancellationToken token )
     {
         await _operationCancellationService.CancelAsync( ctx, token );
-        
+
         await ctx.SendMessage(
             ctx.Resources.Operation_Cancelled( ctx.Locale ),
             x => x.AddButton<MenuButtonHandler>( ctx.Resources.Menu_Back( ctx.Locale ) ),

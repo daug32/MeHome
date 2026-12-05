@@ -49,20 +49,20 @@ public class RemoveProductConfirmButtonHandler : ITelegramButtonHandler
             await SendProductIsAlreadyDeletedMessageAsync( ctx, token );
             return;
         }
-        
+
         _productRepository.Remove( product );
         await _userActionLoggerService.LogProductRemovedAsync( ctx.UserModel.User.Id, product, token );
         await _unitOfWork.SaveChangesAsync( token );
 
-        await _sendProductsListService.SendProductsListAsync( 
-            ctx, 
+        await _sendProductsListService.SendProductsListAsync(
+            ctx,
             ctx.Resources.Remove_Completed( product.GetPrettyName(), ctx.Locale ),
             token );
     }
 
     private Task SendProductIsAlreadyDeletedMessageAsync( TelegramContext ctx, CancellationToken token )
     {
-        return ctx.SendMessage( 
+        return ctx.SendMessage(
             ctx.Resources.Remove_AlreadyDeleted( ctx.Locale ),
             x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
             token );

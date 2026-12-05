@@ -1,4 +1,4 @@
-using MeHome.DataAccess.SQLite;
+﻿using MeHome.DataAccess.SQLite;
 using Microsoft.EntityFrameworkCore;
 
 namespace MeHome.Migrations;

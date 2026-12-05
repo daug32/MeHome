@@ -1,20 +1,20 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
-    <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
-        <ImplicitUsings>enable</ImplicitUsings>
-        <Nullable>enable</Nullable>
-    </PropertyGroup>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
 
-    <ItemGroup>
-        <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.14" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.14" />
-    </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.14" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.14" />
+  </ItemGroup>
 
-    <ItemGroup>
-        <ProjectReference Include="..\Common.Configuration\Common.Configuration.csproj" />
-        <ProjectReference Include="..\MeHome.Application\MeHome.Application.csproj" />
-        <ProjectReference Include="..\MeHome.Entities\MeHome.Entities.csproj" />
-    </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Common.Configuration\Common.Configuration.csproj" />
+    <ProjectReference Include="..\MeHome.Application\MeHome.Application.csproj" />
+    <ProjectReference Include="..\MeHome.Entities\MeHome.Entities.csproj" />
+  </ItemGroup>
 
 </Project>

@@ -21,7 +21,7 @@ public class CreateProductStateCancellationService : ICreateProductStateCancella
 
     public async Task CancelProductCreationAsync( TelegramContext ctx, bool sendMessage, CancellationToken token )
     {
-        List<Draft> drafts = await _draftRepository.FindAllActiveAsync( ctx.UserModel.User.Id, [DraftType.CreateProduct], token );
+        List<Draft> drafts = await _draftRepository.FindAllActiveAsync( ctx.UserModel.User.Id, [ DraftType.CreateProduct ], token );
         foreach ( Draft draft in drafts )
         {
             await _draftService.CompleteDraftAsync( ctx.UserModel.User.Id, draft, token );

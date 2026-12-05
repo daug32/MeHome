@@ -28,7 +28,7 @@ public class CreateProductButtonHandler : ITelegramButtonHandler
         ctx.UserModel.TelegramUser.State = TelegramUserState.CreateProduct_WaitingProductName;
         await _draftService.CreateDraft( ctx.UserModel.User.Id, DraftType.CreateProduct, token );
 
-        await ctx.SendMessage( 
+        await ctx.SendMessage(
             ctx.Resources.Create_EnterName( ctx.Locale ),
             x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
             token );

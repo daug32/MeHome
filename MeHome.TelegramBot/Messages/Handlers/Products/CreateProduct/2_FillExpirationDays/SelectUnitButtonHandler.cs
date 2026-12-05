@@ -1,4 +1,4 @@
-using MeHome.Application.Drafts;
+﻿using MeHome.Application.Drafts;
 using MeHome.Application.Drafts.Datas;
 using MeHome.Application.Products;
 using MeHome.Entities;
@@ -56,7 +56,7 @@ public class SelectUnitButtonHandler : ITelegramButtonHandler, IBotStateHandler
 
     public async Task HandleAsync( TelegramContext ctx, CancellationToken token )
     {
-        var draft = await _drafts.FirstOrDefaultActiveAsync( ctx.UserModel.User.Id, DraftType.CreateProduct, token );
+        Draft? draft = await _drafts.FirstOrDefaultActiveAsync( ctx.UserModel.User.Id, DraftType.CreateProduct, token );
         if ( draft != null )
         {
             await PromptAsync( ctx, draft.Id, token );
@@ -69,8 +69,8 @@ public class SelectUnitButtonHandler : ITelegramButtonHandler, IBotStateHandler
         {
             return;
         }
-        var draft = await _drafts.FirstOrDefaultActiveAsync( ctx.UserModel.User.Id, DraftType.CreateProduct, token );
-        var creation = _service.DeserializeDraft<CreateProductDraft>( draft );
+        Draft? draft = await _drafts.FirstOrDefaultActiveAsync( ctx.UserModel.User.Id, DraftType.CreateProduct, token );
+        CreateProductDraft? creation = _service.DeserializeDraft<CreateProductDraft>( draft );
         if ( draft == null || creation == null || draft.Id != data.DraftId )
         {
             return;
@@ -79,7 +79,7 @@ public class SelectUnitButtonHandler : ITelegramButtonHandler, IBotStateHandler
         ctx.UserModel.TelegramUser.State = TelegramUserState.CreateProduct_WaitingProductRequiredCount;
         await _service.UpdateDraft( ctx.UserModel.User.Id, draft, creation, token );
 
-        var suggestions = await _products.GetMostPopularRequiredCountAsync( data.Unit, token );
+        List<decimal> suggestions = await _products.GetMostPopularRequiredCountAsync( data.Unit, token );
 
         await ctx.SendMessage(
             ctx.Resources.Unit_Required( ctx.Resources.Symbol( data.Unit, ctx.Locale ), ctx.Locale ),

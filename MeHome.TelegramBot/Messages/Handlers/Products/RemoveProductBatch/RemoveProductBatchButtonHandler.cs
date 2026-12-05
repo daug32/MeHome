@@ -46,13 +46,13 @@ public class RemoveProductBatchButtonHandler : ITelegramButtonHandler
             return;
         }
 
-        await ctx.SendMessage( 
+        await ctx.SendMessage(
             ctx.Resources.Batch_SelectUsed( ctx.Locale ),
             keyboard =>
             {
                 foreach ( ProductBatch batch in batches.OrderBy( x => x.AdditionDateTimeUtc ) )
                 {
-                    var btnText = batch.AdditionDateTimeUtc.ToString(
+                    string btnText = batch.AdditionDateTimeUtc.ToString(
                         "ddddd: dd.MM.yyyy",
                         CultureInfoDictionary.Ru );
 

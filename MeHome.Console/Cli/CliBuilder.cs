@@ -1,6 +1,6 @@
-using Microsoft.Extensions.DependencyInjection;
-using System.CommandLine;
+﻿using System.CommandLine;
 using MeHome.Console.UseCases.Users;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace MeHome.Console.Cli;
 

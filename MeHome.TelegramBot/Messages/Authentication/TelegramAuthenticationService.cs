@@ -1,9 +1,9 @@
-﻿using MeHome.Resources;
-using MeHome.Application.DataAccess;
+﻿using MeHome.Application.DataAccess;
 using MeHome.Application.Telegram;
 using MeHome.Application.Users.Repositories;
 using MeHome.Application.Users.Services;
 using MeHome.Entities;
+using MeHome.Resources;
 using MeHome.TelegramBot.Messages.Common;
 using MeHome.TelegramBot.Messages.Extensions;
 using Telegram.Bot;
@@ -51,7 +51,7 @@ public class TelegramAuthenticationService : ITelegramAuthenticationService
         {
             return await AuthenticateInternalAsync( message, chatId, updateDto.GetLocale(), token );
         }
-     
+
         return await _telegramUserRepository.AnyAsync( x => x.TelegramId == chatId, token );
     }
 
@@ -80,8 +80,8 @@ public class TelegramAuthenticationService : ITelegramAuthenticationService
 
         User user = await _userRepository.SingleAsync( x => x.Id == tgUser.UserId, token );
 
-        await _telegramBotClient.SendMessage( 
-            chatId, 
+        await _telegramBotClient.SendMessage(
+            chatId,
             _resources.Registration_Completed( user.Username, locale ),
             replyMarkup: await _keyboardBuilderFactory.CreateMenuKeyboardAsync( locale, token ),
             cancellationToken: token );

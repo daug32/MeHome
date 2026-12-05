@@ -1,7 +1,7 @@
+﻿using Common.Configuration.Configurations;
+using Common.Configuration.Helpers;
 using MeHome.Application.Products;
 using MeHome.Resources;
-using Common.Configuration.Configurations;
-using Common.Configuration.Helpers;
 using MeHome.TelegramBot.Messages;
 using MeHome.TelegramBot.Messages.Authentication;
 using MeHome.TelegramBot.Messages.Common;
@@ -22,7 +22,7 @@ public static class ConfigureServices
         this IServiceCollection serviceCollection,
         IConfiguration configuration )
     {
-        var telegramConfiguration = configuration.GetConfigurationModel<TelegramConfiguration>();
+        TelegramConfiguration telegramConfiguration = configuration.GetConfigurationModel<TelegramConfiguration>();
         ValidateTelegramConfiguration( telegramConfiguration );
         AddTelegramClient( serviceCollection, telegramConfiguration );
 
@@ -45,8 +45,8 @@ public static class ConfigureServices
         return serviceCollection;
     }
 
-    private static void AddTelegramClient( 
-        IServiceCollection serviceCollection, 
+    private static void AddTelegramClient(
+        IServiceCollection serviceCollection,
         TelegramConfiguration telegramConfiguration )
     {
         serviceCollection.AddSingleton( new TelegramPollingOptions() );

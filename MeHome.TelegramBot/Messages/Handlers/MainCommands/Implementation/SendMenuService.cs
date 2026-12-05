@@ -42,12 +42,12 @@ public class GetMissingProductsButtonHandler : ITelegramButtonHandler
             x => x.RequiredCount > 0,
             token );
 
-        List<long> productIds = products.Select( x => x.Id ).ToList();
+        List<long> productIds = [ .. products.Select( x => x.Id ) ];
         List<ProductBatch> batches = await _productBatchRepository.FindAsync(
             x => productIds.Contains( x.ProductId ) && x.Count > 0,
             token );
 
-        List<string> missingProducts = new List<string>();
+        List<string> missingProducts = [];
         foreach ( Product product in products.OrderBy( x => x.Name ) )
         {
             decimal requiredCount = product.RequiredCount;
@@ -58,7 +58,7 @@ public class GetMissingProductsButtonHandler : ITelegramButtonHandler
                 continue;
             }
 
-            var productMessage = ctx.Resources.Missing_Product(
+            string productMessage = ctx.Resources.Missing_Product(
                 product.GetPrettyName(),
                 ctx.Resources.Quantity( product.RequiredCount - actualCount, product.Unit, ctx.Locale ),
                 ctx.Resources.Quantity( actualCount, product.Unit, ctx.Locale ),
@@ -77,7 +77,7 @@ public class GetMissingProductsButtonHandler : ITelegramButtonHandler
         message = message.Trim();
 
         await ctx.SendMessage(
-            missingProducts.Any() 
+            missingProducts.Any()
                 ? ctx.Resources.Missing_List( message.Trim(), ctx.Locale )
                 : ctx.Resources.Missing_None( ctx.Locale ),
             x => x.AddButton<MenuButtonHandler>( ctx.Resources.Menu_BackToMenu( ctx.Locale ) ),

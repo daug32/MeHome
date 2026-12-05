@@ -10,7 +10,7 @@ namespace MeHome.Application.Tests;
 public class DraftServiceTests
 {
     [Fact]
-    public async Task UpdateDraftRejectsAnotherUsersDraft()
+    public async Task UpdateDraftRejectsAnotherUsersDraftAsync()
     {
         Draft draft = new( 1, DraftType.CreateProduct );
         draft.Update( new UpdateDraftCommand( """{"Name":"Milk"}""" ) );
@@ -25,7 +25,7 @@ public class DraftServiceTests
     }
 
     [Fact]
-    public async Task CompleteDraftRejectsAnotherUsersDraft()
+    public async Task CompleteDraftRejectsAnotherUsersDraftAsync()
     {
         Draft draft = new( 1, DraftType.AddProductBatch );
         DateTime updatedAt = draft.UpdateDateUtc;

@@ -1,4 +1,4 @@
-namespace Scheduler.Interfaces;
+﻿namespace Scheduler.Interfaces;
 
 /// <summary>Обработчик фонового задания заданного типа.</summary>
 public interface ITaskHandler<in TTask> where TTask : ITask

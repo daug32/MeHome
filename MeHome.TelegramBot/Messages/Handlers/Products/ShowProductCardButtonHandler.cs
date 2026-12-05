@@ -52,7 +52,7 @@ public class ShowProductCardButtonHandler : ITelegramButtonHandler
         }
 
         decimal actualCount = await _productBatchRepository.CountAvailableProductsAsync( product.Id, token );
-        
+
         await ctx.SendMessage(
             _productPrinter.CreateMessage( product, actualCount, ctx.Locale ),
             keyboard => keyboard

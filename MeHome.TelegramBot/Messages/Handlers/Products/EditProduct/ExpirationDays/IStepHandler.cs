@@ -4,5 +4,5 @@ namespace MeHome.TelegramBot.Messages.Handlers.Products.EditProduct.ExpirationDa
 
 public interface IStepHandler
 {
-    public Task ProcessStepAsync( int newExpirationDays, TelegramContext ctx, CancellationToken token );
+    Task ProcessStepAsync( int newExpirationDays, TelegramContext ctx, CancellationToken token );
 }

@@ -34,7 +34,7 @@ public class CreateRegistrationLinkCommandHandler
             System.Console.WriteLine( "User was not found" );
             return;
         }
-        
+
         tgUser.Update( new CreateTelegramRegistrationLinkCommand() );
         await _unitOfWork.SaveChangesAsync( token );
 

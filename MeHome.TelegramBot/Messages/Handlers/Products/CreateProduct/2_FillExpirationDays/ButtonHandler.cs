@@ -35,7 +35,7 @@ public class ButtonHandler : ITelegramButtonHandler
             await _createProductStateCancellationService.CancelProductCreationAsync( ctx, true, token );
             return;
         }
-        
+
         await _stepHandler.ProcessStepAsync( data.ExpirationDays, ctx, token );
     }
 }

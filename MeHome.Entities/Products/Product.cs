@@ -43,27 +43,27 @@ public class Product
         }
 
         var strBuilder = new StringBuilder();
-        var quotesCount = 0;
+        int quotesCount = 0;
         for ( int i = 0; i < name.Length; i++ )
         {
             if ( i == 0 )
             {
-                strBuilder.Append( Char.ToUpper( name[i] ) );
+                strBuilder.Append( Char.ToUpper( name[ i ] ) );
                 continue;
             }
 
-            if ( i - 1 >= 0 && name[i - 1] == '"' )
+            if ( i - 1 >= 0 && name[ i - 1 ] == '"' )
             {
                 quotesCount++;
 
                 if ( quotesCount % 10 == 1 )
                 {
-                    strBuilder.Append( Char.ToUpper( name[i] ) );
+                    strBuilder.Append( Char.ToUpper( name[ i ] ) );
                     continue;
                 }
             }
 
-            strBuilder.Append( name[i] );
+            strBuilder.Append( name[ i ] );
         }
 
         return strBuilder.ToString();

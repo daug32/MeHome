@@ -1,11 +1,11 @@
-using Common.Configuration;
+﻿using Common.Configuration;
 using Common.Configuration.Helpers;
 using Hangfire;
 using MeHome.Application;
 using MeHome.DataAccess.SQLite;
-using Scheduler.Hangfire;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Scheduler.Hangfire;
 
 namespace MeHome.TelegramBot;
 
@@ -20,7 +20,7 @@ internal static class Program
                 new DefaultServiceProviderFactory(
                     new ServiceProviderOptions
                     {
-                        ValidateOnBuild = true, 
+                        ValidateOnBuild = true,
                         ValidateScopes = true
                     } ) );
 

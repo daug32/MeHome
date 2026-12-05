@@ -1,4 +1,4 @@
-using MeHome.Entities;
+﻿using MeHome.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

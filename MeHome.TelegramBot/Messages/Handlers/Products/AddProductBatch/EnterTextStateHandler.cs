@@ -1,5 +1,5 @@
-﻿using MeHome.TelegramBot.Messages.Common;
-using MeHome.Entities;
+﻿using MeHome.Entities;
+using MeHome.TelegramBot.Messages.Common;
 using MeHome.TelegramBot.Messages.Contexts;
 using MeHome.TelegramBot.Messages.Handlers.StateHandlers;
 
@@ -22,7 +22,7 @@ public class EnterTextStateHandler : IBotStateHandler
         if ( String.IsNullOrWhiteSpace( strBatchCount ) ||
             !ProductQuantityParser.TryParse( strBatchCount, out decimal batchCount ) )
         {
-            await ctx.SendMessage( 
+            await ctx.SendMessage(
                 ctx.Resources.Validation_NotNumber( ctx.Locale ),
                 x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );
@@ -31,7 +31,7 @@ public class EnterTextStateHandler : IBotStateHandler
 
         if ( batchCount < 0 )
         {
-            await ctx.SendMessage( 
+            await ctx.SendMessage(
                 ctx.Resources.Validation_InvalidCount( ctx.Locale ),
                 x => x.AddButton<ListProductsButtonHandler>( ctx.Resources.Products_Back( ctx.Locale ) ),
                 token );

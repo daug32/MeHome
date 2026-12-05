@@ -1,4 +1,4 @@
-using Common.Configuration.Helpers;
+﻿using Common.Configuration.Helpers;
 using Hangfire;
 using Scheduler.Hangfire;
 

@@ -1,4 +1,4 @@
-namespace Scheduler.Interfaces;
+﻿namespace Scheduler.Interfaces;
 
 /// <summary>Данные фонового задания, передаваемые его обработчику.</summary>
 public interface ITask

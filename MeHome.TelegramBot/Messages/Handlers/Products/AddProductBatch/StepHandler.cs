@@ -1,11 +1,11 @@
-using MeHome.TelegramBot.Messages.Common;
-using MeHome.Application.DataAccess;
+﻿using MeHome.Application.DataAccess;
 using MeHome.Application.Drafts;
 using MeHome.Application.Drafts.Datas;
 using MeHome.Application.Products;
 using MeHome.Entities;
 using MeHome.Entities.Drafts;
 using MeHome.Entities.Products;
+using MeHome.TelegramBot.Messages.Common;
 using MeHome.TelegramBot.Messages.Contexts;
 using MeHome.TelegramBot.Messages.Handlers.Products.EditProduct.Implementation;
 using MeHome.TelegramBot.Messages.Handlers.Products.Implementation;
@@ -77,7 +77,7 @@ public class StepHandler : IStepHandler
             batch = new ProductBatch( product.Id, addCount );
             await _productBatchRepository.AddAsync( batch, token );
         }
-        
+
         ctx.UserModel.TelegramUser.State = TelegramUserState.Free;
         await _draftService.CompleteDraftAsync( ctx.UserModel.User.Id, draft, token );
         await _unitOfWork.SaveChangesAsync( token );

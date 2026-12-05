@@ -1,4 +1,4 @@
-using MeHome.Entities.Products;
+﻿using MeHome.Entities.Products;
 
 namespace MeHome.Application.Tests;
 
@@ -10,7 +10,7 @@ public class ProductUnitTests
     public void ChangeUnit_ReplacesStockAndRequiredCount( int count, int required )
     {
         var product = new Product( "milk", 1 ) { Id = 4 };
-        ProductBatch[] previous = [new( product.Id, 1 ), new( product.Id, 2 )];
+        ProductBatch[] previous = [ new( product.Id, 1 ), new( product.Id, 2 ) ];
 
         ProductBatch batch = product.ChangeUnit( ProductUnit.Milliliter, count, required, previous );
 
@@ -27,7 +27,7 @@ public class ProductUnitTests
         var product = new Product( "rice", 1 ) { Id = 7 };
         var batch = new ProductBatch( product.Id, 2.5m );
 
-        Assert.Throws<ArgumentOutOfRangeException>( () => product.ChangeUnit( ProductUnit.Gram, 20, -1, [batch] ) );
+        Assert.Throws<ArgumentOutOfRangeException>( () => product.ChangeUnit( ProductUnit.Gram, 20, -1, [ batch ] ) );
 
         Assert.Equal( ProductUnit.Piece, product.Unit );
         Assert.Equal( 2.5m, batch.Count );
