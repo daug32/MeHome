@@ -13,8 +13,7 @@ public static partial class ProductSearch
     private static readonly string[] _latin =
         "a b v g d e zh z i y k l m n o p r s t u f kh ts ch sh shch _ y _ e yu ya".Split( ' ' );
 
-    [GeneratedRegex( @"\p{L}+|\p{Nd}+(?:[.,]\p{Nd}+)*" )]
-    private static partial Regex Words();
+    private static readonly Regex _words = new Regex( @"\p{L}+|\p{Nd}+(?:[.,]\p{Nd}+)*" );
 
     /// <summary>Возвращает продукты по степени совпадения с названием и отображаемым названием группы.</summary>
     public static List<Product> Find( string? query, IEnumerable<Product> products, Func<ProductGroupType, string> groupName )
@@ -140,13 +139,25 @@ public static partial class ProductSearch
         return previous[ right.Length ];
     }
 
-    private static string Normalize( string value ) => value.Normalize( NormalizationForm.FormKC ).ToLowerInvariant().Replace( 'ё', 'е' );
+    private static string Normalize( string value )
+    {
+        return value.Normalize( NormalizationForm.FormKC ).ToLowerInvariant().Replace( 'ё', 'е' );
+    }
 
-    private static string[] Tokens( string value ) => Words().Matches( value ).Select( match => match.Value.Replace( ',', '.' ) ).ToArray();
+    private static string[] Tokens( string value )
+    {
+        return _words.Matches( value ).Select( match => match.Value.Replace( ',', '.' ) ).ToArray();
+    }
 
-    private static bool IsRussian( string word ) => word.All( ch => ch is >= 'а' and <= 'я' );
+    private static bool IsRussian( string word )
+    {
+        return word.All( ch => ch is >= 'а' and <= 'я' );
+    }
 
-    private static bool IsNumber( string word ) => Char.IsDigit( word[ 0 ] );
+    private static bool IsNumber( string word )
+    {
+        return Char.IsDigit( word[ 0 ] );
+    }
 
     private static string Transliterate( string word )
     {

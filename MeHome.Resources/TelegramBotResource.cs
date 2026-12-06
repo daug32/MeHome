@@ -3,6 +3,7 @@ using System.Resources;
 
 namespace MeHome.Resources;
 
+// ReSharper disable ArrangeMethodOrOperatorBody
 internal sealed class TelegramBotResource : ITelegramBotResource
 {
     private static readonly ResourceManager _messages = new( "MeHome.Resources.I18n.BotMessages", typeof( TelegramBotResource ).Assembly );

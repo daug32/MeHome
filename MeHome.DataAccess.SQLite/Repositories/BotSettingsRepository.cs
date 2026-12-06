@@ -13,12 +13,16 @@ internal sealed class BotSettingsRepository : IBotSettingsRepository
         _context = context;
     }
 
-    private IQueryable<TelegramUser> DueUsers( TimeOnly time, DateOnly date ) =>
-        _context.Set<TelegramUser>().Where( x => x.TelegramId != null &&
+    private IQueryable<TelegramUser> DueUsers( TimeOnly time, DateOnly date )
+    {
+        return _context.Set<TelegramUser>().Where( x => x.TelegramId != null &&
             x.Settings.ReminderTimeMsk == time && x.Settings.LastAttemptDateMsk != date );
+    }
 
-    public Task<List<long>> GetDueReminderChatIdsAsync( TimeOnly time, DateOnly date, CancellationToken token ) =>
-        DueUsers( time, date ).Select( x => x.TelegramId!.Value ).ToListAsync( token );
+    public Task<List<long>> GetDueReminderChatIdsAsync( TimeOnly time, DateOnly date, CancellationToken token )
+    {
+        return DueUsers( time, date ).Select( x => x.TelegramId!.Value ).ToListAsync( token );
+    }
 
     public async Task<bool> TryClaimReminderAsync( long chatId, TimeOnly time, DateOnly date, CancellationToken token )
     {

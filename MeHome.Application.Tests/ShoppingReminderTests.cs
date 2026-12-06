@@ -63,6 +63,9 @@ public sealed class ShoppingReminderTests
             _now = now;
         }
 
-        public override DateTimeOffset GetUtcNow() => _now;
+        public override DateTimeOffset GetUtcNow()
+        {
+            return _now;
+        }
     }
 }

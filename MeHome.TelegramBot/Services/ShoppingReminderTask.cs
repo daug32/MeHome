@@ -12,5 +12,8 @@ internal sealed class ShoppingReminderTask : IRecurringTask
         _reminders = reminders;
     }
 
-    public Task Execute( CancellationToken token ) => _reminders.RunAsync( token );
+    public Task Execute( CancellationToken token )
+    {
+        return _reminders.RunAsync( token );
+    }
 }
